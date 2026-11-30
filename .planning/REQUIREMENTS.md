@@ -99,11 +99,53 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
+| RENDER-01 | Phase 1 | Pending |
+| RENDER-02 | Phase 1 | Pending |
+| RENDER-03 | Phase 1 | Pending |
+| AUDIO-01 | Phase 1 | Pending |
+| PUB-05 | Phase 1 | Pending |
+| TOPIC-01 | Phase 2 | Pending |
+| TOPIC-02 | Phase 2 | Pending |
+| TOPIC-03 | Phase 2 | Pending |
+| SCRIPT-01 | Phase 2 | Pending |
+| SCRIPT-02 | Phase 2 | Pending |
+| SCRIPT-03 | Phase 2 | Pending |
+| SCRIPT-04 | Phase 2 | Pending |
+| FACT-01 | Phase 2 | Pending |
+| FACT-02 | Phase 2 | Pending |
+| FACT-03 | Phase 2 | Pending |
+| FACT-04 | Phase 2 | Pending |
+| FACT-05 | Phase 2 | Pending |
+| FACT-06 | Phase 2 | Pending |
+| VAR-01 | Phase 2 | Pending |
+| VAR-02 | Phase 2 | Pending |
+| VAR-03 | Phase 2 | Pending |
+| VAR-04 | Phase 2 | Pending |
+| VAR-05 | Phase 2 | Pending |
+| AUDIO-02 | Phase 2 | Pending |
+| AUDIO-03 | Phase 2 | Pending |
+| AUDIO-04 | Phase 2 | Pending |
+| RENDER-04 | Phase 2 | Pending |
+| META-01 | Phase 2 | Pending |
+| OPS-08 | Phase 2 | Pending |
+| PUB-01 | Phase 3 | Pending |
+| OPS-01 | Phase 3 | Pending |
+| OPS-02 | Phase 3 | Pending |
+| OPS-03 | Phase 3 | Pending |
+| OPS-04 | Phase 3 | Pending |
+| OPS-05 | Phase 3 | Pending |
+| OPS-06 | Phase 3 | Pending |
+| OPS-07 | Phase 3 | Pending |
+| PUB-02 | Phase 4 | Pending |
+| PUB-03 | Phase 4 | Pending |
+| PUB-04 | Phase 4 | Pending |
+| TOPIC-04 | Phase 4 | Pending |
+| OPS-09 | Phase 4 | Pending |
 
 **Coverage:**
 - v1 requirements: 42 total
-- Mapped to phases: 0
-- Unmapped: 42 ⚠️
+- Mapped to phases: 42
+- Unmapped: 0 ✓
 
 ---
 *Requirements defined: 2026-11-30*
