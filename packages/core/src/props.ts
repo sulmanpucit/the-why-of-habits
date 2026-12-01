@@ -1,11 +1,14 @@
+import { buildCaptionPages, restoreDisplayWords } from "./captionPages";
 import type { Script, VideoProps, WordTiming } from "./schemas";
 
 const countTokens = (s: string): number => s.split(/\s+/).filter(Boolean).length;
 
 /** Pure: maps a script plus TTS word timings to Remotion props. No Node imports (bundled by Remotion). */
 export function buildVideoProps(script: Script, words: WordTiming[], audioDurationMs: number): VideoProps {
+  const scriptTokens = script.scenes.flatMap((sc) => sc.narration.split(/\s+/).filter(Boolean));
+  const { texts } = restoreDisplayWords(scriptTokens, words);
   const captions = words.map((w, i) => ({
-    text: i === 0 ? w.text : ` ${w.text}`,
+    text: i === 0 ? texts[i] : ` ${texts[i]}`,
     startMs: w.startMs,
     endMs: w.endMs,
     timestampMs: w.startMs,
@@ -37,5 +40,6 @@ export function buildVideoProps(script: Script, words: WordTiming[], audioDurati
     title: script.title,
     scenes,
     captions,
+    captionPages: buildCaptionPages(captions),
   };
 }

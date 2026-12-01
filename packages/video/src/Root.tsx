@@ -1,11 +1,11 @@
 import React from "react";
 import { Composition } from "remotion";
-import { VideoPropsSchema, type VideoProps } from "@pe/core";
+import { BRAND, VideoPropsSchema, type VideoProps } from "@pe/core";
 import { Short } from "./Short";
 
 const defaultProps: VideoProps = {
   seed: "default",
-  accent: "#FFD23F",
+  accent: BRAND.accent,
   fps: 30,
   tailMs: 600,
   audioFile: "narration.mp3",
@@ -13,6 +13,9 @@ const defaultProps: VideoProps = {
   title: "Default",
   scenes: [{ id: "s1", icon: "Brain", startMs: 0, endMs: 3000 }],
   captions: [{ text: "Hello", startMs: 0, endMs: 500, timestampMs: 0, confidence: null }],
+  captionPages: [
+    { text: "Hello", startMs: 0, durationMs: 500, fontSize: 104, tokens: [{ text: "Hello", fromMs: 0, toMs: 500 }] },
+  ],
 };
 
 export const Root: React.FC = () => (

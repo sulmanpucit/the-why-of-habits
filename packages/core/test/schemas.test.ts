@@ -7,8 +7,8 @@ const script = {
   seed: "abc123",
   accent: "#ff5a36",
   scenes: [
-    { id: "s1", narration: "Why do people push", icon: "armchair" },
-    { id: "s2", narration: "their chair in?", icon: "brain" },
+    { id: "s1", narration: "Why do people push", icon: "Armchair" },
+    { id: "s2", narration: "their chair in?", icon: "Brain" },
   ],
 };
 
@@ -61,7 +61,7 @@ describe("buildVideoProps", () => {
   });
 
   it("assigns scene ranges from word token ranges", () => {
-    expect(props.scenes[0]).toEqual({ id: "s1", icon: "armchair", startMs: 0, endMs: 900 });
-    expect(props.scenes[1]).toEqual({ id: "s2", icon: "brain", startMs: 900, endMs: 1600 });
+    expect(props.scenes[0]).toEqual({ id: "s1", icon: "Armchair", startMs: 0, endMs: 900 });
+    expect(props.scenes[1]).toEqual({ id: "s2", icon: "Brain", startMs: 900, endMs: 1600 });
   });
 });
