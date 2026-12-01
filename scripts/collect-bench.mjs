@@ -6,7 +6,7 @@ import { execSync } from "node:child_process";
 const cut = process.env.CUT, conc = process.env.CONCURRENCY;
 const mp4 = `out/${cut}.mp4`;
 const time = readFileSync(`bench/time-${cut}-c${conc}.txt`, "utf8");
-const wallStr = /Elapsed \(wall clock\) time[^:]*: (.+)/.exec(time)?.[1] ?? "0:00";
+const wallStr = /Elapsed \(wall clock\) time \(h:mm:ss or m:ss\): (.+)/.exec(time)?.[1] ?? "0:00";
 const parts = wallStr.trim().split(":").map(Number);
 const wallS = parts.reduce((a, p) => a * 60 + p, 0);
 const rssKb = Number(/Maximum resident set size \(kbytes\): (\d+)/.exec(time)?.[1] ?? 0);
