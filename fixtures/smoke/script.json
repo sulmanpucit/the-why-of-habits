@@ -1,0 +1,11 @@
+{
+  "id": "tts-smoke",
+  "title": "TTS smoke test",
+  "voice": "en-US-AvaNeural",
+  "rate": "+8%",
+  "seed": "smoke-v1",
+  "accent": "#FFD23F",
+  "scenes": [
+    { "id": "hook", "icon": "Armchair", "narration": "Why do people always push their chair in before they leave? It is a well-known habit." }
+  ]
+}

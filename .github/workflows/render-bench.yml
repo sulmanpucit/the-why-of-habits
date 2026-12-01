@@ -1,0 +1,118 @@
+name: Render benchmark
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: render-bench
+env:
+  APT_LIBS: ffmpeg libnss3 libdbus-1-3 libatk1.0-0 libasound2t64 libxrandr2 libxkbcommon-dev libxfixes3 libxcomposite1 libxdamage1 libgbm-dev libcups2 libcairo2 libpango-1.0-0 libatk-bridge2.0-0
+jobs:
+  tts-smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      result: ${{ steps.summary.outputs.result }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -r packages/audio/python/requirements.txt
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: edge-tts attempts
+        continue-on-error: true
+        run: |
+          mkdir -p bench
+          echo "[]" > bench/tts-smoke.json
+          for i in 1 2 3; do
+            if pnpm run pipeline tts --script fixtures/smoke/script.json --out-dir out/smoke > bench/tts-$i.log 2>&1; then
+              ok=true; err=""
+            else
+              ok=false; err=$(tail -c 300 bench/tts-$i.log | tr '\n"' '  ')
+            fi
+            jq --argjson ok "$ok" --arg err "$err" --argjson n "$i" '. + [{attempt:$n, ok:$ok, error:$err}]' bench/tts-smoke.json > bench/t.json && mv bench/t.json bench/tts-smoke.json
+            [ "$i" -lt 3 ] && sleep 20
+          done
+      - id: summary
+        run: |
+          passed=$(jq '[.[]|select(.ok)]|length' bench/tts-smoke.json)
+          if [ "$passed" -ge 2 ]; then echo "result=PASS" >> "$GITHUB_OUTPUT"; else echo "result=FAIL" >> "$GITHUB_OUTPUT"; fi
+          echo "edge-tts passed $passed/3"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: tts-smoke
+          path: bench/tts-smoke.json
+          retention-days: 7
+  render:
+    needs: tts-smoke
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        cut: [short45, short75]
+        conc: [2, 4]
+    steps:
+      - uses: actions/checkout@v7
+      - run: sudo apt-get update && sudo apt-get install -y $APT_LIBS
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/cache@v6
+        with:
+          path: node_modules/.remotion
+          key: remotion-browser-${{ hashFiles('pnpm-lock.yaml') }}
+      - name: Render with benchmark
+        env:
+          CUT: ${{ matrix.cut }}
+          CONCURRENCY: ${{ matrix.conc }}
+          TTS_SMOKE_RESULT: ${{ needs.tts-smoke.outputs.result }}
+        run: |
+          mkdir -p bench out
+          /bin/bash scripts/mem-sampler.sh &
+          SAMPLER=$!
+          /usr/bin/time -v -o "bench/time-$CUT-c$CONCURRENCY.txt" pnpm run pipeline render --dir "fixtures/$CUT" --out "out/$CUT.mp4" --concurrency "$CONCURRENCY"
+          kill $SAMPLER || true
+          nproc; free -m
+          node scripts/collect-bench.mjs
+      - name: Assert output format
+        run: |
+          f=out/${{ matrix.cut }}.mp4
+          v() { ffprobe -v error -select_streams v:0 -show_entries "stream=$1" -of default=nw=1:nk=1 "$f"; }
+          [ "$(v width)" = 1080 ] && [ "$(v height)" = 1920 ] && [ "$(v codec_name)" = h264 ] && [ "$(v pix_fmt)" = yuv420p ]
+          [ "$(ffprobe -v error -select_streams a:0 -show_entries stream=codec_name -of default=nw=1:nk=1 "$f")" = aac ]
+      - uses: actions/upload-artifact@v7
+        with:
+          name: short-mp4-${{ matrix.cut }}-c${{ matrix.conc }}
+          path: out/${{ matrix.cut }}.mp4
+          retention-days: 7
+      - uses: actions/upload-artifact@v7
+        with:
+          name: bench-${{ matrix.cut }}-c${{ matrix.conc }}
+          path: bench/benchmark-*.json
+          retention-days: 7
+  determinism:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - run: sudo apt-get update && sudo apt-get install -y $APT_LIBS
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: /bin/bash scripts/verify-determinism.sh fixtures/short45 2
