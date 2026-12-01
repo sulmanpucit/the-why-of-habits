@@ -39,7 +39,7 @@ Plans:
 
 **Wave 3** *(blocked on Wave 2 completion)*
 
-- [ ] 01-02-PLAN.md — D-01 caption pages, D-02 icon/shape scenes, D-03 tokens, BRAND.md, determinism proof
+- [x] 01-02-PLAN.md — D-01 caption pages, D-02 icon/shape scenes, D-03 tokens, BRAND.md, determinism proof
 
 **Wave 4** *(blocked on Wave 3 completion)*
 
@@ -102,7 +102,7 @@ Plans:
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation, Render Feasibility & Platform Unblocking | 3/7 | In Progress|  |
+| 1. Foundation, Render Feasibility & Platform Unblocking | 4/7 | In Progress|  |
 | 2. Content Engine & Audio (Local Dry Run) | 0/TBD | Not started | - |
 | 3. Orchestration & YouTube Publishing | 0/TBD | Not started | - |
 | 4. Hardening & Growth | 0/TBD | Not started | - |
