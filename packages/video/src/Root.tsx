@@ -1,11 +1,11 @@
 import React from "react";
 import { Composition } from "remotion";
-import { VideoPropsSchema, type VideoProps } from "@pe/core";
+import { BRAND, VideoPropsSchema, type VideoProps } from "@pe/core";
 import { Short } from "./Short";
 
 const defaultProps: VideoProps = {
   seed: "default",
-  accent: "#FFD23F",
+  accent: BRAND.accent,
   fps: 30,
   tailMs: 600,
   audioFile: "narration.mp3",
