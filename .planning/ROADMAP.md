@@ -35,7 +35,7 @@ Plans:
 
 **Wave 2** *(blocked on Wave 1 completion)*
 
-- [ ] 01-07-PLAN.md — Walking skeleton part 2: EdgeTtsProvider + getTtsProvider, Remotion Short + renderShort, tts/render CLI, E2E smoke GREEN, voice/rate tune, 45s + 75s fixtures
+- [x] 01-07-PLAN.md — Walking skeleton part 2: EdgeTtsProvider + getTtsProvider, Remotion Short + renderShort, tts/render CLI, E2E smoke GREEN, voice/rate tune, 45s + 75s fixtures
 
 **Wave 3** *(blocked on Wave 2 completion)*
 
@@ -102,7 +102,7 @@ Plans:
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation, Render Feasibility & Platform Unblocking | 2/7 | In Progress|  |
+| 1. Foundation, Render Feasibility & Platform Unblocking | 3/7 | In Progress|  |
 | 2. Content Engine & Audio (Local Dry Run) | 0/TBD | Not started | - |
 | 3. Orchestration & YouTube Publishing | 0/TBD | Not started | - |
 | 4. Hardening & Growth | 0/TBD | Not started | - |
