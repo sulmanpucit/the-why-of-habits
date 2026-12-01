@@ -31,7 +31,7 @@ Build a hands-off daily pipeline that turns an everyday-habit topic into an accu
 Plans:
 **Wave 1**
 
-- [ ] 01-01-PLAN.md — Walking skeleton part 1: package gate, pnpm monorepo with exact pins, failing E2E smoke, core schemas/props + TtsProvider/timing contracts
+- [x] 01-01-PLAN.md — Walking skeleton part 1: package gate, pnpm monorepo with exact pins, failing E2E smoke, core schemas/props + TtsProvider/timing contracts
 - [ ] 01-04-PLAN.md — Platform setup checklist + human account/app creation (Google OAuth in production, Meta app, TikTok app), status doc
 
 **Wave 2** *(blocked on Wave 1 completion)*
@@ -106,7 +106,7 @@ Plans:
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation, Render Feasibility & Platform Unblocking | 0/6 | Not started | - |
+| 1. Foundation, Render Feasibility & Platform Unblocking | 1/7 | In Progress|  |
 | 2. Content Engine & Audio (Local Dry Run) | 0/TBD | Not started | - |
 | 3. Orchestration & YouTube Publishing | 0/TBD | Not started | - |
 | 4. Instagram, TikTok & Hardening | 0/TBD | Not started | - |
