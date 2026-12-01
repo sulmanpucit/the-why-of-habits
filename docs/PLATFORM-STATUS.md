@@ -6,9 +6,9 @@ No secrets in this file (D-08). Scope: YouTube Shorts only (D-16).
 |------|-------|------|----------|------------|
 | Registration country | Portugal (owner choice; YPP available) | 2026-12-01 | Owner reply | Set Studio country of residence |
 | YouTube channel | DONE: "The Why Of Habits" @TheWhyOfHabits, Brand Account under owner's Google account | 2026-12-01 | Channel ID UC8ELUJFtbGggTuPdx0QBE-w | Phone-verify in Studio |
-| GitHub repo + policy pages | PENDING | | | |
+| GitHub repo + policy pages | DONE: public `sulmanpucit/the-why-of-habits`; Pages serves home, privacy, terms (HTTP 200) | 2026-12-01 | https://sulmanpucit.github.io/the-why-of-habits/ | |
 | GCP project | DONE: `why-of-habits-pipeline`, YouTube Data API v3 enabled | 2026-12-01 | Cloud console | |
-| Google OAuth consent | PENDING | | | |
+| Google OAuth consent | In production (External, unverified, 0/100 user cap); scopes youtube.upload + youtube; authorized domain sulmanpucit.github.io | 2026-12-01 | Google Auth Platform > Audience | Unverified-app screen expected at token mint (Plan 05) |
 | Desktop OAuth client | DONE: `pipeline-desktop` exists (yes) | 2026-12-01 | Google Auth Platform > Clients | Owner rotates secret (see Blockers) |
 | Refresh token issued | PENDING | | | Plan 05 |
 | YouTube public test | PENDING | | | Plan 05 |
