@@ -1,0 +1,11 @@
+node_modules
+.venv
+out/
+bench/
+.remotion
+.env
+.env.*
+*.token*
+client_secret*.json
+credentials*.json
+*.pem

@@ -1,0 +1,13 @@
+{
+  "name": "@pe/core",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@remotion/captions": "4.0.548",
+    "zod": "4.6.7"
+  }
+}

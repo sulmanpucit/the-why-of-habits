@@ -1,0 +1,13 @@
+{
+  "name": "@pe/audio",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@pe/core": "workspace:*",
+    "p-retry": "9.0.0"
+  }
+}

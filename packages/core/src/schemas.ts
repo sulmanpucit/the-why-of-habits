@@ -1,0 +1,58 @@
+import { z } from "zod";
+
+export const WordTimingSchema = z.object({
+  text: z.string(),
+  startMs: z.number(),
+  endMs: z.number(),
+});
+
+export const SceneSchema = z.object({
+  id: z.string(),
+  narration: z.string(),
+  icon: z.string(),
+});
+
+export const ScriptSchema = z.object({
+  id: z.string(),
+  title: z.string(),
+  voice: z.string().default("en-US-AvaNeural"),
+  rate: z
+    .string()
+    .regex(/^[+-]\d{1,2}%$/)
+    .default("+8%"),
+  seed: z.string(),
+  accent: z.string().regex(/^#[0-9a-fA-F]{6}$/),
+  scenes: z.array(SceneSchema).min(1),
+});
+
+export const CaptionSchema = z.object({
+  text: z.string(),
+  startMs: z.number(),
+  endMs: z.number(),
+  timestampMs: z.number().nullable(),
+  confidence: z.number().nullable(),
+});
+
+export const VideoPropsSchema = z.object({
+  seed: z.string(),
+  accent: z.string(),
+  fps: z.literal(30),
+  tailMs: z.number(),
+  audioFile: z.string(),
+  audioDurationMs: z.number(),
+  title: z.string(),
+  scenes: z.array(
+    z.object({
+      id: z.string(),
+      icon: z.string(),
+      startMs: z.number(),
+      endMs: z.number(),
+    }),
+  ),
+  captions: z.array(CaptionSchema),
+});
+
+export type Script = z.infer<typeof ScriptSchema>;
+export type WordTiming = z.infer<typeof WordTimingSchema>;
+export type Caption = z.infer<typeof CaptionSchema>;
+export type VideoProps = z.infer<typeof VideoPropsSchema>;
