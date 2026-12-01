@@ -1,0 +1,41 @@
+import type { Script, VideoProps, WordTiming } from "./schemas";
+
+const countTokens = (s: string): number => s.split(/\s+/).filter(Boolean).length;
+
+/** Pure: maps a script plus TTS word timings to Remotion props. No Node imports (bundled by Remotion). */
+export function buildVideoProps(script: Script, words: WordTiming[], audioDurationMs: number): VideoProps {
+  const captions = words.map((w, i) => ({
+    text: i === 0 ? w.text : ` ${w.text}`,
+    startMs: w.startMs,
+    endMs: w.endMs,
+    timestampMs: w.startMs,
+    confidence: null,
+  }));
+
+  const lastIdx = words.length - 1;
+  let cursor = 0;
+  const scenes = script.scenes.map((scene) => {
+    const n = Math.max(1, countTokens(scene.narration));
+    const first = Math.min(cursor, lastIdx);
+    const last = Math.min(cursor + n - 1, lastIdx);
+    cursor += n;
+    return {
+      id: scene.id,
+      icon: scene.icon,
+      startMs: words[first]?.startMs ?? 0,
+      endMs: words[last]?.endMs ?? audioDurationMs,
+    };
+  });
+
+  return {
+    seed: script.seed,
+    accent: script.accent,
+    fps: 30,
+    tailMs: 600,
+    audioFile: "narration.mp3",
+    audioDurationMs,
+    title: script.title,
+    scenes,
+    captions,
+  };
+}
