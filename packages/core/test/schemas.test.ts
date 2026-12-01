@@ -1,0 +1,67 @@
+import { describe, it, expect } from "vitest";
+import { ScriptSchema, VideoPropsSchema, buildVideoProps } from "../src/index";
+
+const script = {
+  id: "chair-push",
+  title: "Why people push their chair in",
+  seed: "abc123",
+  accent: "#ff5a36",
+  scenes: [
+    { id: "s1", narration: "Why do people push", icon: "armchair" },
+    { id: "s2", narration: "their chair in?", icon: "brain" },
+  ],
+};
+
+const words = [
+  { text: "Why", startMs: 0, endMs: 200 },
+  { text: "do", startMs: 200, endMs: 300 },
+  { text: "people", startMs: 300, endMs: 600 },
+  { text: "push", startMs: 600, endMs: 900 },
+  { text: "their", startMs: 900, endMs: 1100 },
+  { text: "chair", startMs: 1100, endMs: 1400 },
+  { text: "in", startMs: 1400, endMs: 1600 },
+];
+
+describe("ScriptSchema", () => {
+  it("parses and applies defaults", () => {
+    const s = ScriptSchema.parse(script);
+    expect(s.voice).toBe("en-US-AvaNeural");
+    expect(s.rate).toBe("+8%");
+  });
+
+  it("rejects bad rate", () => {
+    expect(() => ScriptSchema.parse({ ...script, rate: "fast" })).toThrow();
+  });
+
+  it("rejects empty scenes", () => {
+    expect(() => ScriptSchema.parse({ ...script, scenes: [] })).toThrow();
+  });
+});
+
+describe("buildVideoProps", () => {
+  const props = buildVideoProps(ScriptSchema.parse(script), words, 1650);
+
+  it("maps captions from words", () => {
+    expect(props.captions).toHaveLength(words.length);
+    props.captions.forEach((c, i) => {
+      expect(c.startMs).toBe(words[i].startMs);
+      expect(c.timestampMs).toBe(words[i].startMs);
+      expect(c.confidence).toBeNull();
+    });
+    expect(props.captions[0].text).toBe("Why");
+    expect(props.captions[1].text).toBe(" do");
+    expect(props.audioDurationMs).toBe(1650);
+  });
+
+  it("is VideoPropsSchema-valid", () => {
+    expect(() => VideoPropsSchema.parse(props)).not.toThrow();
+    expect(props.fps).toBe(30);
+    expect(props.tailMs).toBe(600);
+    expect(props.audioFile).toBe("narration.mp3");
+  });
+
+  it("assigns scene ranges from word token ranges", () => {
+    expect(props.scenes[0]).toEqual({ id: "s1", icon: "armchair", startMs: 0, endMs: 900 });
+    expect(props.scenes[1]).toEqual({ id: "s2", icon: "brain", startMs: 900, endMs: 1600 });
+  });
+});
