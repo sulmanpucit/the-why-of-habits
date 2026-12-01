@@ -2,20 +2,20 @@
 
 ## Overview
 
-Build a hands-off daily pipeline that turns an everyday-habit topic into an accurate, non-templated psychology short and publishes it to YouTube Shorts, Instagram Reels, and TikTok. The order is: prove a real captioned video renders on a free runner (while starting the platform-approval clocks), build the content/fact-check/variation engine into a full local dry run, automate it on GitHub Actions with YouTube going live, then add Instagram, TikTok, and long-run hardening.
+Build a hands-off daily pipeline that turns an everyday-habit topic into an accurate, non-templated psychology short and publishes it to YouTube Shorts (scope narrowed 2026-12-01: Instagram and TikTok dropped). The order is: prove a real captioned video renders on a free runner (while starting the platform-approval clocks), build the content/fact-check/variation engine into a full local dry run, automate it on GitHub Actions with YouTube going live, then long-run hardening.
 
 ## Phases
 
 - [ ] **Phase 1: Foundation, Render Feasibility & Platform Unblocking** - A real voiced, captioned short renders on a free GitHub runner; platform approvals are in flight
 - [ ] **Phase 2: Content Engine & Audio (Local Dry Run)** - Topic to fact-checked, varied, QA-passed pair of videos end to end locally without publishing
 - [ ] **Phase 3: Orchestration & YouTube Publishing** - Daily scheduled, idempotent, alerting run that publishes to YouTube Shorts for real
-- [ ] **Phase 4: Instagram, TikTok & Hardening** - Remaining platforms live, backlog self-replenishes, performance is logged
+- [ ] **Phase 4: Hardening & Growth** - Backlog self-replenishes, performance is logged
 
 ## Phase Details
 
 ### Phase 1: Foundation, Render Feasibility & Platform Unblocking
 
-**Goal**: A real voiced, word-captioned 1080x1920 short renders on a free GitHub Actions runner, and all external lead-time platform items are started.
+**Goal**: A real voiced, word-captioned 1080x1920 short renders on a free GitHub Actions runner, and YouTube publishing access is unblocked.
 **Mode:** mvp
 **Depends on**: Nothing (first phase)
 **Requirements**: RENDER-01, RENDER-02, RENDER-03, AUDIO-01, PUB-05
@@ -25,14 +25,13 @@ Build a hands-off daily pipeline that turns an everyday-habit topic into an accu
   2. Re-rendering the same props yields the same video (no unseeded randomness).
   3. A ~75s cut renders on a free GitHub Actions runner within time and memory limits, with the benchmark recorded.
   4. A live public test upload to YouTube from the production-mode Google project confirms the video is actually public and the OAuth consent screen is "In production" (refresh token survives beyond 7 days).
-  5. The Meta app is configured and the TikTok audit is submitted, with their status recorded.
 
 **Plans**: 7 plans
 Plans:
 **Wave 1**
 
 - [x] 01-01-PLAN.md — Walking skeleton part 1: package gate, pnpm monorepo with exact pins, failing E2E smoke, core schemas/props + TtsProvider/timing contracts
-- [ ] 01-04-PLAN.md — Platform setup checklist + human account/app creation (Google OAuth in production, Meta app, TikTok app), status doc
+- [ ] 01-04-PLAN.md — Platform setup checklist + YouTube channel / Google OAuth in production (Instagram/TikTok/Meta dropped 2026-12-01), status doc
 
 **Wave 2** *(blocked on Wave 1 completion)*
 
@@ -48,20 +47,20 @@ Plans:
 
 **Wave 5** *(blocked on Wave 4 completion)*
 
-- [ ] 01-05-PLAN.md — YouTube test publisher, token bootstrap to Secrets, live public upload from artifact + delete, TikTok audit, final status
+- [ ] 01-05-PLAN.md — YouTube test publisher, token bootstrap to Secrets, live public upload from artifact + delete, final status (TikTok audit dropped)
 - [ ] 01-06-PLAN.md — D-07 gate: record verdict; Kokoro + Whisper alignment only if edge-tts failed on runners
 
 **UI hint**: yes
 
 ### Phase 2: Content Engine & Audio (Local Dry Run)
 
-**Goal**: One command takes the next backlog topic to two QA-passed, fact-checked, visibly varied cuts plus metadata, without publishing.
+**Goal**: One command takes the next backlog topic to a QA-passed, fact-checked, visibly varied Shorts cut plus metadata, without publishing.
 **Mode:** mvp
 **Depends on**: Phase 1
 **Requirements**: TOPIC-01, TOPIC-02, TOPIC-03, SCRIPT-01, SCRIPT-02, SCRIPT-03, SCRIPT-04, FACT-01, FACT-02, FACT-03, FACT-04, FACT-05, FACT-06, VAR-01, VAR-02, VAR-03, VAR-04, VAR-05, AUDIO-02, AUDIO-03, AUDIO-04, RENDER-04, META-01, OPS-08
 **Success Criteria** (what must be TRUE):
 
-  1. Running the dry-run command picks the next topic from a seeded 60+ topic backlog, never repeats a used slug or concept, and outputs a ~45s cut and a 61-75s cut with per-platform metadata (title under 100 chars, 3-5 hashtags, description with verified sources and series tag).
+  1. Running the dry-run command picks the next topic from a seeded 60+ topic backlog, never repeats a used slug or concept, and outputs a ~45s Shorts cut with YouTube metadata (title under 100 chars, 3-5 hashtags, description with verified sources and series tag).
   2. A script citing a myth-denylist finding, an unverifiable study, or a medical claim is rejected or rewritten; if the capped rewrite loop is exhausted the run fails closed with no output cleared for publish.
   3. Consecutive dry-run videos visibly differ in archetype, scene components, layout, accent, pacing, and hook pattern, and a too-similar script is rejected by the similarity gate; some videos use a loopable ending.
   4. Voice and captions stay in sync (Whisper-validated), Kokoro takes over automatically when edge-tts fails, and a ducked CC0 music bed plays under narration.
@@ -86,19 +85,16 @@ Plans:
 
 **Plans**: TBD
 
-### Phase 4: Instagram, TikTok & Hardening
+### Phase 4: Hardening & Growth
 
-**Goal**: The remaining two platforms publish daily with one distinct cut each, and the channel sustains itself with fresh topics and a performance log.
+**Goal**: The channel sustains itself with fresh topics and a performance log.
 **Mode:** mvp
 **Depends on**: Phase 3
-**Requirements**: PUB-02, PUB-03, PUB-04, TOPIC-04, OPS-09
+**Requirements**: TOPIC-04, OPS-09
 **Success Criteria** (what must be TRUE):
 
-  1. The ~45s cut appears on Instagram Reels via the Graph API, and the long-lived token rotates without manual action.
-  2. The 61-75s cut reaches TikTok via the configured mode (direct-post, inbox, or disabled), with inbox or manual fallback until the audit passes.
-  3. Each platform receives exactly one cut per day, with no identical cross-posts or watermarks.
-  4. A weekly job adds new deduped habit topics to the backlog without manual input.
-  5. A CSV in the repo records views per video and per hook pattern.
+  1. A weekly job adds new deduped habit topics to the backlog without manual input.
+  2. A CSV in the repo records views per video and per hook pattern.
 
 **Plans**: TBD
 
@@ -109,4 +105,4 @@ Plans:
 | 1. Foundation, Render Feasibility & Platform Unblocking | 1/7 | In Progress|  |
 | 2. Content Engine & Audio (Local Dry Run) | 0/TBD | Not started | - |
 | 3. Orchestration & YouTube Publishing | 0/TBD | Not started | - |
-| 4. Instagram, TikTok & Hardening | 0/TBD | Not started | - |
+| 4. Hardening & Growth | 0/TBD | Not started | - |

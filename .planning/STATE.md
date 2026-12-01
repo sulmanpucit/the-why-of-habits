@@ -50,7 +50,8 @@ Progress: [░░░░░░░░░░] 0%
 
 Decisions are logged in PROJECT.md Key Decisions table.
 
-- [Roadmap]: External lead-time items (OAuth in production, YouTube public test upload, Meta app, TikTok audit) front-loaded into Phase 1.
+- [Roadmap]: External lead-time items (OAuth in production, YouTube public test upload) front-loaded into Phase 1.
+- [2026-12-01]: Scope narrowed to YouTube Shorts only (D-16); one ~45s cut per topic; channel "The Why Of Habits" (@TheWhyOfHabits), Portugal; repo `the-why-of-habits` (D-17).
 
 ### Pending Todos
 
@@ -61,7 +62,6 @@ None yet.
 - [Phase 1]: YouTube unverified-project privacy conflict between research files; resolve with live public test upload.
 - [Phase 1]: Open decisions: public vs private repo, one job vs two for render/publish, re-confirm Remotion license.
 - [Phase 2]: edge-tts may be blocked from runner IPs (Kokoro becomes primary if so).
-- [Phase 4]: TikTok audit outcome for a personal app unknown; inbox fallback planned.
 
 ## Deferred Items
 

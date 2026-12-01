@@ -4,7 +4,7 @@
 
 **Psychology Explained**
 
-A fully automated pipeline that produces and publishes one English short-form video per day explaining the psychology behind everyday human habits — e.g. "why people push their chair in when they leave". Each video is an original, research-grounded motion-graphics short rendered with Remotion and posted to YouTube Shorts, Instagram Reels, and TikTok. The goal is a monetizable faceless channel (US/UK/EU-registered accounts) that runs hands-off on free infrastructure.
+A fully automated pipeline that produces and publishes one English short-form video per day explaining the psychology behind everyday human habits — e.g. "why people push their chair in when they leave". Each video is an original, research-grounded motion-graphics short rendered with Remotion and posted to **YouTube Shorts only** (channel "The Why Of Habits", @TheWhyOfHabits; Instagram and TikTok dropped 2026-12-01). The goal is a monetizable faceless channel (Portugal-registered) that runs hands-off on free infrastructure.
 
 **Core Value:** Every day, without human involvement, a scientifically accurate, non-templated psychology short is rendered and published — accurate and original enough that platforms keep it monetizable.
 
@@ -13,8 +13,8 @@ A fully automated pipeline that produces and publishes one English short-form vi
 - **Budget**: Near zero — only Claude Haiku API (~$1–3/mo); free TTS; free GitHub Actions minutes
 - **Tech stack**: Remotion (React/TypeScript, Node) for rendering; Claude Haiku for script + fact-check; free TTS
 - **Runtime**: GitHub Actions scheduled workflow — job must render + upload within free-tier limits and runner time caps
-- **Cadence**: 1 video/day (two cuts) — avoids content-farm signals
-- **Platform APIs**: YouTube/TikTok require app verification/audit before public posting; Instagram requires Meta app + Business/Creator account
+- **Cadence**: 1 video/day (one ~45s cut) — avoids content-farm signals
+- **Platform APIs**: YouTube Data API v3 only. Google OAuth consent screen must be "In production" (homepage + privacy policy on GitHub Pages) before minting the refresh token
 - **Policy**: Must stay clear of YouTube's inauthentic/reused content policies and platform AI-disclosure rules
 - **Language**: English only
 
@@ -74,6 +74,8 @@ A fully automated pipeline that produces and publishes one English short-form vi
 | Kevin MacLeod (CC-BY) | Requires attribution in every description; automatable but adds a failure mode |
 
 ### Publishing
+
+> **Scope (2026-12-01): YouTube Shorts only.** The Instagram and TikTok rows below are retained research for a possible v2 (PLAT-01/02) and must not be built in v1.
 
 | Platform | Mechanism | Library | Key facts |
 |----------|-----------|---------|-----------|

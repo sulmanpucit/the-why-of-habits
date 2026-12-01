@@ -1,3 +1,5 @@
+> **Scope note (2026-12-01):** v1 is YouTube Shorts only. Instagram/TikTok material below is historical research kept for a possible v2 (see PROJECT.md).
+
 # Domain Pitfalls
 
 **Domain:** Automated faceless psychology-shorts pipeline (Remotion + Claude Haiku + edge-tts, GitHub Actions, YouTube Shorts / Instagram Reels / TikTok)

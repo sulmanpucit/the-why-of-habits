@@ -2,7 +2,7 @@
 
 ## What This Is
 
-A fully automated pipeline that produces and publishes one English short-form video per day explaining the psychology behind everyday human habits — e.g. "why people push their chair in when they leave". Each video is an original, research-grounded motion-graphics short rendered with Remotion and posted to YouTube Shorts, Instagram Reels, and TikTok. The goal is a monetizable faceless channel (US/UK/EU-registered accounts) that runs hands-off on free infrastructure.
+A fully automated pipeline that produces and publishes one English short-form video per day explaining the psychology behind everyday human habits — e.g. "why people push their chair in when they leave". Each video is an original, research-grounded motion-graphics short rendered with Remotion and posted to YouTube Shorts (channel "The Why Of Habits", @TheWhyOfHabits). The goal is a monetizable faceless channel (Portugal-registered)  that runs hands-off on free infrastructure.
 
 ## Core Value
 
@@ -17,16 +17,13 @@ Every day, without human involvement, a scientifically accurate, non-templated p
 ### Active
 
 - [ ] Topic engine: maintains a backlog of everyday-habit topics, picks the next one, and never repeats a topic
-- [ ] Script generation (Claude Haiku): hook → observed habit → psychological explanation naming the real concept/study → payoff, in two lengths (~45s for Shorts/Reels, 61–75s for TikTok)
+- [ ] Script generation (Claude Haiku): hook → observed habit → psychological explanation naming the real concept/study → payoff, as one ~45s Shorts cut
 - [ ] Automatic fact-check pass: script claims are checked against named research; weak or myth-based claims are rejected or rewritten before render
 - [ ] Anti-template variation: hooks, layouts, color accents, pacing, and scene compositions vary per video so the channel doesn't read as mass-produced
 - [ ] Free TTS voiceover (edge-tts or equivalent) with word-level timings
 - [ ] Remotion motion-graphics renderer: 1080×1920, animated illustrations/icons/kinetic text, word-by-word highlighted captions, consistent brand identity
-- [ ] Two renders per topic (short cut + TikTok cut) from one script
-- [ ] Metadata generation: title, description, hashtags, per-platform
+- [ ] Metadata generation: title, description, hashtags for YouTube Shorts
 - [ ] Auto-publish to YouTube Shorts via YouTube Data API v3
-- [ ] Auto-publish to Instagram Reels via Instagram Graph API (Business/Creator account)
-- [ ] Publish to TikTok — Content Posting API (subject to audit) or a fallback path
 - [ ] Daily scheduled run on GitHub Actions (free tier), with secrets in GitHub Secrets and run state persisted in the repo
 - [ ] Optional review gate switch (off by default) to pause auto-publish and require approval if a platform flags the channel
 - [ ] Failure handling: a failed step doesn't publish a broken video; failures are reported (e.g. GitHub issue/notification)
@@ -38,7 +35,7 @@ Every day, without human involvement, a scientifically accurate, non-templated p
 - Stock footage and AI-generated imagery — motion graphics chosen for consistency, cost, and no licensing risk
 - Paid premium TTS (ElevenLabs) and paid video generation — near-zero budget
 - Analytics dashboard, sponsorship/affiliate management — monetization beyond platform payouts handled manually later
-- Facebook Reels and other platforms — focus on YouTube, Instagram, TikTok first
+- Instagram Reels, TikTok, Facebook Reels and other platforms — YouTube Shorts only (scope decision 2026-12-01); revisit after the YouTube channel has traction
 - Paid servers / VPS — GitHub Actions free tier is the runtime
 
 ## Context
@@ -60,8 +57,8 @@ Research completed 2026-11-30 (informal, pre-roadmap):
 - **Budget**: Near zero — only Claude Haiku API (~$1–3/mo); free TTS; free GitHub Actions minutes
 - **Tech stack**: Remotion (React/TypeScript, Node) for rendering; Claude Haiku for script + fact-check; free TTS
 - **Runtime**: GitHub Actions scheduled workflow — job must render + upload within free-tier limits and runner time caps
-- **Cadence**: 1 video/day (two cuts) — avoids content-farm signals
-- **Platform APIs**: YouTube/TikTok require app verification/audit before public posting; Instagram requires Meta app + Business/Creator account
+- **Cadence**: 1 video/day (one cut) — avoids content-farm signals
+- **Platform APIs**: YouTube Data API v3 only; Google OAuth consent screen must be "In production" before minting the refresh token
 - **Policy**: Must stay clear of YouTube's inauthentic/reused content policies and platform AI-disclosure rules
 - **Language**: English only
 
@@ -75,8 +72,9 @@ Research completed 2026-11-30 (informal, pre-roadmap):
 | Claude Haiku for scripts + fact-check | ~$1–3/mo, reliable writing quality within near-zero budget | — Pending |
 | Free TTS (edge-tts or similar) | Near-zero budget; provides word boundaries for captions | — Pending |
 | GitHub Actions as runtime | Free, scheduled, no machine needs to stay on | — Pending |
-| Two cuts per topic (~45s + 61–75s) | Shorts/Reels perform best <60s; TikTok Creator Rewards requires >1 min | — Pending |
-| US/UK/EU-registered accounts | Unlocks YPP, TikTok Creator Rewards, Instagram programs | — Pending |
+| ~~Two cuts per topic (~45s + 61–75s)~~ One ~45s cut per topic | TikTok dropped, so the >1 min cut has no destination; Shorts perform best <60s | ✓ Decided 2026-12-01 |
+| Portugal-registered YouTube channel (Brand Account under owner's Google account) | YPP is available in Portugal; owner chose PT | ✓ Decided 2026-12-01 |
+| YouTube Shorts only (Instagram + TikTok dropped) | Owner decision: one platform, less approval overhead (no Meta app review, no TikTok audit) | ✓ Decided 2026-12-01 |
 | English only, 1 video/day | Highest-paying audience; steady cadence avoids mass-production signals | — Pending |
 
 ## Evolution
@@ -97,4 +95,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-11-30 after initialization*
+*Last updated: 2026-12-01 — scope narrowed to YouTube Shorts only*

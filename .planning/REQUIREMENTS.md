@@ -15,7 +15,7 @@
 ### Script
 
 - [ ] **SCRIPT-01**: Pipeline generates a structured JSON script (hook, habit, concept, payoff; per-scene narration) via `claude-haiku-5-5`
-- [ ] **SCRIPT-02**: Each topic yields two scripts — ~45s (Shorts/Reels) and 61–75s (TikTok) — where the long cut adds depth, not filler
+- [ ] **SCRIPT-02**: Each topic yields one ~45s Shorts script (hard cap 60s) that delivers the full hook → habit → concept → payoff arc
 - [ ] **SCRIPT-03**: The hook delivers text and voice at frame 0 and its promise is paid off in the script
 - [ ] **SCRIPT-04**: Scripts contain no medical/diagnostic claims or therapy advice (guardrail + check)
 
@@ -47,20 +47,17 @@
 
 - [ ] **RENDER-01**: Remotion renders 1080×1920 H.264 motion-graphics videos from JSON props, deterministically (no unseeded randomness)
 - [ ] **RENDER-02**: Word-by-word highlighted captions render within platform safe zones
-- [ ] **RENDER-03**: Both cuts render successfully on a free GitHub Actions runner within time/memory limits
+- [ ] **RENDER-03**: The Shorts cut (benchmarked at the 75s worst case) renders successfully on a free GitHub Actions runner within time/memory limits
 - [ ] **RENDER-04**: A QA gate checks duration, resolution, audio present, caption count, caption overflow, contrast, and loudness (~-14 LUFS) and blocks publish on failure
 
 ### Metadata
 
-- [ ] **META-01**: Pipeline generates per-platform title (<100 chars), description (with sources), and 3–5 hashtags
+- [ ] **META-01**: Pipeline generates a YouTube title (<100 chars), description (with sources), and 3–5 hashtags
 
 ### Publishing
 
-- [ ] **PUB-01**: The ~45s cut auto-publishes to YouTube Shorts via YouTube Data API v3, and the pipeline asserts the video is actually public
-- [ ] **PUB-02**: The ~45s cut auto-publishes to Instagram Reels via Graph API (resumable upload, R2 fallback), with long-lived token rotation
-- [ ] **PUB-03**: The 61–75s cut publishes to TikTok via a publisher with direct-post / inbox / disabled modes (inbox or manual fallback until audit passes)
-- [ ] **PUB-04**: Only one cut per platform is ever uploaded; no identical cross-posts or watermarks
-- [ ] **PUB-05**: Platform access is unblocked: Google OAuth consent screen "In production", Meta app configured, TikTok audit submitted
+- [ ] **PUB-01**: The Shorts cut auto-publishes to YouTube Shorts via YouTube Data API v3, and the pipeline asserts the video is actually public
+- [ ] **PUB-05**: YouTube access is unblocked: Google OAuth consent screen "In production" (homepage + privacy policy hosted on GitHub Pages), refresh token minted, live public test upload verified
 
 ### Operations
 
@@ -68,7 +65,7 @@
 - [ ] **OPS-02**: Run state (topic history, manifest, per-platform publish ledger) persists on a dedicated `state` branch; MP4s are never committed
 - [ ] **OPS-03**: A re-run never double-posts: per-platform receipts, "attempting" markers, and reconcile-before-retry
 - [ ] **OPS-04**: Failures open (or update) a single GitHub issue with a log link; retries are bounded
-- [ ] **OPS-05**: Token health is checked each run and alerts fire before OAuth/Instagram/TikTok tokens expire
+- [ ] **OPS-05**: Token health is checked each run and alerts fire before the Google OAuth refresh token is revoked or expires
 - [ ] **OPS-06**: An external dead-man's switch alerts if the daily run stops happening (incl. 60-day schedule auto-disable)
 - [ ] **OPS-07**: A review-gate switch (off by default) pauses publishing and requires approval
 - [ ] **OPS-08**: A dry-run mode produces and renders without publishing
@@ -80,6 +77,8 @@
 - **TRUST-02**: Automatic per-platform AI/synthetic-content disclosure flags (set manually per platform policy until then; re-check rules before go-live)
 - **GROW-01**: Hook A/B feedback loop driven by performance log
 - **GROW-02**: Second rotating voice
+- **PLAT-01**: Instagram Reels publishing (was PUB-02; dropped from v1 2026-12-01)
+- **PLAT-02**: TikTok publishing (was PUB-03; dropped from v1 2026-12-01)
 
 ## Out of Scope
 
@@ -90,7 +89,7 @@
 | Stock footage / AI-generated imagery | Motion graphics only — consistency, cost, no licensing/reuse risk |
 | Paid TTS or video generation | Near-zero budget |
 | Analytics dashboard, sponsorship tooling | CSV log is enough; monetization beyond payouts handled manually |
-| Facebook Reels / other platforms | Focus on YouTube, Instagram, TikTok |
+| Instagram Reels, TikTok, Facebook Reels, other platforms | Owner decision 2026-12-01: YouTube Shorts only (see PLAT-01/02 in v2) |
 | Paid servers / VPS | GitHub Actions free tier is the runtime |
 | Engagement bots, auto-comments | ToS violation and ban risk |
 | Uploading both cuts to YouTube | Near-duplicate repetition signal |
@@ -136,17 +135,14 @@
 | OPS-05 | Phase 3 | Pending |
 | OPS-06 | Phase 3 | Pending |
 | OPS-07 | Phase 3 | Pending |
-| PUB-02 | Phase 4 | Pending |
-| PUB-03 | Phase 4 | Pending |
-| PUB-04 | Phase 4 | Pending |
 | TOPIC-04 | Phase 4 | Pending |
 | OPS-09 | Phase 4 | Pending |
 
 **Coverage:**
-- v1 requirements: 42 total
-- Mapped to phases: 42
+- v1 requirements: 39 total (PUB-02/03/04 dropped 2026-12-01)
+- Mapped to phases: 39
 - Unmapped: 0 ✓
 
 ---
 *Requirements defined: 2026-11-30*
-*Last updated: 2026-11-30 after initial definition*
+*Last updated: 2026-12-01 — YouTube Shorts only; one cut per topic*

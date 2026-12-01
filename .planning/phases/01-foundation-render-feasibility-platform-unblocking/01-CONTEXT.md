@@ -35,16 +35,19 @@ Not in this phase: topic engine, LLM script generation, fact-check, variation en
 - **D-11:** Phase 1 creates the GitHub remote with `gh repo create` under the user's account. Confirm the repo name with the user at that step. No remote exists today.
 
 ### Platform accounts
-- **D-12:** No channel accounts exist yet. Phase 1 includes a human checklist (a `checkpoint:human-action` task) to create:
+- **D-12:** *(Narrowed by D-16: only the YouTube channel and the Google Cloud project apply.)* No channel accounts exist yet. Phase 1 includes a human checklist (a `checkpoint:human-action` task) to create:
   - the YouTube channel
   - an Instagram Business/Creator account with a linked Facebook Page
   - a TikTok account
   - a Google Cloud project with the OAuth consent screen "In production"
   - a Meta developer app
   - a TikTok developer app, with the audit submitted
-- **D-13:** The channel name and handle are **"Psychology Explained"**. Use a close variant if the handle is taken.
+- **D-13:** The channel name and handle are **"Psychology Explained"**. Use a close variant if the handle is taken. *Outcome 2026-12-01: all variants were taken; the channel is **"The Why Of Habits" (@TheWhyOfHabits)**, a Brand Account under the owner's Google account.*
 - **D-14:** For the YouTube test upload, upload the Phase 1 sample render with `privacyStatus: "public"`. Use the API to assert it is actually public, record the result (this resolves the private-lock research conflict), then delete the video so the channel starts clean.
-- **D-15:** The accounts are registered in an **EU country**. Downstream implication: TikTok Creator Rewards is only available in DE/FR within the EU, so record which country is used and flag it if it isn't DE/FR. YPP is available EU-wide. This does not block Phase 1 technical work. Platform-status results (YouTube public result, Meta app state, TikTok audit state) are recorded in a committed status doc.
+- **D-15:** *(Outcome 2026-12-01: **Portugal**. The TikTok concern below is moot under D-16.)* The accounts are registered in an **EU country**. Downstream implication: TikTok Creator Rewards is only available in DE/FR within the EU, so record which country is used and flag it if it isn't DE/FR. YPP is available EU-wide. This does not block Phase 1 technical work. Platform-status results (YouTube public result, Meta app state, TikTok audit state) are recorded in a committed status doc.
+
+- **D-16 (2026-12-01, owner):** Scope is **YouTube Shorts only**. Instagram, TikTok and the Meta app are dropped from v1, and one ~45s cut is made per topic. Phase 1 keeps the 75s fixture only as the worst-case render benchmark.
+- **D-17 (2026-12-01, owner):** Resolves D-11: the public repo is **`the-why-of-habits`** (same name as the channel) under `sulmanpucit`. GitHub Pages from `/docs` hosts the homepage, privacy policy and terms that the Google consent screen requires.
 
 ### Claude's Discretion
 - Overall visual mood and palette (the user said "you decide"). Pick something legible, high-contrast and premium-feeling. Document it as brand tokens.
@@ -101,7 +104,6 @@ Not in this phase: topic engine, LLM script generation, fact-check, variation en
 
 - Per-video variation of layout/archetype/pacing belongs to Phase 2 (VAR-*). Phase 1 only makes the accent and tokens prop-driven.
 - If edge-tts works on runners, Kokoro fallback and Whisper alignment remain in Phase 2 (AUDIO-02/03).
-- Monetization country fit (TikTok Creator Rewards limited to DE/FR in the EU) needs revisiting before Phase 4 TikTok work.
 
 </deferred>
 

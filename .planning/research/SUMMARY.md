@@ -1,3 +1,5 @@
+> **Scope note (2026-12-01):** v1 is YouTube Shorts only. Instagram/TikTok material below is historical research kept for a possible v2 (see PROJECT.md).
+
 # Research Summary — Psychology Explained
 
 **Synthesized:** 2026-11-30 from STACK.md, FEATURES.md, ARCHITECTURE.md, PITFALLS.md
