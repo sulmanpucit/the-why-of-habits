@@ -29,10 +29,10 @@ This project has no app UI and no database. The "stack" is: fixture JSON, the TT
 
 ## Stack Touched in Phase 1
 
-- [ ] Project scaffold: pnpm workspace, TS config, vitest, pin check, `.gitignore` for secrets (Plan 01)
-- [ ] "Route": the `pnpm pipeline render --dir fixtures/short45` command, end to end (Plan 01)
-- [ ] "Data": a real write (TTS mp3 + words.json produced by edge-tts) and a real read (the fixture is read, validated, and turned into props) (Plan 01)
-- [ ] "UI": a viewable MP4 with branded captions and animated scenes for a human to judge (Plan 02)
+- [ ] Project scaffold: pnpm workspace, TS config, vitest, pin check, `.gitignore` for secrets, failing E2E smoke, core/audio contracts (Plan 01)
+- [ ] "Route": the `pnpm pipeline render --dir fixtures/short45` command, end to end, smoke test GREEN (Plan 07)
+- [ ] "Data": a real write (TTS mp3 + words.json produced by edge-tts) and a real read (the fixture is read, validated, and turned into props) (Plan 07)
+- [ ] "UI": a viewable MP4 with branded captions and animated scenes for a human to judge (Plan 02; fixtures for both cuts at the tuned voice rate come from Plan 07)
 - [ ] Deployment: render job on a GitHub Actions runner producing a downloadable artifact, plus a publish job that uploads to YouTube (Plans 03, 05)
 
 ## Out of Scope (Deferred to Later Slices)

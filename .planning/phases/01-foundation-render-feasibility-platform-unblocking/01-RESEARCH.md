@@ -415,13 +415,13 @@ Free license covers individuals and teams of ≤3 people (incl. single-person co
 | A10 | Peak RSS from `/usr/bin/time` undercounts Chrome children | CI | Misjudged memory headroom |
 | A11 | Phone verification not needed for Shorts channel | Checklist | Extra human step |
 
-## Open Questions
+## Open Questions (RESOLVED)
 
-1. **edge-tts from GitHub runner IPs** - unknown until first CI run; plan includes decision gate for D-07. Recommendation: run the smoke 3 times across the day before concluding.
-2. **Workspace + Remotion bundling** - verify with a trivial composition first.
-3. **Which Meta login variant** to select for later resumable upload - recommend Facebook Login for Business per STACK.md; confirm in app dashboard.
-4. **Does `videos.delete` work with chosen scope** - confirm on first run.
-5. **Registration country** (D-15) - ask user which EU country at the checklist.
+1. **edge-tts from GitHub runner IPs** - unknown until first CI run; plan includes decision gate for D-07. Recommendation: run the smoke 3 times across the day before concluding. RESOLVED: planned in 01-03 Task 2 (render-bench `tts-smoke` job, 3 attempts, PASS if >=2/3) and 01-03 Task 3 (3 dispatched runs spaced >=30 min, verdict in docs/BENCHMARK.md); decided at the D-07 gate in 01-06 Task 1 (Kokoro + Whisper built only if the verdict is FAIL).
+2. **Workspace + Remotion bundling** - verify with a trivial composition first. RESOLVED: planned in 01-07 Task 2 (`renderShort` bundles `packages/video/src/index.ts` consuming `@pe/core` as TS source; fallback `webpackOverride` with `resolve.symlinks: true` + `@pe/core` alias); decided at the 01-07 Task 2 E2E smoke gate (`scripts/e2e-smoke.sh` PASS), outcome recorded in 01-07-SUMMARY (assumption A1).
+3. **Which Meta login variant** to select for later resumable upload - recommend Facebook Login for Business per STACK.md; confirm in app dashboard. RESOLVED: planned in 01-04 Task 1 checklist section (E) Meta (select Facebook Login for Business); decided at the 01-04 Task 2 human-action checkpoint where the user confirms the selected variant in the Meta app dashboard, recorded in docs/PLATFORM-STATUS.md by 01-04 Task 3.
+4. **Does `videos.delete` work with chosen scope** - confirm on first run. RESOLVED: planned in 01-05 Task 3 (yt-test-upload runs `deleteVideo` after `assertPublic`, using the broad `youtube` scope chosen in 01-04, threat T-01-19); decided at the 01-05 Task 3 live-run gate, where the delete result is recorded in docs/PLATFORM-STATUS.md and 01-05-SUMMARY.
+5. **Registration country** (D-15) - ask user which EU country at the checklist. RESOLVED: planned in 01-04 Task 1 checklist section (A) accounts/registration country; decided at the 01-04 Task 2 human-action checkpoint where the user states the country, recorded (and flagged if not DE/FR) in docs/PLATFORM-STATUS.md by 01-04 Task 3.
 
 ## Environment Availability
 
