@@ -24,7 +24,15 @@ Build a hands-off daily pipeline that turns an everyday-habit topic into an accu
   3. A ~75s cut renders on a free GitHub Actions runner within time and memory limits, with the benchmark recorded.
   4. A live public test upload to YouTube from the production-mode Google project confirms the video is actually public and the OAuth consent screen is "In production" (refresh token survives beyond 7 days).
   5. The Meta app is configured and the TikTok audit is submitted, with their status recorded.
-**Plans**: TBD
+**Plans**: 6 plans
+
+Plans:
+- [ ] 01-01-PLAN.md — Walking skeleton: pnpm monorepo, fixture → edge-tts (TtsProvider) → Remotion → MP4, failing-then-passing E2E smoke
+- [ ] 01-02-PLAN.md — D-01 caption pages, D-02 icon/shape scenes, D-03 tokens, 45s + 75s fixtures, voice/rate tune, determinism proof
+- [ ] 01-03-PLAN.md — Public repo (name confirmed), CI + render-bench on ubuntu-24.04, benchmark + edge-tts runner verdict
+- [ ] 01-04-PLAN.md — Platform setup checklist + human account/app creation (Google OAuth in production, Meta app, TikTok app), status doc
+- [ ] 01-05-PLAN.md — YouTube test publisher, token bootstrap to Secrets, live public upload from artifact + delete, TikTok audit, final status
+- [ ] 01-06-PLAN.md — D-07 gate: record verdict; Kokoro + Whisper alignment only if edge-tts failed on runners
 **UI hint**: yes
 
 ### Phase 2: Content Engine & Audio (Local Dry Run)
@@ -71,7 +79,7 @@ Build a hands-off daily pipeline that turns an everyday-habit topic into an accu
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation, Render Feasibility & Platform Unblocking | 0/TBD | Not started | - |
+| 1. Foundation, Render Feasibility & Platform Unblocking | 0/6 | Not started | - |
 | 2. Content Engine & Audio (Local Dry Run) | 0/TBD | Not started | - |
 | 3. Orchestration & YouTube Publishing | 0/TBD | Not started | - |
 | 4. Instagram, TikTok & Hardening | 0/TBD | Not started | - |
