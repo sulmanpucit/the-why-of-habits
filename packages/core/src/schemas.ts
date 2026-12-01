@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { ICON_NAMES } from "./tokens";
 
 export const WordTimingSchema = z.object({
   text: z.string(),
@@ -17,7 +18,7 @@ export const WordsFileSchema = z.object({
 export const SceneSchema = z.object({
   id: z.string(),
   narration: z.string(),
-  icon: z.string(),
+  icon: z.enum(ICON_NAMES),
 });
 
 export const ScriptSchema = z.object({
@@ -41,9 +42,17 @@ export const CaptionSchema = z.object({
   confidence: z.number().nullable(),
 });
 
+export const CaptionPageSchema = z.object({
+  text: z.string(),
+  startMs: z.number(),
+  durationMs: z.number(),
+  fontSize: z.number(),
+  tokens: z.array(z.object({ text: z.string(), fromMs: z.number(), toMs: z.number() })),
+});
+
 export const VideoPropsSchema = z.object({
   seed: z.string(),
-  accent: z.string(),
+  accent: z.string().regex(/^#[0-9A-Fa-f]{6}$/),
   fps: z.literal(30),
   tailMs: z.number(),
   audioFile: z.string(),
@@ -58,6 +67,7 @@ export const VideoPropsSchema = z.object({
     }),
   ),
   captions: z.array(CaptionSchema),
+  captionPages: z.array(CaptionPageSchema),
 });
 
 export type Script = z.infer<typeof ScriptSchema>;

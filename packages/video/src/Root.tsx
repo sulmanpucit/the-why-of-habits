@@ -13,6 +13,9 @@ const defaultProps: VideoProps = {
   title: "Default",
   scenes: [{ id: "s1", icon: "Brain", startMs: 0, endMs: 3000 }],
   captions: [{ text: "Hello", startMs: 0, endMs: 500, timestampMs: 0, confidence: null }],
+  captionPages: [
+    { text: "Hello", startMs: 0, durationMs: 500, fontSize: 104, tokens: [{ text: "Hello", fromMs: 0, toMs: 500 }] },
+  ],
 };
 
 export const Root: React.FC = () => (
