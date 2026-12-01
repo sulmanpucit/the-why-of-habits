@@ -1,0 +1,16 @@
+{
+  "name": "@pe/render",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@pe/core": "workspace:*",
+    "@pe/video": "workspace:*",
+    "@remotion/bundler": "4.0.548",
+    "@remotion/cli": "4.0.548",
+    "@remotion/renderer": "4.0.548"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "@pe/publishers",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "googleapis": "190.0.0"
+  }
+}

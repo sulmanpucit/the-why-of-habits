@@ -1,0 +1,37 @@
+{
+  "name": "psychology-explained",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.25.1",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "pipeline": "tsx apps/pipeline/src/cli.ts",
+    "test": "vitest run",
+    "check:pins": "node scripts/check-remotion-pins.mjs",
+    "smoke": "bash scripts/e2e-smoke.sh"
+  },
+  "pnpm": {
+    "overrides": {
+      "remotion": "4.0.548",
+      "@remotion/bundler": "4.0.548",
+      "@remotion/captions": "4.0.548",
+      "@remotion/cli": "4.0.548",
+      "@remotion/google-fonts": "4.0.548",
+      "@remotion/paths": "4.0.548",
+      "@remotion/renderer": "4.0.548",
+      "@remotion/shapes": "4.0.548",
+      "@remotion/transitions": "4.0.548",
+      "@remotion/zod-types": "4.0.548",
+      "zod": "4.6.7"
+    }
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "@types/react": "19.3.3",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  }
+}

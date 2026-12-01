@@ -1,0 +1,17 @@
+{
+  "name": "@pe/pipeline",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@pe/audio": "workspace:*",
+    "@pe/core": "workspace:*",
+    "@pe/publishers": "workspace:*",
+    "@pe/render": "workspace:*",
+    "@pe/state": "workspace:*",
+    "@pe/video": "workspace:*"
+  }
+}
