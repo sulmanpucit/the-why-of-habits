@@ -1,0 +1,32 @@
+import React from "react";
+import { Composition } from "remotion";
+import { VideoPropsSchema, type VideoProps } from "@pe/core";
+import { Short } from "./Short";
+
+const defaultProps: VideoProps = {
+  seed: "default",
+  accent: "#FFD23F",
+  fps: 30,
+  tailMs: 600,
+  audioFile: "narration.mp3",
+  audioDurationMs: 3000,
+  title: "Default",
+  scenes: [{ id: "s1", icon: "Brain", startMs: 0, endMs: 3000 }],
+  captions: [{ text: "Hello", startMs: 0, endMs: 500, timestampMs: 0, confidence: null }],
+};
+
+export const Root: React.FC = () => (
+  <Composition
+    id="Short"
+    component={Short}
+    width={1080}
+    height={1920}
+    fps={30}
+    durationInFrames={90}
+    schema={VideoPropsSchema}
+    defaultProps={defaultProps}
+    calculateMetadata={({ props }) => ({
+      durationInFrames: Math.ceil(((props.audioDurationMs + props.tailMs) / 1000) * props.fps),
+    })}
+  />
+);

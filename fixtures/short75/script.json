@@ -1,0 +1,45 @@
+{
+  "id": "phone-check-no-buzz",
+  "title": "Why do we check our phone when nothing buzzed?",
+  "voice": "en-US-AvaNeural",
+  "rate": "+8%",
+  "seed": "short75-v1",
+  "accent": "#FFD23F",
+  "scenes": [
+    {
+      "id": "hook",
+      "icon": "Smartphone",
+      "narration": "You are sitting there, and your hand reaches for your phone. It did not buzz. It did not ring. So why did you check it anyway?"
+    },
+    {
+      "id": "unpredictable",
+      "icon": "Bell",
+      "narration": "One idea comes from research on reward. When a reward arrives unpredictably, like a notification now and then, people tend to keep checking more often than when it arrives on a fixed schedule. Your phone sometimes has something good, and sometimes nothing, and that uncertainty can keep you looking."
+    },
+    {
+      "id": "habit",
+      "icon": "Repeat",
+      "narration": "Habit plays a part too. If you have grabbed your phone during every short pause for years, the pause itself becomes the cue. Waiting in line, a quiet moment, or a slow part of a conversation can start the reach before you decide anything."
+    },
+    {
+      "id": "boredom",
+      "icon": "Clock",
+      "narration": "Then there is boredom. Many people find an empty moment surprisingly hard. In some lab studies, people even chose to give themselves small electric shocks rather than sit alone with their thoughts for about 15 minutes. A phone is an easy escape."
+    },
+    {
+      "id": "fomo",
+      "icon": "Users",
+      "narration": "Add a fear of missing out. We are social animals, and an unseen message can feel like a loose end."
+    },
+    {
+      "id": "tip",
+      "icon": "Lightbulb",
+      "narration": "A small trick is to notice the urge, and wait ten seconds before you act. Naming it often weakens the autopilot a little."
+    },
+    {
+      "id": "outro",
+      "icon": "Brain",
+      "narration": "So the phantom check is not weakness. It is a brain doing what brains do, chasing a maybe."
+    }
+  ]
+}

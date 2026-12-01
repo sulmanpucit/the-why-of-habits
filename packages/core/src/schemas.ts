@@ -6,6 +6,14 @@ export const WordTimingSchema = z.object({
   endMs: z.number(),
 });
 
+/** words.json written by a TtsProvider. */
+export const WordsFileSchema = z.object({
+  provider: z.string(),
+  voice: z.string(),
+  rate: z.string(),
+  words: z.array(WordTimingSchema).min(1),
+});
+
 export const SceneSchema = z.object({
   id: z.string(),
   narration: z.string(),

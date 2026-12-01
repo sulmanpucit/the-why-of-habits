@@ -10,7 +10,7 @@ OUT="out/short45.mp4"
 PROPS="out/short45.props.json"
 
 mkdir -p out
-pnpm pipeline render --dir "$DIR" --out "$OUT" --concurrency 2
+pnpm run pipeline render --dir "$DIR" --out "$OUT" --concurrency 2
 
 fail() { echo "FAIL: $1" >&2; exit 1; }
 
