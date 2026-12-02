@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import pRetry from "p-retry";
 import { probeDurationMs } from "./probe";
 import { edgeWordsToTimings, validateTimings, type EdgeWordBoundary } from "./timing";
-import type { TtsProvider, TtsResult } from "./types";
+import type { TtsInput, TtsProvider, TtsResult } from "./types";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const audioPkg = path.resolve(here, "..");
@@ -36,7 +36,7 @@ function runHelper(request: object): Promise<void> {
 export class EdgeTtsProvider implements TtsProvider {
   readonly name = "edge";
 
-  async synthesize(input: { text: string; voice: string; rate: string; outDir: string }): Promise<TtsResult> {
+  async synthesize(input: TtsInput): Promise<TtsResult> {
     await mkdir(input.outDir, { recursive: true });
     const audioPath = path.join(input.outDir, "narration.mp3");
     const rawPath = path.join(input.outDir, "words.raw.json");
