@@ -63,7 +63,7 @@ Plans:
   1. Running the dry-run command picks the next topic from a seeded 60+ topic backlog, never repeats a used slug or concept, and outputs a ~45s Shorts cut with YouTube metadata (title under 100 chars, 3-5 hashtags, description with verified sources and series tag).
   2. A script citing a myth-denylist finding, an unverifiable study, or a medical claim is rejected or rewritten; if the capped rewrite loop is exhausted the run fails closed with no output cleared for publish.
   3. Consecutive dry-run videos visibly differ in archetype, scene components, layout, accent, pacing, and hook pattern, and a too-similar script is rejected by the similarity gate; some videos use a loopable ending.
-  4. Voice and captions stay in sync (Whisper-validated), Kokoro takes over automatically when edge-tts fails, and a ducked CC0 music bed plays under narration.
+  4. Voice and captions stay in sync (timings validated and snapped to the audio with silencedetect), edge Ryan takes over automatically when fal/ElevenLabs Brian fails, and a ducked CC0 music bed plays under narration.
   5. The QA gate blocks a deliberately broken video (wrong duration, missing audio, caption overflow, low contrast, off-loudness) and passes a good one.
 
 **Plans**: 14 plans

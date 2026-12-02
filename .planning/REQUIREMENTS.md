@@ -39,8 +39,8 @@
 ### Audio
 
 - [x] **AUDIO-01**: Voiceover is generated with edge-tts using explicit WordBoundary timings behind a swappable TTS provider interface
-- [ ] **AUDIO-02**: Word timings are validated/aligned (Whisper) so captions stay in sync
-- [ ] **AUDIO-03**: Kokoro serves as an automatic fallback voice if edge-tts fails or is blocked from runner IPs
+- [ ] **AUDIO-02**: Word timings are validated and snapped to the audio (ffmpeg silencedetect) so captions stay in sync
+- [ ] **AUDIO-03**: edge-tts Ryan (en-GB-RyanNeural +12%) is the automatic fallback voice when fal/ElevenLabs Brian fails (Kokoro dropped, D-06)
 - [ ] **AUDIO-04**: A CC0 music/SFX bed from a committed, license-manifested pack plays under narration with ducking
 
 ### Render
@@ -146,4 +146,4 @@
 
 ---
 *Requirements defined: 2026-11-30*
-*Last updated: 2026-12-01 — YouTube Shorts only; one cut per topic*
+*Last updated: 2026-12-02 — AUDIO-02/03 reworded (silencedetect snap, edge Ryan fallback; Whisper/Kokoro dropped per R-2, D-06)*
