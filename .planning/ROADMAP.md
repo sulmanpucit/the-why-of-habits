@@ -6,7 +6,7 @@ Build a hands-off daily pipeline that turns an everyday-habit topic into an accu
 
 ## Phases
 
-- [ ] **Phase 1: Foundation, Render Feasibility & Platform Unblocking** - A real voiced, captioned short renders on a free GitHub runner; platform approvals are in flight
+- [x] **Phase 1: Foundation, Render Feasibility & Platform Unblocking** - A real voiced, captioned short renders on a free GitHub runner; platform approvals are in flight (completed 2026-12-02)
 - [ ] **Phase 2: Content Engine & Audio (Local Dry Run)** - Topic to fact-checked, varied, QA-passed pair of videos end to end locally without publishing
 - [ ] **Phase 3: Orchestration & YouTube Publishing** - Daily scheduled, idempotent, alerting run that publishes to YouTube Shorts for real
 - [ ] **Phase 4: Hardening & Growth** - Backlog self-replenishes, performance is logged
@@ -47,7 +47,7 @@ Plans:
 
 **Wave 5** *(blocked on Wave 4 completion)*
 
-- [ ] 01-05-PLAN.md — YouTube test publisher, token bootstrap to Secrets, live public upload from artifact + delete, final status (TikTok audit dropped)
+- [x] 01-05-PLAN.md — YouTube test publisher, token bootstrap to Secrets, live public upload from artifact + delete, final status (TikTok audit dropped)
 - [x] 01-06-PLAN.md — D-07 gate: record verdict; Kokoro + Whisper alignment only if edge-tts failed on runners
 
 **UI hint**: yes
@@ -102,7 +102,7 @@ Plans:
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation, Render Feasibility & Platform Unblocking | 6/7 | In Progress|  |
+| 1. Foundation, Render Feasibility & Platform Unblocking | 7/7 | Complete   | 2026-12-02 |
 | 2. Content Engine & Audio (Local Dry Run) | 0/TBD | Not started | - |
 | 3. Orchestration & YouTube Publishing | 0/TBD | Not started | - |
 | 4. Hardening & Growth | 0/TBD | Not started | - |
