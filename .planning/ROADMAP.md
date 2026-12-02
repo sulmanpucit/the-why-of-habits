@@ -66,7 +66,40 @@ Plans:
   4. Voice and captions stay in sync (Whisper-validated), Kokoro takes over automatically when edge-tts fails, and a ducked CC0 music bed plays under narration.
   5. The QA gate blocks a deliberately broken video (wrong duration, missing audio, caption overflow, low contrast, off-loudness) and passes a good one.
 
-**Plans**: TBD
+**Plans**: 14 plans
+Plans:
+**Wave 1**
+
+- [ ] 02-01-PLAN.md — RED dry-run acceptance test + offline fixtures, all Phase 2 deps pinned once, shared @pe/core contracts (plan, LLM schemas, topic/history/run/QA/music, text utils)
+
+**Wave 2** *(blocked on Wave 1 completion)*
+
+- [ ] 02-02-PLAN.md — Seed the approved 81-topic backlog, state store, next-topic selection with exact + semantic dedupe, `topic-next` (TOPIC-01..03)
+- [ ] 02-03-PLAN.md — silencedetect timing snap + sync validator, CC0 manifest/picker, generated bed, ducked two-pass -14 LUFS mix, `mix` command, AUDIO-02/03 rewording
+- [ ] 02-04-PLAN.md — Clay 3D kit: ThreeCanvas stage, pill people, 2 sets, seeded camera rigs, 4 contrast-safe palettes with scrims, swangle everywhere, determinism
+- [ ] 02-05-PLAN.md — Content engine: Haiku structured script, prompts/guides, mapping, base lint, capped gate loop, deterministic YouTube metadata, `script` command
+
+**Wave 3** *(blocked on Wave 2 completion)*
+
+- [ ] 02-06-PLAN.md — Dry-run orchestrator + `dry-run` command (offline, --record, exit codes, voice/fallback record); acceptance test and offline smoke GREEN
+- [ ] 02-07-PLAN.md — New clay45/clay75 fixtures + CI runner gate for the 3D 75s worst case (D-05, scripted verdict), then the remaining 10 sets (12 total)
+- [ ] 02-08-PLAN.md — CC0 curious lo-fi music pack: shortlist, owner downloads (one at a time), hashed licence manifest, Content ID note
+- [ ] 02-14-PLAN.md — ANTHROPIC_API_KEY checkpoint (R-7) + one live Haiku `script` smoke, prompt-only tuning
+
+**Wave 4** *(blocked on Wave 3 completion)*
+
+- [ ] 02-09-PLAN.md — Deterministic fact gates: myth denylist with debunk mode, hedging/banned/citation/care lint, Crossref + OpenAlex + S2 with seeded cache
+- [ ] 02-10-PLAN.md — QA gate (9 checks on the final MP4, measureText overflow, contrast, loudness), negative fixtures, `qa` command, ffmpeg in CI
+- [ ] 02-11-PLAN.md — Seeded variation engine with history windows, hook library, loop endings, similarity gate, consecutive-run proof
+
+**Wave 5** *(blocked on Wave 4 completion)*
+
+- [ ] 02-12-PLAN.md — Adversarial Sonnet checker with deterministic overrides, fail-closed alerting, verified-only sources in descriptions, FACT-01/CLAUDE.md/PROJECT.md rewording (FACT-01/05/06)
+
+**Wave 6** *(blocked on Wave 5 completion)*
+
+- [ ] 02-13-PLAN.md — 3 consecutive live dry runs, final 12-set clay75 runner re-benchmark, runbook, owner review pack
+
 **UI hint**: yes
 
 ### Phase 3: Orchestration & YouTube Publishing
@@ -103,6 +136,6 @@ Plans:
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation, Render Feasibility & Platform Unblocking | 7/7 | Complete   | 2026-12-02 |
-| 2. Content Engine & Audio (Local Dry Run) | 0/TBD | Not started | - |
+| 2. Content Engine & Audio (Local Dry Run) | 0/14 | Planned | - |
 | 3. Orchestration & YouTube Publishing | 0/TBD | Not started | - |
 | 4. Hardening & Growth | 0/TBD | Not started | - |

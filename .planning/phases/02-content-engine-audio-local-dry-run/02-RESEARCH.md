@@ -455,15 +455,22 @@ export const mulberry32 = (a: number) => () => { a |= 0; a = (a + 0x6d2b79f5) | 
 | A9 | QA tolerances (loudness +-1 LU, TP -1.0, duration 30-60, silence 2.5 s, mean_volume -45 dB) | Pattern 10 | Tuning only |
 | A10 | Contrast figures (white on light peach ~1.2:1) from WCAG maths, not measured on a rendered palette | Pitfall 2 | Palette design adjusts |
 
-## Open Questions
+## Open Questions (RESOLVED)
 
 1. **Owner inputs needed:** `ANTHROPIC_API_KEY` (local `.env` + GitHub Secret) and `FAL_KEY` for the live dry run; optional `CROSSREF_MAILTO`. Tests mock all network. Plan a human-action checkpoint.
+   RESOLVED: R-7. The owner adds the key with the clipboard -> local file -> `gh secret set` method in a human-action checkpoint (plan 02-14, end of Wave 3) before the first live call. All tests mock network.
 2. **Reword AUDIO-02 and ROADMAP criterion 4** ("Whisper-validated") to "acoustically validated (silence-snap + sanity checks)" as was done for AUDIO-03. Recommended; needs owner OK.
+   RESOLVED: R-2. No Whisper; silencedetect snap + sanity validator. AUDIO-02, AUDIO-03 and ROADMAP criterion 4 are reworded in plan 02-03.
 3. **Checker model:** Haiku 5.5 (FACT-01 wording, cheapest) vs Sonnet 5.5 (~$0.03/day, more independent). Recommend Haiku default plus `FACTCHECK_MODEL` env override; owner decides.
+   RESOLVED: R-1. Writer = claude-haiku-5-5; adversarial checker = claude-sonnet-5-5 (~$0.03/day). Both are config constants (plan 02-05); FACT-01 is reworded in plan 02-12.
 4. **Backlog count:** CONTEXT says 78 approved; the file has 81 (commit 01bd1a3 added 3 KD-Mind outlier topics and strengthened the chair topic after approval). Confirm the 3 additions before seeding.
+   RESOLVED: R-5. The owner approved all 81 topics (the 3 additions were made at the owner request). The 81-topic JSON is seeded with the Top 10 first (plan 02-02).
 5. **Dry-run history semantics:** recommended `mode:"dry"` entries count for variation/similarity but not topic consumption (`--consume` to burn). Confirm.
+   RESOLVED: R-4. Dry runs read history but write no state by default. `--record` persists history and topic status (Phase 3 uses it); `--state-dir` lets demos record into a temp copy (plan 02-06).
 6. **Music curation:** the pack is a one-time human-assisted task (OpenGameArt blocks automated fetch with 403). Owner approves the final ~15 list, like the backlog. Accept residual Content ID risk (Pitfall 8)? Optional supplement: our own synthesized beds (zero third-party risk).
+   RESOLVED: R-6. Human-assisted curation checkpoint (plan 02-08); a deterministic generated bed is used until the pack lands (plan 02-03); Content ID residual risk is documented and tracked.
 7. **Visual fidelity vs render cost** can only be judged on real sets; per `human_verify_mode: end-of-phase`, plan an owner visual review of 3-4 dry-run cuts.
+   RESOLVED: end-of-phase owner review pack of 3 live cuts plus 12-set stills (plan 02-13); the runner gate before building all sets is R-3 (plan 02-07).
 
 ## Environment Availability
 
