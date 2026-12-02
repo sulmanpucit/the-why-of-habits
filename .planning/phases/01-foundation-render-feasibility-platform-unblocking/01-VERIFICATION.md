@@ -139,3 +139,8 @@ Non-blocking warnings:
 
 _Verified: 2026-12-02T13:45:00Z_
 _Verifier: Claude (gsd-verifier)_
+
+## Human verification log
+
+- 2026-12-02: Owner watched `out/short45.mp4` (ElevenLabs Brian via fal, 49.9s) and confirmed captions in sync, safe zones clear, hook visible on frame 0. Item 2 closed.
+- Pending: Day-8 token check on/after 2026-12-10 (`gh workflow run yt-token-check.yml`, expect ok:true).
