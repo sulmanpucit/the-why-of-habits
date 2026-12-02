@@ -1,0 +1,110 @@
+import type { Script, ScriptLlm } from "@pe/core";
+import { LlmUnusableError } from "./llm";
+
+export interface GateResult {
+  status: "pass" | "rewrite" | "reject";
+  issues: string[];
+  data?: unknown;
+}
+
+export interface ScriptGate {
+  name: string;
+  exitCode: number;
+  check(input: { attempt: number; llm: ScriptLlmLike; script: Script }): Promise<GateResult>;
+}
+
+/** The gate contract names the writer output `ScriptLlm`; the `llm` input is the structured script. */
+export type ScriptLlmLike = ScriptLlm;
+
+export interface GateLogEntry {
+  attempt: number;
+  gate: string;
+  status: "pass" | "rewrite" | "reject";
+  issues: string[];
+}
+
+export type ScriptLoopResult =
+  | {
+      ok: true;
+      llm: ScriptLlm;
+      script: Script;
+      attempts: number;
+      gateLog: GateLogEntry[];
+      gateData: Record<string, unknown>;
+    }
+  | {
+      ok: false;
+      exitCode: number;
+      reason: "reject" | "exhausted";
+      gate: string;
+      attempts: number;
+      gateLog: GateLogEntry[];
+      lastLlm?: ScriptLlm;
+    };
+
+/** Exit code used when the LLM itself is unusable (refusal, max_tokens, null output). */
+const LLM_EXIT_CODE = 14;
+
+export async function runScriptLoop(opts: {
+  generate: (feedback: string[], attempt: number) => Promise<ScriptLlm>;
+  toScript: (llm: ScriptLlm) => Script;
+  gates: ScriptGate[];
+  maxAttempts?: number;
+  log?: (m: string) => void;
+}): Promise<ScriptLoopResult> {
+  const maxAttempts = opts.maxAttempts ?? 3;
+  const log = opts.log ?? (() => {});
+  const gateLog: GateLogEntry[] = [];
+  let feedback: string[] = [];
+  let lastLlm: ScriptLlm | undefined;
+  let lastGate = "llm";
+  let lastExit = LLM_EXIT_CODE;
+
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    let llm: ScriptLlm;
+    try {
+      llm = await opts.generate(feedback, attempt);
+    } catch (err) {
+      if (!(err instanceof LlmUnusableError)) throw err;
+      const issues = [err.message];
+      gateLog.push({ attempt, gate: "llm", status: "rewrite", issues });
+      log(`attempt ${attempt}: llm unusable: ${err.message}`);
+      feedback = [`[llm] ${err.message}`];
+      lastGate = "llm";
+      lastExit = LLM_EXIT_CODE;
+      continue;
+    }
+    lastLlm = llm;
+    let script: Script;
+    try {
+      script = opts.toScript(llm);
+    } catch (err) {
+      const issues = [`mapping: ${err instanceof Error ? err.message : String(err)}`];
+      gateLog.push({ attempt, gate: "map", status: "rewrite", issues });
+      feedback = issues.map((i) => `[map] ${i}`);
+      lastGate = "map";
+      lastExit = 10;
+      continue;
+    }
+
+    const gateData: Record<string, unknown> = {};
+    let failed = false;
+    for (const gate of opts.gates) {
+      const res = await gate.check({ attempt, llm, script });
+      gateLog.push({ attempt, gate: gate.name, status: res.status, issues: res.issues });
+      if (res.data !== undefined) gateData[gate.name] = res.data;
+      if (res.status === "pass") continue;
+      log(`attempt ${attempt}: gate ${gate.name} -> ${res.status}`);
+      if (res.status === "reject") {
+        return { ok: false, exitCode: gate.exitCode, reason: "reject", gate: gate.name, attempts: attempt, gateLog, lastLlm: llm };
+      }
+      feedback = res.issues.map((i) => `[${gate.name}] ${i}`);
+      lastGate = gate.name;
+      lastExit = gate.exitCode;
+      failed = true;
+      break;
+    }
+    if (!failed) return { ok: true, llm, script, attempts: attempt, gateLog, gateData };
+  }
+  return { ok: false, exitCode: lastExit, reason: "exhausted", gate: lastGate, attempts: maxAttempts, gateLog, lastLlm };
+}
