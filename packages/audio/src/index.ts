@@ -8,6 +8,12 @@ export { EdgeTtsProvider } from "./edgeTts";
 export { FalElevenLabsProvider, DEFAULT_FAL_MODEL } from "./falElevenLabs";
 export { synthesizeWithFallback } from "./fallback";
 export { probeDurationMs } from "./probe";
+export * from "./silence";
+export * from "./snap";
+export * from "./music";
+export * from "./bed";
+export * from "./mix";
+export * from "./loudness";
 
 const registry: Record<string, () => TtsProvider> = {
   "elevenlabs-fal": () => new FalElevenLabsProvider(),
