@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { ICON_NAMES } from "./tokens";
+import { BEAT_ROLES, CAMERA_RIGS, LAYOUTS, PALETTE_IDS, SCENE_TYPES } from "./plan";
 
 export const WordTimingSchema = z.object({
   text: z.string(),
@@ -48,6 +49,8 @@ export const SceneSchema = z.object({
   narration: z.string(),
   icon: z.enum(ICON_NAMES),
   callout: CalloutSchema.optional(),
+  sceneType: z.enum(SCENE_TYPES).optional(),
+  role: z.enum(BEAT_ROLES).optional(),
 });
 
 export const ScriptSchema = z
@@ -65,6 +68,10 @@ export const ScriptSchema = z
   seed: z.string(),
   accent: z.string().regex(/^#[0-9a-fA-F]{6}$/),
   scenes: z.array(SceneSchema).min(1),
+  palette: z.enum(PALETTE_IDS).optional(),
+  layout: z.enum(LAYOUTS).optional(),
+  loop: z.boolean().optional(),
+  tailMs: z.number().int().min(0).max(1200).optional(),
   })
   .superRefine((script, ctx) => {
     if (script.scenes[0]?.callout) {
@@ -107,8 +114,13 @@ export const VideoPropsSchema = z.object({
       startMs: z.number(),
       endMs: z.number(),
       callout: CalloutSchema.optional(),
+      sceneType: z.enum(SCENE_TYPES).optional(),
+      rig: z.enum(CAMERA_RIGS).optional(),
     }),
   ),
+  palette: z.enum(PALETTE_IDS).optional(),
+  layout: z.enum(LAYOUTS).optional(),
+  loop: z.boolean().optional(),
   captions: z.array(CaptionSchema),
   captionPages: z.array(CaptionPageSchema),
 });

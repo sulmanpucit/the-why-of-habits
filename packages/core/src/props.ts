@@ -28,6 +28,7 @@ export function buildVideoProps(script: Script, words: WordTiming[], audioDurati
       startMs: words[first]?.startMs ?? 0,
       endMs: words[last]?.endMs ?? audioDurationMs,
       ...(scene.callout ? { callout: scene.callout } : {}),
+      ...(scene.sceneType ? { sceneType: scene.sceneType } : {}),
     };
   });
 
@@ -35,10 +36,13 @@ export function buildVideoProps(script: Script, words: WordTiming[], audioDurati
     seed: script.seed,
     accent: script.accent,
     fps: 30,
-    tailMs: 600,
+    tailMs: script.tailMs ?? 600,
     audioFile: "narration.mp3",
     audioDurationMs,
     title: script.title,
+    ...(script.palette ? { palette: script.palette } : {}),
+    ...(script.layout ? { layout: script.layout } : {}),
+    ...(script.loop !== undefined ? { loop: script.loop } : {}),
     scenes,
     captions,
     captionPages: buildCaptionPages(captions),
