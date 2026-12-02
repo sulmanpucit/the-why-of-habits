@@ -468,6 +468,34 @@
     "notes": "Myth-check archetype (reused from the old draft, retitled). Do NOT retell the Kitty Genovese '38 witnesses' story (inaccurate). Philpot: someone intervened in about 9 of 10 filmed conflicts. Keep visuals non-violent."
   },
   {
+    "slug": "holding-the-door",
+    "series": "Asking & Giving",
+    "title": "Why do people hold the door for strangers?",
+    "hook": "They were still ten steps away. You held the door anyway.",
+    "concept": "Shared-effort etiquette (holding a door when it lowers the pair's total effort)",
+    "sources": [
+      {
+        "authors": "Santamaria, Joseph P.; Rosenbaum, David A.",
+        "year": 2011,
+        "title": "Etiquette and Effort",
+        "venue": "Psychological Science",
+        "doi_or_url": "https://doi.org/10.1177/0956797611406444",
+        "verified": true
+      },
+      {
+        "authors": "Gouldner, Alvin W.",
+        "year": 1960,
+        "title": "The Norm of Reciprocity: A Preliminary Statement",
+        "venue": "American Sociological Review",
+        "doi_or_url": "https://doi.org/10.2307/2092623",
+        "verified": true
+      }
+    ],
+    "evidence": "mixed",
+    "visual_idea": "Clay doorway: one figure holds the door while the follower breaks into a little jog. Two effort bars ('alone' and 'together') sit side by side, and the 'together' bar stays lower. Gold count-up of steps saved.",
+    "notes": "Santamaria & Rosenbaum 2011: an observational field study of people at a university building door (press coverage says about 150 people; confirm the count and the distance details in fact-check before showing numbers). Door holding fit the idea that the holder expects the pair's combined effort to be lower than two separate door openings, and people who saw the door held tended to speed up. Single study, so say 'one study found'. Gouldner 1960 is the classic theory of the reciprocity norm (theory, not an experiment); use it only for 'small favors are part of an unwritten give-and-take'. Do not moralize ('rude people don't hold doors') and avoid the gender or chivalry angle. Small-courtesy family with pushing-your-chair-in, so space at least 3 weeks apart. From the KD Mind outlier list (low views there, but a universal habit). US spelling."
+  },
+  {
     "slug": "why-people-ghost",
     "series": "Friends, Texts & Ghosts",
     "title": "Why do people ghost instead of saying goodbye?",
@@ -1148,6 +1176,34 @@
     "notes": "Slepian 2017: the burden is thinking about secrets, not hiding them in conversation. Do NOT cite Slepian 2012 'secrets make hills look steeper': it failed to replicate (LeBel & Wilbur 2013, listed for the fact-checker)."
   },
   {
+    "slug": "replaying-fake-arguments",
+    "series": "Behind the Smile",
+    "title": "Why do we replay fake arguments in our head?",
+    "hook": "You won the argument. It just never actually happened.",
+    "concept": "Imagined interactions (mentally replaying past conversations and rehearsing future ones)",
+    "sources": [
+      {
+        "authors": "Honeycutt, James M.",
+        "year": 2003,
+        "title": "Imagined Interaction Conflict-Linkage Theory: Explaining the Persistence and Resolution of Interpersonal Conflict in Everyday Life",
+        "venue": "Imagination, Cognition and Personality",
+        "doi_or_url": "https://doi.org/10.2190/240j-1vpk-k86d-1jl8",
+        "verified": true
+      },
+      {
+        "authors": "Baird, Benjamin; Smallwood, Jonathan; Schooler, Jonathan W.",
+        "year": 2011,
+        "title": "Back to the future: Autobiographical planning and the functionality of mind-wandering",
+        "venue": "Consciousness and Cognition",
+        "doi_or_url": "https://doi.org/10.1016/j.concog.2011.08.007",
+        "verified": true
+      }
+    ],
+    "evidence": "mixed",
+    "visual_idea": "Clay figure lies in bed staring at the ceiling. Above it, a tiny clay stage where two puppet versions argue; the puppet-self lands a perfect comeback and confetti drops. The real figure raises a finger, then sighs and rolls over.",
+    "notes": "Honeycutt 2003 is a theory paper (imagined interaction conflict-linkage theory) that reviews support from mostly self-report communication research: people hold covert dialogues that relive past conversations and rehearse future ones, which can keep a disagreement alive between meetings but also helps plan what to say. Baird et al. 2011: mind-wandering leans toward the future and personal goals (autobiographical planning), so many replays are partly rehearsal. Hedge with 'researchers think'. STRICT non-clinical: never call it rumination, overthinking, anxiety or 'intrusive thoughts', and give no advice to stop it. No happiness claims (do not cite Killingsworth & Gilbert 2010's 'unhappy mind'). Mind-wandering family with ideas-in-the-shower, embarrassing-memories, thinking-about-secrets and alone-with-thoughts, so space at least 3 weeks apart. Our evidence-based take on KD Mind's 'fake scenarios in their head'. US spelling."
+  },
+  {
     "slug": "comparing-to-others",
     "series": "Me vs. Everyone",
     "title": "Why do we compare ourselves to everyone?",
@@ -1360,11 +1416,47 @@
     "notes": "Influential theory with experimental support; keep it about everyday feelings, not self-esteem advice."
   },
   {
+    "slug": "never-post-photos",
+    "series": "Me vs. Everyone",
+    "title": "Why do some people never post photos of themselves?",
+    "hook": "They see everyone's photos. Nobody has seen theirs.",
+    "concept": "Privacy concern and context collapse (one post reaches every audience at once)",
+    "sources": [
+      {
+        "authors": "Baruh, Lemi; Secinti, Ekin; Cemalcilar, Zeynep",
+        "year": 2017,
+        "title": "Online Privacy Concerns and Privacy Management: A Meta-Analytical Review",
+        "venue": "Journal of Communication",
+        "doi_or_url": "https://doi.org/10.1111/jcom.12276",
+        "verified": true
+      },
+      {
+        "authors": "Vitak, Jessica",
+        "year": 2012,
+        "title": "The Impact of Context Collapse and Privacy on Social Network Site Disclosures",
+        "venue": "Journal of Broadcasting & Electronic Media",
+        "doi_or_url": "https://doi.org/10.1080/08838151.2012.732140",
+        "verified": true
+      },
+      {
+        "authors": "Diefenbach, Sarah; Christoforakos, Lara",
+        "year": 2017,
+        "title": "The Selfie Paradox: Nobody Seems to Like Them Yet Everyone Has Reasons to Take Them. An Exploration of Psychological Functions of Selfies in Self-Presentation",
+        "venue": "Frontiers in Psychology",
+        "doi_or_url": "https://doi.org/10.3389/fpsyg.2017.00007",
+        "verified": true
+      }
+    ],
+    "evidence": "robust",
+    "visual_idea": "Clay figure raises a phone for a selfie; behind the screen a single row of clay viewers pops up: boss, grandma, an ex, old classmates. The figure lowers the phone and taps likes on other people's posts instead; little hearts float out.",
+    "notes": "Baruh et al. 2017 meta-analysis (166 studies, 34 countries): people more concerned about privacy shared less information online, but did not use social networks less, so the non-poster still scrolls. The link was weaker for actual than for intended sharing; it is correlational, so say 'linked to', not 'causes'. Vitak 2012 (survey): bigger, more mixed audiences changed what people disclosed ('context collapse': your boss and your grandma see the same post). Diefenbach & Christoforakos 2017 (single study, N=238): people saw others' selfies as self-promotion and their own as ironic, and 82% preferred seeing ordinary photos over selfies. Photo-specific evidence is lighter than the privacy meta-analysis, so hedge the photo details. Frame not posting as a reasonable choice. NEVER imply low self-esteem, social anxiety, 'hiding something' or 'signs of high intelligence' (the inspiration channel's clickbait framing). No social-media-harm or well-being claims. Self-presentation family with hate-photos-of-yourself, spotlight-effect and keep-goals-secret, so space at least 3 weeks apart. Proven niche demand: a KD Mind Short on this habit drew about 1.3M views. US spelling."
+  },
+  {
     "slug": "pushing-your-chair-in",
     "series": "Everyday Autopilot",
     "title": "Why do people push their chair in when they leave?",
     "hook": "Nobody asked you to push your chair in. You did anyway.",
-    "concept": "Injunctive norms ('leave it as you found it')",
+    "concept": "Injunctive norms and norm cues ('leave it as you found it')",
     "sources": [
       {
         "authors": "Cialdini, Robert B.; Reno, Raymond R.; Kallgren, Carl A.",
@@ -1373,11 +1465,35 @@
         "venue": "Journal of Personality and Social Psychology",
         "doi_or_url": "https://doi.org/10.1037/0022-3514.58.6.1015",
         "verified": true
+      },
+      {
+        "authors": "Keizer, Kees; Lindenberg, Siegwart; Steg, Linda",
+        "year": 2008,
+        "title": "The Spreading of Disorder",
+        "venue": "Science",
+        "doi_or_url": "https://doi.org/10.1126/science.1161405",
+        "verified": true
+      },
+      {
+        "authors": "Keuschnigg, Marc; Wolbring, Tobias",
+        "year": 2015,
+        "title": "Disorder, social capital, and norm violation: Three field experiments on the broken windows thesis",
+        "venue": "Rationality and Society",
+        "doi_or_url": "https://doi.org/10.1177/1043463114561749",
+        "verified": true
+      },
+      {
+        "authors": "Volker, Beate",
+        "year": 2017,
+        "title": "Revisiting Broken Windows: The Role of Neighborhood and Individual Characteristics in Reaction to Disorder Cues",
+        "venue": "Sociological Science",
+        "doi_or_url": "https://doi.org/10.15195/v4.a22",
+        "verified": true
       }
     ],
     "evidence": "speculative",
-    "visual_idea": "Clay cafe: a figure stands, and the chair slides in with a soft click. Cut to a messy room where more litter drops vs a tidy room where it doesn't.",
-    "notes": "The owner's signature example. No study on chair-pushing exists, so the script must say so and apply norm research. Use 'partly explained' framing."
+    "visual_idea": "Clay cafe: a figure stands and the chair slides in with a soft click. Split screen: in a tidy cafe the next figures push their chairs in too; in a messy one, chairs are left out and a wrapper drops to the floor.",
+    "notes": "The owner's original example, and proven demand in the niche: a similar Short ('Psychology of People Who Always Push in Their Chairs When Leaving', KD Mind) drew about 4.6M views, so it is in the launch top 10. Still speculative: no study of chair-pushing exists, so the script must say so ('no one has studied chairs, but...') and use 'partly explained' framing. Adjacent support, strengthened this pass: Cialdini et al. 1990 field experiments found people litter less in a clean setting, because order signals the 'leave it as you found it' norm. Keizer et al. 2008 (six field experiments, Science) found that visible signs of others breaking one norm made people more likely to break other norms, so order and disorder act as contagious cues. Replications found the effect real but smaller and dependent on context: Volker 2017 (84 field experiments, about 12,500 people) and Keuschnigg & Wolbring 2015 (effects showed up mainly when following the norm was cheap; confirm wording in fact-check). Pushing a chair in is about as cheap as a norm gets, which is the bridge to use. Say 'can', not 'does'. No crime or 'broken windows policing' angle (contested; leave it out). Do NOT claim chair-pushers are more conscientious, intelligent or successful (the inspiration channel's framing; no data). Small-courtesy family with holding-the-door, so space at least 3 weeks apart. US spelling."
   },
   {
     "slug": "always-room-for-dessert",
