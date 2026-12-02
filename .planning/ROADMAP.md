@@ -70,7 +70,7 @@ Plans:
 Plans:
 **Wave 1**
 
-- [ ] 02-01-PLAN.md — RED dry-run acceptance test + offline fixtures, all Phase 2 deps pinned once, shared @pe/core contracts (plan, LLM schemas, topic/history/run/QA/music, text utils)
+- [x] 02-01-PLAN.md — RED dry-run acceptance test + offline fixtures, all Phase 2 deps pinned once, shared @pe/core contracts (plan, LLM schemas, topic/history/run/QA/music, text utils)
 
 **Wave 2** *(blocked on Wave 1 completion)*
 
@@ -136,6 +136,6 @@ Plans:
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation, Render Feasibility & Platform Unblocking | 7/7 | Complete   | 2026-12-02 |
-| 2. Content Engine & Audio (Local Dry Run) | 0/14 | Planned | - |
+| 2. Content Engine & Audio (Local Dry Run) | 1/14 | In Progress|  |
 | 3. Orchestration & YouTube Publishing | 0/TBD | Not started | - |
 | 4. Hardening & Growth | 0/TBD | Not started | - |
