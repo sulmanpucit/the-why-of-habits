@@ -10,9 +10,15 @@ const entryPoint = path.resolve(here, "..", "..", "video", "src", "index.ts");
 export async function renderShort(
   props: VideoProps,
   opts: { publicDir: string; out: string; concurrency: number },
-): Promise<void> {
+): Promise<{ compositionProps: VideoProps }> {
   const serveUrl = await bundle({ entryPoint, publicDir: opts.publicDir });
-  const composition = await selectComposition({ serveUrl, id: "Short", inputProps: props });
+  // R-3: software GL everywhere so local pixels match CI.
+  const composition = await selectComposition({
+    serveUrl,
+    id: "Short",
+    inputProps: props,
+    chromiumOptions: { gl: "swangle" },
+  });
   await renderMedia({
     composition,
     serveUrl,
@@ -23,9 +29,11 @@ export async function renderShort(
     audioCodec: "aac",
     enforceAudioTrack: true,
     chromeMode: "headless-shell",
-    timeoutInMilliseconds: 120000,
+    chromiumOptions: { gl: "swangle" },
+    timeoutInMilliseconds: 240000,
     concurrency: opts.concurrency,
     outputLocation: opts.out,
     inputProps: props,
   });
+  return { compositionProps: composition.props as VideoProps };
 }

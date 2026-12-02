@@ -3,7 +3,7 @@ import { spring, useCurrentFrame, useVideoConfig, interpolate } from "remotion";
 import { BRAND, CAPTION_BOX, TYPE, type VideoProps } from "@pe/core";
 import { DISPLAY_FONT } from "./fonts";
 
-type Props = Pick<VideoProps, "captionPages">;
+type Props = Pick<VideoProps, "captionPages"> & { textColor?: string; dimColor?: string };
 
 export const CAPTION_SHADOW = "0 2px 6px rgba(0,0,0,0.55), 0 0 18px rgba(0,0,0,0.35)";
 
@@ -12,7 +12,11 @@ export const CAPTION_SHADOW = "0 2px 6px rgba(0,0,0,0.55), 0 0 18px rgba(0,0,0,0
  * bold white with a small pop, other words dim grey. No box/stroke, only a subtle shadow.
  * Overlay layer: independent of the scene background component.
  */
-export const Captions: React.FC<Props> = ({ captionPages }) => {
+export const Captions: React.FC<Props> = ({
+  captionPages,
+  textColor = BRAND.text,
+  dimColor = BRAND.captionDim,
+}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const ms = (frame / fps) * 1000;
@@ -33,7 +37,7 @@ export const Captions: React.FC<Props> = ({ captionPages }) => {
         fontWeight: TYPE.captionWeight,
         fontSize: page.fontSize,
         lineHeight: TYPE.captionLineHeight,
-        color: BRAND.captionDim,
+        color: dimColor,
         textShadow: CAPTION_SHADOW,
       }}
     >
@@ -47,7 +51,7 @@ export const Captions: React.FC<Props> = ({ captionPages }) => {
             key={`${page.startMs}-${i}`}
             style={{
               display: "inline-block",
-              color: active ? BRAND.text : BRAND.captionDim,
+              color: active ? textColor : dimColor,
               transform: `scale(${scale})`,
             }}
           >
