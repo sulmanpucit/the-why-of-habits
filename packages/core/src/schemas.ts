@@ -12,7 +12,18 @@ export const WordsFileSchema = z.object({
   provider: z.string(),
   voice: z.string(),
   rate: z.string(),
+  model: z.string().optional(),
+  fallbackFrom: z.string().optional(),
+  fallbackReason: z.string().optional(),
   words: z.array(WordTimingSchema).min(1),
+});
+
+/** Primary TTS settings (2026-12-02: ElevenLabs Brian eleven-v3 via fal.ai). */
+export const TtsConfigSchema = z.object({
+  provider: z.enum(["elevenlabs-fal", "edge"]).default("elevenlabs-fal"),
+  voice: z.string().default("Brian"),
+  model: z.string().default("fal-ai/elevenlabs/tts/eleven-v3"),
+  stability: z.number().min(0).max(1).default(0.5),
 });
 
 export const SceneSchema = z.object({
@@ -24,11 +35,14 @@ export const SceneSchema = z.object({
 export const ScriptSchema = z.object({
   id: z.string(),
   title: z.string(),
+  /** edge-tts fallback voice (used when FAL_KEY is missing or fal fails). */
   voice: z.string().default("en-GB-RyanNeural"),
+  /** edge-tts fallback rate. */
   rate: z
     .string()
     .regex(/^[+-]\d{1,2}%$/)
     .default("+12%"),
+  tts: TtsConfigSchema.prefault({}),
   seed: z.string(),
   accent: z.string().regex(/^#[0-9a-fA-F]{6}$/),
   scenes: z.array(SceneSchema).min(1),
@@ -71,6 +85,7 @@ export const VideoPropsSchema = z.object({
 });
 
 export type Script = z.infer<typeof ScriptSchema>;
+export type TtsConfig = z.infer<typeof TtsConfigSchema>;
 export type WordTiming = z.infer<typeof WordTimingSchema>;
 export type Caption = z.infer<typeof CaptionSchema>;
 export type VideoProps = z.infer<typeof VideoPropsSchema>;
