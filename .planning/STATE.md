@@ -69,7 +69,8 @@ Decisions are logged in PROJECT.md Key Decisions table.
 
 | Category | Item | Status | Deferred At |
 |----------|------|--------|-------------|
-| *(none)* | | | |
+| verification | Day-8 YouTube refresh-token survival (run yt-token-check.yml on/after 2026-12-10; day-0 baseline run 46890685978 passed) | pending | Phase 1 |
+| verification | Replace anonymous watch-URL 200 probe with oEmbed check (watch URL returns 200 even for deleted videos; runner probe returned non-200 on 01-05 test) | pending | Phase 1 |
 
 ## Session Continuity
 
