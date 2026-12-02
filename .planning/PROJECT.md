@@ -74,6 +74,7 @@ Research completed 2026-11-30 (informal, pre-roadmap):
 | GitHub Actions as runtime | Free, scheduled, no machine needs to stay on | — Pending |
 | ~~Two cuts per topic (~45s + 61–75s)~~ One ~45s cut per topic | TikTok dropped, so the >1 min cut has no destination; Shorts perform best <60s | ✓ Decided 2026-12-01 |
 | Portugal-registered YouTube channel (Brand Account under owner's Google account) | YPP is available in Portugal; owner chose PT | ✓ Decided 2026-12-01 |
+| Visual direction: soft "clay" 3D scenes built from primitives in Remotion (@remotion/three), full-bleed with camera moves; upper-third dim→bright word captions; gold count-up numbers + label pills | Owner liked reference reels (3D metaphor scenes); free, deterministic, original; AI-image style rejected (budget + inauthentic-content risk) | ✓ Decided 2026-12-02 |
 | YouTube Shorts only (Instagram + TikTok dropped) | Owner decision: one platform, less approval overhead (no Meta app review, no TikTok audit) | ✓ Decided 2026-12-01 |
 | English only, 1 video/day | Highest-paying audience; steady cadence avoids mass-production signals | — Pending |
 

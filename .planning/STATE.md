@@ -55,7 +55,9 @@ Decisions are logged in PROJECT.md Key Decisions table.
 
 ### Pending Todos
 
-None yet.
+- [2026-12-02] Restyle captions to upper-third single line, spoken words dim grey / current word bold white; add gold count-up number + label-pill callout components (quick task after Phase 1 verification).
+- [2026-12-02] Phase 2: build a 3D "clay" scene kit (@remotion/three, primitives only, seeded camera moves) that scripts pick metaphors from — owner-chosen visual direction (see PROJECT.md Key Decisions). Verify @remotion/three is pinned to 4.0.548 and renders within runner limits.
+- [2026-12-02] Owner to pick the narration voice from out/voice-samples/.
 
 ### Blockers/Concerns
 
