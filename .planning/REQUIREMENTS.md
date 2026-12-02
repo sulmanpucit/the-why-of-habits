@@ -45,9 +45,9 @@
 
 ### Render
 
-- [ ] **RENDER-01**: Remotion renders 1080×1920 H.264 motion-graphics videos from JSON props, deterministically (no unseeded randomness)
-- [ ] **RENDER-02**: Word-by-word highlighted captions render within platform safe zones
-- [ ] **RENDER-03**: The Shorts cut (benchmarked at the 75s worst case) renders successfully on a free GitHub Actions runner within time/memory limits
+- [x] **RENDER-01**: Remotion renders 1080×1920 H.264 motion-graphics videos from JSON props, deterministically (no unseeded randomness)
+- [x] **RENDER-02**: Word-by-word highlighted captions render within platform safe zones
+- [x] **RENDER-03**: The Shorts cut (benchmarked at the 75s worst case) renders successfully on a free GitHub Actions runner within time/memory limits
 - [ ] **RENDER-04**: A QA gate checks duration, resolution, audio present, caption count, caption overflow, contrast, and loudness (~-14 LUFS) and blocks publish on failure
 
 ### Metadata
@@ -57,7 +57,7 @@
 ### Publishing
 
 - [ ] **PUB-01**: The Shorts cut auto-publishes to YouTube Shorts via YouTube Data API v3, and the pipeline asserts the video is actually public
-- [ ] **PUB-05**: YouTube access is unblocked: Google OAuth consent screen "In production" (homepage + privacy policy hosted on GitHub Pages), refresh token minted, live public test upload verified
+- [x] **PUB-05**: YouTube access is unblocked: Google OAuth consent screen "In production" (homepage + privacy policy hosted on GitHub Pages), refresh token minted, live public test upload verified
 
 ### Operations
 
@@ -98,11 +98,11 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| RENDER-01 | Phase 1 | Pending |
-| RENDER-02 | Phase 1 | Pending |
-| RENDER-03 | Phase 1 | Pending |
+| RENDER-01 | Phase 1 | Complete |
+| RENDER-02 | Phase 1 | Complete |
+| RENDER-03 | Phase 1 | Complete |
 | AUDIO-01 | Phase 1 | Complete |
-| PUB-05 | Phase 1 | Pending |
+| PUB-05 | Phase 1 | Complete |
 | TOPIC-01 | Phase 2 | Pending |
 | TOPIC-02 | Phase 2 | Pending |
 | TOPIC-03 | Phase 2 | Pending |
