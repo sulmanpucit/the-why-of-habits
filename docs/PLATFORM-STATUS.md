@@ -13,8 +13,8 @@ No secrets in this file (D-08). Scope: YouTube Shorts only (D-16).
 | Refresh token issued | PENDING | | | Plan 05 |
 | YouTube public test | PENDING | | | Plan 05 |
 | Test video deleted | PENDING | | | Plan 05 |
-| edge-tts from runner | PENDING | | | Plan 03 |
-| 75s render benchmark | PENDING | | | Plan 03 |
+| edge-tts from runner | PASS 9/9 attempts over 3 runs; D-07 NOT TRIGGERED | 2026-12-02 | docs/BENCHMARK.md | Re-check in daily runs |
+| 75s render benchmark | PASS: 79-137 s render, ~3.5 GB peak (23%) on 4 vCPU runner | 2026-12-02 | docs/BENCHMARK.md, run 46797009274 | |
 | Day-8 token check | PENDING | | | Plan 05 |
 
 ## Blockers
