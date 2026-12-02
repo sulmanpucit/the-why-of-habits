@@ -1,2 +1,2 @@
-// Filled in by a later phase (YouTube / Instagram / TikTok publishers).
-export {};
+export * from "./youtube/client";
+export * from "./youtube/testUpload";
