@@ -7,3 +7,6 @@ export * from "./plan";
 export * from "./llmSchemas";
 export * from "./contracts";
 export * from "./text";
+export * from "./contrast";
+export * from "./palettes";
+export * from "./render3d";
