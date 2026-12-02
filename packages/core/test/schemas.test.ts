@@ -25,8 +25,8 @@ const words = [
 describe("ScriptSchema", () => {
   it("parses and applies defaults", () => {
     const s = ScriptSchema.parse(script);
-    expect(s.voice).toBe("en-US-AvaNeural");
-    expect(s.rate).toBe("+8%");
+    expect(s.voice).toBe("en-GB-RyanNeural");
+    expect(s.rate).toBe("+12%");
   });
 
   it("rejects bad rate", () => {

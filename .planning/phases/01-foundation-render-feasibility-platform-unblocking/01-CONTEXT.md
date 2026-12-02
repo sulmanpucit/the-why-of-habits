@@ -23,7 +23,7 @@ Not in this phase: topic engine, LLM script generation, fact-check, variation en
 - **D-03:** The accent color is a prop, so Phase 2's variation engine can change it. Phase 1 builds the brand system as tokens (palette, type scale, safe-zone constants) and does not hardcode them.
 
 ### Voice
-- **D-04:** The default voice is US female, `en-US-AvaNeural` (edge-tts). Phase 1 may audition 1–2 alternative US female voices, but Ava is the default.
+- **D-04:** *(Superseded 2026-12-02: owner chose **`en-GB-RyanNeural` at +12%**, see docs/BRAND.md.)* The default voice is US female, `en-US-AvaNeural` (edge-tts). Phase 1 may audition 1–2 alternative US female voices, but Ava is the default.
 - **D-05:** Speech is slightly fast, +5–10% (edge-tts `rate`). Tune it against the sample render.
 - **D-06:** Request `boundary="WordBoundary"` from edge-tts explicitly, and convert 100ns ticks to ms to build Remotion `Caption[]`. Put a swappable TTS provider interface behind this (AUDIO-01).
 - **D-07:** **Kokoro contingency, pulled forward from AUDIO-03.** If edge-tts is blocked or unreliable from GitHub runner IPs during the Phase 1 CI benchmark, Phase 1 implements Kokoro as the CI-capable provider behind the same interface, including whatever word-timing approach it needs (Whisper alignment if Kokoro has no timestamps). If edge-tts works from the runner, Kokoro stays in Phase 2. The interface must be designed so this swap is trivial either way.

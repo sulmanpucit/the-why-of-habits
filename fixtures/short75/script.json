@@ -1,8 +1,8 @@
 {
   "id": "phone-check-no-buzz",
   "title": "Why do we check our phone when nothing buzzed?",
-  "voice": "en-US-AvaNeural",
-  "rate": "+8%",
+  "voice": "en-GB-RyanNeural",
+  "rate": "+12%",
   "seed": "short75-v1",
   "accent": "#FFD23F",
   "scenes": [

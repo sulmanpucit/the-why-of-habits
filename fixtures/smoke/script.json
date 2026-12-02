@@ -1,8 +1,8 @@
 {
   "id": "tts-smoke",
   "title": "TTS smoke test",
-  "voice": "en-US-AvaNeural",
-  "rate": "+8%",
+  "voice": "en-GB-RyanNeural",
+  "rate": "+12%",
   "seed": "smoke-v1",
   "accent": "#FFD23F",
   "scenes": [

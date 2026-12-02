@@ -43,15 +43,14 @@ Per scene: an animated lucide icon (about 360 px, spring scale-in, float), an ac
 
 ## Voice and rate (D-04, D-05)
 
-Voice: `en-US-AvaNeural` (edge-tts). Chosen rate: **+8%**. Measured audio seconds (Plan 07):
+Voice: `en-GB-RyanNeural` (edge-tts, British male). Owner choice 2026-12-02 from a six-voice comparison (Ava, Andrew, Brian, Emma, Ryan, Christopher). Chosen rate: **+12%**, because Ryan is slower than Ava and +8% put short75 at 76.2 s, over the window.
 
-| Rate | short45 (40-50 s) | short75 (61-75 s) |
-|------|-------------------|-------------------|
-| +5%  | 44.5 | 73.3 |
-| +8%  | 43.3 | 71.3 |
-| +10% | 42.5 | 70.0 |
+| Voice / rate | short45 (40-50 s) | short75 (61-75 s) |
+|--------------|-------------------|-------------------|
+| Ryan +8%     | 47.7 | 76.2 (over) |
+| **Ryan +12%** | **46.0** | **73.5** |
 
-Rendered output durations (audio + 600 ms tail): short45 = 43.9 s, short75 = 71.9 s.
+Earlier Ava measurements (Plan 07, superseded): +5% 44.5/73.3, +8% 43.3/71.3, +10% 42.5/70.0.
 
 ## Icon whitelist
 

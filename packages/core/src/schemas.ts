@@ -24,11 +24,11 @@ export const SceneSchema = z.object({
 export const ScriptSchema = z.object({
   id: z.string(),
   title: z.string(),
-  voice: z.string().default("en-US-AvaNeural"),
+  voice: z.string().default("en-GB-RyanNeural"),
   rate: z
     .string()
     .regex(/^[+-]\d{1,2}%$/)
-    .default("+8%"),
+    .default("+12%"),
   seed: z.string(),
   accent: z.string().regex(/^#[0-9a-fA-F]{6}$/),
   scenes: z.array(SceneSchema).min(1),

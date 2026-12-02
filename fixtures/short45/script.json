@@ -1,8 +1,8 @@
 {
   "id": "chair-push-in",
   "title": "Why do people push their chair in?",
-  "voice": "en-US-AvaNeural",
-  "rate": "+8%",
+  "voice": "en-GB-RyanNeural",
+  "rate": "+12%",
   "seed": "short45-v1",
   "accent": "#FFD23F",
   "scenes": [
