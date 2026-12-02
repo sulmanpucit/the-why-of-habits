@@ -1,0 +1,52 @@
+name: YouTube test upload
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: render-bench run id that produced the MP4 artifact
+        required: true
+        type: string
+      artifact_name:
+        description: MP4 artifact name
+        required: false
+        default: short-mp4-short45-c2
+        type: string
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: yt-publish
+  cancel-in-progress: false
+jobs:
+  publish-test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v7
+        with:
+          name: ${{ inputs.artifact_name }}
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+          path: in/
+      - name: List downloaded artifact
+        run: ls -la in/
+      - name: Upload, assert public, delete
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: pnpm run pipeline yt-test-upload --file "$(ls in/*.mp4 | head -n1)" --result out/yt-test-result.json
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: yt-test-result
+          path: out/yt-test-result.json
+          retention-days: 30
+          if-no-files-found: warn
