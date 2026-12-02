@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { ScriptSchema, VideoPropsSchema, buildVideoProps } from "../src/index";
+import { ScriptSchema, VideoPropsSchema, WordsFileSchema, buildVideoProps } from "../src/index";
 
 const script = {
   id: "chair-push",
@@ -27,6 +27,22 @@ describe("ScriptSchema", () => {
     const s = ScriptSchema.parse(script);
     expect(s.voice).toBe("en-GB-RyanNeural");
     expect(s.rate).toBe("+12%");
+  });
+
+  it("applies ElevenLabs tts defaults when tts block absent", () => {
+    const s = ScriptSchema.parse(script);
+    expect(s.tts).toEqual({
+      provider: "elevenlabs-fal",
+      voice: "Brian",
+      model: "fal-ai/elevenlabs/tts/eleven-v3",
+      stability: 0.5,
+    });
+  });
+
+  it("accepts tts.provider edge and rejects bad tts values", () => {
+    expect(ScriptSchema.parse({ ...script, tts: { provider: "edge" } }).tts.provider).toBe("edge");
+    expect(() => ScriptSchema.parse({ ...script, tts: { provider: "nope" } })).toThrow();
+    expect(() => ScriptSchema.parse({ ...script, tts: { stability: 1.5 } })).toThrow();
   });
 
   it("rejects bad rate", () => {
@@ -63,5 +79,17 @@ describe("buildVideoProps", () => {
   it("assigns scene ranges from word token ranges", () => {
     expect(props.scenes[0]).toEqual({ id: "s1", icon: "Armchair", startMs: 0, endMs: 900 });
     expect(props.scenes[1]).toEqual({ id: "s2", icon: "Brain", startMs: 900, endMs: 1600 });
+  });
+});
+
+describe("WordsFileSchema", () => {
+  const base = { provider: "edge", voice: "en-GB-RyanNeural", rate: "+12%", words: [{ text: "a", startMs: 0, endMs: 1 }] };
+  it("accepts the old shape", () => {
+    expect(() => WordsFileSchema.parse(base)).not.toThrow();
+  });
+  it("accepts optional model/fallback fields", () => {
+    const w = WordsFileSchema.parse({ ...base, model: "m", fallbackFrom: "elevenlabs-fal", fallbackReason: "FAL_KEY not set" });
+    expect(w.fallbackFrom).toBe("elevenlabs-fal");
+    expect(w.model).toBe("m");
   });
 });

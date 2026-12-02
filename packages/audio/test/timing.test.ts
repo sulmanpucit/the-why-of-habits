@@ -57,3 +57,49 @@ describe("timing", () => {
     expect(r.provider).toBe("fake");
   });
 });
+
+import { readFileSync } from "node:fs";
+import { falCharsToTimings, type FalTimestampChunk } from "../src/timing";
+
+const chunk = (s: string, starts: number[], ends: number[]): FalTimestampChunk => ({
+  characters: [...s],
+  character_start_times_seconds: starts,
+  character_end_times_seconds: ends,
+});
+
+describe("falCharsToTimings", () => {
+  it("maps a single chunk to words (ms, rounded)", () => {
+    const c = chunk(
+      "Why do",
+      [0.0, 0.053, 0.107, 0.16, 0.213, 0.267],
+      [0.053, 0.107, 0.16, 0.213, 0.267, 0.32],
+    );
+    expect(falCharsToTimings([c])).toEqual([
+      { text: "Why", startMs: 0, endMs: 160 },
+      { text: "do", startMs: 213, endMs: 320 },
+    ]);
+  });
+
+  it("joins a word split across chunks and ignores whitespace runs", () => {
+    const a = chunk(" \nso", [0, 0.01, 0.02, 0.05], [0.01, 0.02, 0.05, 0.08]);
+    const b = chunk("me  people\n", [0.08, 0.1, 0.12, 0.13, 0.14, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45], [0.1, 0.12, 0.13, 0.14, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5]);
+    expect(falCharsToTimings([a, b])).toEqual([
+      { text: "some", startMs: 20, endMs: 120 },
+      { text: "people", startMs: 140, endMs: 450 },
+    ]);
+  });
+
+  it("handles the trimmed real fal fixture", () => {
+    const chunks = JSON.parse(
+      readFileSync(new URL("./fixtures/fal-timestamps.json", import.meta.url), "utf8"),
+    ) as FalTimestampChunk[];
+    const words = falCharsToTimings(chunks);
+    expect(words.map((w) => w.text).slice(0, 4)).toEqual(["Why", "do", "some", "people"]);
+    expect(words.every((w) => w.text.trim() === w.text && w.text.length > 0)).toBe(true);
+    expect(() => validateTimings(words, words[words.length - 1].endMs)).not.toThrow();
+  });
+
+  it("throws on mismatched array lengths", () => {
+    expect(() => falCharsToTimings([chunk("ab", [0], [0.1, 0.2])])).toThrow();
+  });
+});
