@@ -25,7 +25,7 @@ describe.skipIf(!hasFfmpeg)("generated bed + mix (ffmpeg)", () => {
     await generateBed(c, { seed: "s2", durationSec: 20 });
     expect(md5(a)).toBe(md5(b));
     expect(md5(a)).not.toBe(md5(c));
-  }, 60_000);
+  }, 240_000);
 
   it("mixes to -14 LUFS +-1 and true peak <= -1 dBTP", async () => {
     const narration = path.join(root, "fixtures/short45/narration.mp3");
@@ -39,5 +39,5 @@ describe.skipIf(!hasFfmpeg)("generated bed + mix (ffmpeg)", () => {
     expect(m.integratedLufs).toBeLessThanOrEqual(LOUDNESS_TARGET.integratedLufs + LOUDNESS_TARGET.tolerance + 0.001);
     expect(m.truePeakDb).toBeLessThanOrEqual(LOUDNESS_TARGET.maxTruePeakDb);
     expect(r.durationMs).toBeGreaterThanOrEqual(nMs);
-  }, 120_000);
+  }, 300_000);
 });

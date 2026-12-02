@@ -65,7 +65,7 @@ export async function mixNarrationWithMusic(opts: MixOptions): Promise<MixResult
       mixWav,
     ]);
 
-    const target = "I=-14:TP=-1.5:LRA=11";
+    const target = "I=-14:TP=-2.0:LRA=11";
     const { stderr } = await runBinary("ffmpeg", [
       "-hide_banner", "-nostats", "-i", mixWav,
       "-af", `loudnorm=${target}:print_format=json`,
