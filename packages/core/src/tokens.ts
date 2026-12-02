@@ -45,8 +45,8 @@ export const HOOK_BOX = { top: 1240, maxWidth: 840 } as const;
 
 export const CALLOUT_BOX = { centerX: 510, top: 1240, maxWidth: 840, maxHeight: 300 } as const;
 export const CALLOUT_TYPE = {
-  /** Kept <= 160: Skia GPU raster switches to distance-field text above ~162px, which is non-deterministic over WebGL (02-04). */
-  countSize: 160,
+  /** Kept <= 144: large glyphs (>~150px) rasterise non-deterministically over a WebGL canvas (02-04). */
+  countSize: 144,
   countWeight: 900,
   labelSize: 46,
   labelWeight: 700,
