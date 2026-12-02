@@ -58,12 +58,19 @@ Decisions are logged in PROJECT.md Key Decisions table.
 - [2026-12-02] Restyle captions to upper-third single line, spoken words dim grey / current word bold white; add gold count-up number + label-pill callout components (quick task after Phase 1 verification).
 - [2026-12-02] Phase 2: build a 3D "clay" scene kit (@remotion/three, primitives only, seeded camera moves) that scripts pick metaphors from — owner-chosen visual direction (see PROJECT.md Key Decisions). Verify @remotion/three is pinned to 4.0.548 and renders within runner limits.
 - [2026-12-02] Voice decided: en-GB-RyanNeural at +12% (fixtures regenerated).
+- [2026-12-02] Quick 261202-lxl: TTS primary = ElevenLabs Brian eleven-v3 via fal.ai (FAL_KEY secret), edge Ryan +12% automatic fallback; Phase 2 scripts should target ~680 chars for ~45s.
 
 ### Blockers/Concerns
 
 - [Phase 1]: YouTube unverified-project privacy conflict between research files; resolve with live public test upload.
 - [Phase 1]: Open decisions: public vs private repo, one job vs two for render/publish, re-confirm Remotion license.
 - [Phase 2]: edge-tts may be blocked from runner IPs (Kokoro becomes primary if so).
+
+### Quick Tasks Completed
+
+| # | Description | Date | Commit |
+|---|-------------|------|--------|
+| 261202-lxl | ElevenLabs Brian (fal eleven-v3) primary TTS, edge Ryan fallback | 2026-12-02 | 714fd9c |
 
 ## Deferred Items
 

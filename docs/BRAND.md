@@ -43,6 +43,22 @@ Per scene: an animated lucide icon (about 360 px, spring scale-in, float), an ac
 
 ## Voice and rate (D-04, D-05)
 
+**Primary voice (2026-12-02, quick 261202-lxl):** ElevenLabs **"Brian"**, model **eleven-v3** via fal.ai (`fal-ai/elevenlabs/tts/eleven-v3`, stability 0.5, `apply_text_normalization: auto`, character timestamps → word timings). eleven-v3 has no speed parameter, so `rate` is recorded as `n/a`. Owner picked it after auditioning samples. Configured by `Script.tts` (defaults in `TtsConfigSchema`); key comes only from the `FAL_KEY` env/secret.
+
+**Automatic fallback:** edge-tts `en-GB-RyanNeural` at **+12%** (the top-level `voice`/`rate` script fields) runs when `FAL_KEY` is missing or fal fails after retries. words.json then records `fallbackFrom: "elevenlabs-fal"` and `fallbackReason`. `TTS_PROVIDER=edge` or `tts.provider: "edge"` forces edge.
+
+Cost: about $0.08 per 45 s generation, about $2.5/month at one video/day.
+
+| Brian eleven-v3 (measured 2026-12-02) | short45 | short75 |
+|---------------------------------------|---------|---------|
+| narration duration                    | 49.2 s (render 49.9 s with tail) | 83.1 s |
+
+Note for Phase 2: the 756-character 45 s fixture ran ~49-50 s on Brian v3, so scripts should target **~680 characters for ~45 s** (SCRIPT-02 target ~45 s, hard cap 60 s). Do not change prompts now.
+
+AI disclosure: `containsSyntheticMedia` stays `true`.
+
+### Fallback voice history (edge-tts)
+
 Voice: `en-GB-RyanNeural` (edge-tts, British male). Owner choice 2026-12-02 from a six-voice comparison (Ava, Andrew, Brian, Emma, Ryan, Christopher). Chosen rate: **+12%**, because Ryan is slower than Ava and +8% put short75 at 76.2 s, over the window.
 
 | Voice / rate | short45 (40-50 s) | short75 (61-75 s) |

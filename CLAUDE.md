@@ -10,7 +10,7 @@ A fully automated pipeline that produces and publishes one English short-form vi
 
 ### Constraints
 
-- **Budget**: Near zero — only Claude Haiku API (~$1–3/mo); free TTS; free GitHub Actions minutes
+- **Budget**: Near zero — Claude Haiku API (~$1–3/mo) + ElevenLabs via fal.ai TTS (~$2–3/mo, edge-tts free fallback); free GitHub Actions minutes
 - **Tech stack**: Remotion (React/TypeScript, Node) for rendering; Claude Haiku for script + fact-check; free TTS
 - **Runtime**: GitHub Actions scheduled workflow — job must render + upload within free-tier limits and runner time caps
 - **Cadence**: 1 video/day (one ~45s cut) — avoids content-farm signals
