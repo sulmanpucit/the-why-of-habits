@@ -54,6 +54,42 @@ describe("ScriptSchema", () => {
   });
 });
 
+describe("CalloutSchema via ScriptSchema", () => {
+  const withCallout = (callout: unknown, idx = 1) => ({
+    ...script,
+    scenes: script.scenes.map((sc, i) => (i === idx ? { ...sc, callout } : sc)),
+  });
+
+  it("accepts count and pill callouts", () => {
+    expect(() => ScriptSchema.parse(withCallout({ kind: "count", value: 73, suffix: "%", label: "of people" }))).not.toThrow();
+    expect(() => ScriptSchema.parse(withCallout({ kind: "pill", text: "Habit loop" }))).not.toThrow();
+    expect(() => ScriptSchema.parse(withCallout({ kind: "pill", text: "X", icon: "Repeat" }))).not.toThrow();
+  });
+
+  it("rejects invalid callouts", () => {
+    expect(() => ScriptSchema.parse(withCallout({ kind: "count" }))).toThrow();
+    expect(() => ScriptSchema.parse(withCallout({ kind: "count", value: -1 }))).toThrow();
+    expect(() => ScriptSchema.parse(withCallout({ kind: "bubble", text: "x" }))).toThrow();
+    expect(() => ScriptSchema.parse(withCallout({ kind: "pill", text: "x".repeat(29) }))).toThrow();
+    expect(() => ScriptSchema.parse(withCallout({ kind: "count", value: 1, label: "y".repeat(33) }))).toThrow();
+    expect(() => ScriptSchema.parse(withCallout({ kind: "pill", text: "x", icon: "Rocket" }))).toThrow();
+  });
+
+  it("rejects a callout on the hook scene", () => {
+    const r = ScriptSchema.safeParse(withCallout({ kind: "pill", text: "Habit loop" }, 0));
+    expect(r.success).toBe(false);
+    expect(JSON.stringify(r.error?.issues)).toMatch(/hook title/);
+  });
+
+  it("passes callout through buildVideoProps and omits the key when absent", () => {
+    const s = ScriptSchema.parse(withCallout({ kind: "count", value: 73, suffix: "%", label: "of people" }));
+    const p = buildVideoProps(s, words, 1650);
+    expect(p.scenes[1].callout).toEqual({ kind: "count", value: 73, suffix: "%", label: "of people" });
+    expect(Object.keys(p.scenes[0])).not.toContain("callout");
+    expect(() => VideoPropsSchema.parse(p)).not.toThrow();
+  });
+});
+
 describe("buildVideoProps", () => {
   const props = buildVideoProps(ScriptSchema.parse(script), words, 1650);
 

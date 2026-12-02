@@ -2,6 +2,7 @@ import React from "react";
 import { AbsoluteFill, Audio, Sequence, staticFile, useVideoConfig } from "remotion";
 import type { VideoProps } from "@pe/core";
 import { Captions } from "./Captions";
+import { Callout } from "./callouts/Callout";
 import { Backdrop } from "./scenes/Backdrop";
 import { HookTitle } from "./scenes/HookTitle";
 import { IconScene } from "./scenes/IconScene";
@@ -28,8 +29,21 @@ export const Short: React.FC<VideoProps> = (props) => {
           />
         </Sequence>
       ))}
+      {/* Overlay layers (z-order above any scene background): callouts, hook title, captions. */}
+      {props.scenes.map((scene, i) =>
+        scene.callout ? (
+          <Sequence
+            key={`${scene.id}-callout`}
+            from={starts[i]}
+            durationInFrames={Math.max(1, ends[i] - starts[i])}
+            layout="none"
+          >
+            <Callout callout={scene.callout} durationInFrames={Math.max(1, ends[i] - starts[i])} />
+          </Sequence>
+        ) : null,
+      )}
       <HookTitle title={props.title} fadeEndFrame={ends[0]} />
-      <Captions captionPages={props.captionPages} accent={props.accent} />
+      <Captions captionPages={props.captionPages} />
     </AbsoluteFill>
   );
 };

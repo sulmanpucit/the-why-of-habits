@@ -14,6 +14,7 @@
     {
       "id": "habit",
       "icon": "Repeat",
+      "callout": { "kind": "pill", "text": "Habit loop", "icon": "Repeat" },
       "narration": "One likely reason is habit. Habits are actions that become automatic after many repetitions in the same setting. Standing up from a table can trigger the whole routine."
     },
     {
@@ -29,6 +30,7 @@
     {
       "id": "outro",
       "icon": "Brain",
+      "callout": { "kind": "count", "value": 20, "prefix": "~", "label": "small choices a day" },
       "narration": "So a pushed-in chair is rarely about the chair. It is a tiny habit, shaped over years, that says a lot about how our brains turn about 20 small choices a day into autopilot."
     }
   ]

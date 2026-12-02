@@ -7,6 +7,8 @@ import {
   captionBlockRect,
   fitFontSize,
   rectWithinSafeZone,
+  rectWithinCaptionBand,
+  CAPTION_BOX,
   restoreDisplayWords,
   buildVideoProps,
   ScriptSchema,
@@ -58,10 +60,30 @@ describe("buildCaptionPages", () => {
         expect(p.tokens.length).toBeLessThanOrEqual(3);
         expect(p.fontSize).toBeGreaterThanOrEqual(64);
         expect(p.fontSize).toBeLessThanOrEqual(104);
-        expect(rectWithinSafeZone(captionBlockRect(p.fontSize, 1))).toBe(true);
+        const r = captionBlockRect(p.fontSize, 1);
+        expect(rectWithinSafeZone(r)).toBe(true);
+        expect(rectWithinCaptionBand(r)).toBe(true);
+        expect(r.top).toBeGreaterThanOrEqual(210);
+        expect(r.bottom).toBeLessThanOrEqual(640);
+        expect(p.text.includes("\n")).toBe(false);
       }
     });
+
+    it(`${name}: caption paging is deterministic`, () => {
+      const a = load(name);
+      const b = buildCaptionPages(a.captions);
+      expect(buildCaptionPages(a.captions)).toEqual(b);
+      expect(b).toEqual(a.captionPages);
+    });
   }
+});
+
+describe("CAPTION_BOX", () => {
+  it("sits in the upper third", () => {
+    expect(CAPTION_BOX.top).toBe(210);
+    expect(CAPTION_BOX.bottom).toBe(640);
+    expect(CAPTION_BOX.centerY).toBe(420);
+  });
 });
 
 describe("fitFontSize", () => {

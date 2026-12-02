@@ -1,6 +1,6 @@
 import React from "react";
 import { interpolate, useCurrentFrame } from "remotion";
-import { BRAND, HOOK_BOX, SAFE_ZONE, TYPE } from "@pe/core";
+import { BRAND, CALLOUT_BOX, HOOK_BOX, TYPE } from "@pe/core";
 import { DISPLAY_FONT } from "../fonts";
 
 /** Hook title visible from frame 0; fades out by the end of the first scene. */
@@ -16,10 +16,10 @@ export const HookTitle: React.FC<{ title: string; fadeEndFrame: number }> = ({ t
     <div
       style={{
         position: "absolute",
-        left: SAFE_ZONE.left,
+        left: CALLOUT_BOX.centerX - HOOK_BOX.maxWidth / 2,
         top: HOOK_BOX.top,
-        width: HOOK_BOX.maxWidth + 60,
-        maxWidth: HOOK_BOX.maxWidth + 60,
+        width: HOOK_BOX.maxWidth,
+        maxWidth: HOOK_BOX.maxWidth,
         opacity,
         textAlign: "center",
         fontFamily: DISPLAY_FONT,

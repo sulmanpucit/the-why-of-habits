@@ -3,10 +3,16 @@ import { spring, useCurrentFrame, useVideoConfig, interpolate } from "remotion";
 import { BRAND, CAPTION_BOX, TYPE, type VideoProps } from "@pe/core";
 import { DISPLAY_FONT } from "./fonts";
 
-type Props = Pick<VideoProps, "captionPages" | "accent">;
+type Props = Pick<VideoProps, "captionPages">;
 
-/** D-01: 1-3 word pages, active word in accent with a small spring pop. */
-export const Captions: React.FC<Props> = ({ captionPages, accent }) => {
+export const CAPTION_SHADOW = "0 2px 6px rgba(0,0,0,0.55), 0 0 18px rgba(0,0,0,0.35)";
+
+/**
+ * Upper-third single-line captions (2026-12-02 restyle): 1-3 word pages, the spoken word
+ * bold white with a small pop, other words dim grey. No box/stroke, only a subtle shadow.
+ * Overlay layer: independent of the scene background component.
+ */
+export const Captions: React.FC<Props> = ({ captionPages }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const ms = (frame / fps) * 1000;
@@ -27,23 +33,21 @@ export const Captions: React.FC<Props> = ({ captionPages, accent }) => {
         fontWeight: TYPE.captionWeight,
         fontSize: page.fontSize,
         lineHeight: TYPE.captionLineHeight,
-        color: BRAND.text,
-        paintOrder: "stroke fill",
-        WebkitTextStroke: `${TYPE.captionStroke}px ${BRAND.ink}`,
-        textShadow: `0 6px 18px ${BRAND.ink}`,
+        color: BRAND.captionDim,
+        textShadow: CAPTION_SHADOW,
       }}
     >
       {page.tokens.map((t, i) => {
         const active = t.fromMs <= ms && ms < t.toMs;
         const startFrame = Math.round((t.fromMs / 1000) * fps);
         const pop = spring({ frame: frame - startFrame, fps, config: { damping: 12 } });
-        const scale = active ? interpolate(pop, [0, 1], [1, 1.12]) : 1;
+        const scale = active ? interpolate(pop, [0, 1], [1, 1.06]) : 1;
         return (
           <span
             key={`${page.startMs}-${i}`}
             style={{
               display: "inline-block",
-              color: active ? accent : BRAND.text,
+              color: active ? BRAND.text : BRAND.captionDim,
               transform: `scale(${scale})`,
             }}
           >

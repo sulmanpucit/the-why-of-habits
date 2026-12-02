@@ -27,6 +27,7 @@ export function buildVideoProps(script: Script, words: WordTiming[], audioDurati
       icon: scene.icon,
       startMs: words[first]?.startMs ?? 0,
       endMs: words[last]?.endMs ?? audioDurationMs,
+      ...(scene.callout ? { callout: scene.callout } : {}),
     };
   });
 

@@ -52,6 +52,11 @@ export function rectWithinSafeZone(r: { left: number; right: number; top: number
   );
 }
 
+/** True when a caption block stays inside the upper-third caption band. */
+export function rectWithinCaptionBand(r: { top: number; bottom: number }): boolean {
+  return r.top >= CAPTION_BOX.top && r.bottom <= CAPTION_BOX.bottom;
+}
+
 export function buildCaptionPages(
   captions: Caption[],
   opts: { combineMs?: number; maxWords?: number } = {},

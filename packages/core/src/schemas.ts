@@ -26,13 +26,32 @@ export const TtsConfigSchema = z.object({
   stability: z.number().min(0).max(1).default(0.5),
 });
 
+/** Optional per-scene overlay callout (gold count-up or label pill). Text is length-capped (T-miv-01). */
+export const CalloutSchema = z.discriminatedUnion("kind", [
+  z.object({
+    kind: z.literal("count"),
+    value: z.number().nonnegative(),
+    decimals: z.number().int().min(0).max(2).optional(),
+    prefix: z.string().max(3).optional(),
+    suffix: z.string().max(4).optional(),
+    label: z.string().min(1).max(32).optional(),
+  }),
+  z.object({
+    kind: z.literal("pill"),
+    text: z.string().min(1).max(28),
+    icon: z.enum(ICON_NAMES).optional(),
+  }),
+]);
+
 export const SceneSchema = z.object({
   id: z.string(),
   narration: z.string(),
   icon: z.enum(ICON_NAMES),
+  callout: CalloutSchema.optional(),
 });
 
-export const ScriptSchema = z.object({
+export const ScriptSchema = z
+  .object({
   id: z.string(),
   title: z.string(),
   /** edge-tts fallback voice (used when FAL_KEY is missing or fal fails). */
@@ -46,7 +65,16 @@ export const ScriptSchema = z.object({
   seed: z.string(),
   accent: z.string().regex(/^#[0-9a-fA-F]{6}$/),
   scenes: z.array(SceneSchema).min(1),
-});
+  })
+  .superRefine((script, ctx) => {
+    if (script.scenes[0]?.callout) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["scenes", 0, "callout"],
+        message: "scene 0 cannot have a callout: hook title occupies the callout band",
+      });
+    }
+  });
 
 export const CaptionSchema = z.object({
   text: z.string(),
@@ -78,12 +106,14 @@ export const VideoPropsSchema = z.object({
       icon: z.string(),
       startMs: z.number(),
       endMs: z.number(),
+      callout: CalloutSchema.optional(),
     }),
   ),
   captions: z.array(CaptionSchema),
   captionPages: z.array(CaptionPageSchema),
 });
 
+export type Callout = z.infer<typeof CalloutSchema>;
 export type Script = z.infer<typeof ScriptSchema>;
 export type TtsConfig = z.infer<typeof TtsConfigSchema>;
 export type WordTiming = z.infer<typeof WordTimingSchema>;
