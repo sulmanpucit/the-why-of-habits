@@ -15,3 +15,7 @@ Human reference only. CONTEXT.md is canonical.
 | Music | Mood | Curious lo-fi / Calm ambient / Mix | Curious lo-fi |
 | Topics | Creation | Draft+skim / Auto / Owner ideas | Free text: launch agents with best model and web research, prepare the list, owner reviews first ("very very important"); also research skills to install |
 | Tone | Evidence signalling | Light hedging / On-screen label / Confident | Honest, light hedging (confirmed twice) |
+| Topics | Redraft review | cut / change / looks good | looks good (78 topics) |
+| Emotional | Keep emotional topics | Keep with care / Cut heaviest / Keep no disclaimer | Keep, with care |
+| Myths | Myth-busting topics | Keep / Cut | Keep |
+| Spelling | Spelling/currency | US $ / British £ / Avoid | US spelling, $ |

@@ -38,6 +38,17 @@ One dry-run command takes the next backlog topic and produces a finished ~45s Yo
   - The owner reviews and cuts the draft before anything is committed as the seeded backlog for TOPIC-01.
   - Every topic carries a core concept (used for TOPIC-02 dedupe), a series tag (TOPIC-03), at least one verified source, and an evidence label.
   - Planning may scaffold the backlog format, but the content is whatever the owner approves.
+- **D-11a: Topic direction is relatable human behaviour, with titles as questions.** The owner rejected the first draft on 2026-12-02. They like the subject matter of @MindFrame-24 (pets, asking for help, ghosting, solitude, friendship, emotional expression), but not its "Psychology of People Who…" storytelling.
+  - Titles are questions, for example "Why do people talk to their pets?".
+  - About 70% of topics are relatable social and emotional everyday behaviours, and about 30% are the best of the curious everyday habits.
+  - The evidence and non-clinical rules still apply.
+  - Nothing is copied from MindFrame.
+- **D-11b: The backlog is approved.** On 2026-12-02 the owner approved the 78-topic redraft in `02-topic-backlog-draft.json` with "looks good". It is about 74% relatable social and emotional topics and 26% curious habits, across 8 series. It becomes the seeded backlog for TOPIC-01, and the draft's "Top 10" is the launch order.
+- **D-14: Emotional topics stay, handled with care.** These are topics such as "I'm fine", hiding struggles, crying and loneliness in a crowd.
+  - Each one is framed as normal human behaviour, never as pathology and never as advice.
+  - Every video description includes the standard line "General psychology, not medical advice."
+- **D-15: Myth-busting topics stay, and the fact-checker allows debunk framing.** A topic on the myth denylist passes only when the script clearly debunks the myth. If the myth is stated or implied as true, the script is rejected.
+- **D-16: On-screen text, titles and descriptions use US spelling and $ for currency.**
 - **D-12: Tone is honest, light hedging.**
   - Narration wording follows the evidence: "research shows" only for robust findings, and "one study found" or "psychologists think" for weaker ones.
   - Videos never overclaim. "Science proves" and similar phrasing is banned.
