@@ -28,6 +28,8 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: edge-tts attempts
         continue-on-error: true
+        env:
+          TTS_PROVIDER: edge
         run: |
           mkdir -p bench
           echo "[]" > bench/tts-smoke.json
@@ -40,6 +42,13 @@ jobs:
             jq --argjson ok "$ok" --arg err "$err" --argjson n "$i" '. + [{attempt:$n, ok:$ok, error:$err}]' bench/tts-smoke.json > bench/t.json && mv bench/t.json bench/tts-smoke.json
             [ "$i" -lt 3 ] && sleep 20
           done
+      - name: fal tts (primary)
+        continue-on-error: true
+        env:
+          FAL_KEY: ${{ secrets.FAL_KEY }}
+        run: |
+          pnpm run pipeline tts --script fixtures/smoke/script.json --out-dir out/smoke-fal 2>&1 | tee bench/tts-fal.log
+          grep -q "provider=elevenlabs-fal" bench/tts-fal.log
       - id: summary
         run: |
           passed=$(jq '[.[]|select(.ok)]|length' bench/tts-smoke.json)
