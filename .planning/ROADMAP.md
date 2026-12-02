@@ -43,7 +43,7 @@ Plans:
 
 **Wave 4** *(blocked on Wave 3 completion)*
 
-- [ ] 01-03-PLAN.md — Public repo (name confirmed), CI + render-bench on ubuntu-24.04, benchmark + edge-tts runner verdict
+- [x] 01-03-PLAN.md — Public repo (name confirmed), CI + render-bench on ubuntu-24.04, benchmark + edge-tts runner verdict
 
 **Wave 5** *(blocked on Wave 4 completion)*
 
@@ -102,7 +102,7 @@ Plans:
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation, Render Feasibility & Platform Unblocking | 4/7 | In Progress|  |
+| 1. Foundation, Render Feasibility & Platform Unblocking | 5/7 | In Progress|  |
 | 2. Content Engine & Audio (Local Dry Run) | 0/TBD | Not started | - |
 | 3. Orchestration & YouTube Publishing | 0/TBD | Not started | - |
 | 4. Hardening & Growth | 0/TBD | Not started | - |
