@@ -8,15 +8,22 @@
   },
   "dependencies": {
     "@pe/core": "workspace:*",
+    "@react-three/fiber": "9.8.2",
     "@remotion/captions": "4.0.548",
     "@remotion/google-fonts": "4.0.548",
+    "@remotion/layout-utils": "4.0.548",
     "@remotion/paths": "4.0.548",
     "@remotion/shapes": "4.0.548",
+    "@remotion/three": "4.0.548",
     "@remotion/transitions": "4.0.548",
     "@remotion/zod-types": "4.0.548",
     "lucide-react": "1.85.0",
     "react": "19.1.10",
     "react-dom": "19.1.10",
-    "remotion": "4.0.548"
+    "remotion": "4.0.548",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.187.0"
   }
 }

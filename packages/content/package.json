@@ -1,0 +1,14 @@
+{
+  "name": "@pe/content",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": { "./*": "./src/*.ts" },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.16.0",
+    "@pe/core": "workspace:*",
+    "@pe/state": "workspace:*",
+    "p-retry": "9.0.0",
+    "zod": "4.6.7"
+  }
+}

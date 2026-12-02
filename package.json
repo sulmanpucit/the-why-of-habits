@@ -17,16 +17,18 @@
   },
   "pnpm": {
     "overrides": {
-      "remotion": "4.0.548",
       "@remotion/bundler": "4.0.548",
       "@remotion/captions": "4.0.548",
       "@remotion/cli": "4.0.548",
       "@remotion/google-fonts": "4.0.548",
+      "@remotion/layout-utils": "4.0.548",
       "@remotion/paths": "4.0.548",
       "@remotion/renderer": "4.0.548",
       "@remotion/shapes": "4.0.548",
+      "@remotion/three": "4.0.548",
       "@remotion/transitions": "4.0.548",
       "@remotion/zod-types": "4.0.548",
+      "remotion": "4.0.548",
       "zod": "4.6.7"
     }
   },
