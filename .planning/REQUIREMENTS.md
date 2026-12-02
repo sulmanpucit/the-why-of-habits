@@ -38,7 +38,7 @@
 
 ### Audio
 
-- [ ] **AUDIO-01**: Voiceover is generated with edge-tts using explicit WordBoundary timings behind a swappable TTS provider interface
+- [x] **AUDIO-01**: Voiceover is generated with edge-tts using explicit WordBoundary timings behind a swappable TTS provider interface
 - [ ] **AUDIO-02**: Word timings are validated/aligned (Whisper) so captions stay in sync
 - [ ] **AUDIO-03**: Kokoro serves as an automatic fallback voice if edge-tts fails or is blocked from runner IPs
 - [ ] **AUDIO-04**: A CC0 music/SFX bed from a committed, license-manifested pack plays under narration with ducking
@@ -101,7 +101,7 @@
 | RENDER-01 | Phase 1 | Pending |
 | RENDER-02 | Phase 1 | Pending |
 | RENDER-03 | Phase 1 | Pending |
-| AUDIO-01 | Phase 1 | Pending |
+| AUDIO-01 | Phase 1 | Complete |
 | PUB-05 | Phase 1 | Pending |
 | TOPIC-01 | Phase 2 | Pending |
 | TOPIC-02 | Phase 2 | Pending |
@@ -139,6 +139,7 @@
 | OPS-09 | Phase 4 | Pending |
 
 **Coverage:**
+
 - v1 requirements: 39 total (PUB-02/03/04 dropped 2026-12-01)
 - Mapped to phases: 39
 - Unmapped: 0 ✓

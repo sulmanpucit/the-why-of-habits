@@ -48,7 +48,7 @@ Plans:
 **Wave 5** *(blocked on Wave 4 completion)*
 
 - [ ] 01-05-PLAN.md — YouTube test publisher, token bootstrap to Secrets, live public upload from artifact + delete, final status (TikTok audit dropped)
-- [ ] 01-06-PLAN.md — D-07 gate: record verdict; Kokoro + Whisper alignment only if edge-tts failed on runners
+- [x] 01-06-PLAN.md — D-07 gate: record verdict; Kokoro + Whisper alignment only if edge-tts failed on runners
 
 **UI hint**: yes
 
@@ -102,7 +102,7 @@ Plans:
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation, Render Feasibility & Platform Unblocking | 5/7 | In Progress|  |
+| 1. Foundation, Render Feasibility & Platform Unblocking | 6/7 | In Progress|  |
 | 2. Content Engine & Audio (Local Dry Run) | 0/TBD | Not started | - |
 | 3. Orchestration & YouTube Publishing | 0/TBD | Not started | - |
 | 4. Hardening & Growth | 0/TBD | Not started | - |
