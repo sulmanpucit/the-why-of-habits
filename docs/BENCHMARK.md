@@ -48,3 +48,14 @@ edge-tts succeeded from runner IPs in 9/9 attempts across 3 runs (runs 1-2 about
 - Chrome cache path (A2): `node_modules/.remotion` is correct; actions/cache hit on it (same lockfile key) in later runs.
 - Fonts (A7): no timeouts observed; no vendoring needed.
 - Artifacts for Plan 05: `short-mp4-short45-c2` etc. on run 46797009274 (retention 7 days).
+
+## D-07 decision
+
+Verdict: NOT TRIGGERED (decided 2026-12-02).
+
+Evidence: edge-tts passed 9/9 synthesis attempts from GitHub-hosted runner IPs across three benchmark runs:
+- https://github.com/sulmanpucit/the-why-of-habits/actions/runs/46771157409 (3/3)
+- https://github.com/sulmanpucit/the-why-of-habits/actions/runs/46774824161 (3/3)
+- https://github.com/sulmanpucit/the-why-of-habits/actions/runs/46797009274 (3/3)
+
+Action: Kokoro and Whisper alignment remain in Phase 2 (AUDIO-02/03); the edge provider is used on runners. No Kokoro code, packages, or lockfile changes were added in Phase 1.
