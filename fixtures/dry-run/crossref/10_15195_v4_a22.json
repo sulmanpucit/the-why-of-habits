@@ -1,0 +1,27 @@
+{
+  "status": "ok",
+  "message": {
+    "DOI": "10.15195/v4.a22",
+    "type": "journal-article",
+    "title": [
+      "Revisiting Broken Windows: The Role of Neighborhood and Individual Characteristics in Reaction to Disorder Cues"
+    ],
+    "subtitle": [],
+    "issued": {
+      "date-parts": [
+        [
+          2017
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Volker",
+        "given": "Beate"
+      }
+    ],
+    "container-title": [
+      "Sociological Science"
+    ]
+  }
+}

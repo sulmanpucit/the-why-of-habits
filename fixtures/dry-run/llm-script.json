@@ -1,0 +1,17 @@
+{
+  "beats": [
+    {"role":"hook","narration":"Nobody asked you to push your chair in. You did anyway. Why?","scene_type":"table-chair","icon":"Armchair","callout_kind":"none","callout_value":0,"callout_prefix":"","callout_label":"","callout_text":""},
+    {"role":"habit","narration":"Standing up from a table can trigger a tiny routine that runs on autopilot. Your hands often move before you decide anything.","scene_type":"kitchen-counter","icon":"Hand","callout_kind":"none","callout_value":0,"callout_prefix":"","callout_label":"","callout_text":""},
+    {"role":"concept","narration":"No one has studied chairs, but psychologists have studied norms. Tidy places can quietly signal a rule: leave it as you found it.","scene_type":"two-figures-bench","icon":"Users","callout_kind":"pill","callout_value":0,"callout_prefix":"","callout_label":"","callout_text":"Leave it as you found it"},
+    {"role":"evidence","narration":"One study found that people littered less in a clean setting than in a messy one. Another found that visible mess can spread to other small rule breaks.","scene_type":"crowd-field","icon":"Eye","callout_kind":"none","callout_value":0,"callout_prefix":"","callout_label":"","callout_text":""},
+    {"role":"payoff","narration":"Pushing a chair in costs almost nothing, so the cue is easy to follow. It is probably habit plus a quiet nudge from the room, not a verdict on your character.","scene_type":"table-chair","icon":"Brain","callout_kind":"none","callout_value":0,"callout_prefix":"","callout_label":"","callout_text":""}
+  ],
+  "claims": [
+    {"text":"Norms about tidiness are studied, though chairs are not.","beat_index":2,"source_index":-1,"evidence":"speculative","hedge_phrase":"No one has studied chairs, but"},
+    {"text":"People littered less in a clean setting than in a messy one.","beat_index":3,"source_index":0,"evidence":"robust","hedge_phrase":"One study found"},
+    {"text":"Visible disorder can spread to other small rule breaks.","beat_index":3,"source_index":1,"evidence":"mixed","hedge_phrase":"can"}
+  ],
+  "myth_stance": "none",
+  "hook_promise": "Explains why people push their chair in without being asked.",
+  "payoff_delivers": "Habit plus a norm cue from a tidy room, hedged as partly explained."
+}

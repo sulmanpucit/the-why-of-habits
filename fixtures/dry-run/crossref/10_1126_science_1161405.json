@@ -1,0 +1,37 @@
+{
+  "status": "ok",
+  "message": {
+    "DOI": "10.1126/science.1161405",
+    "type": "journal-article",
+    "title": [
+      "The Spreading of Disorder"
+    ],
+    "subtitle": [],
+    "issued": {
+      "date-parts": [
+        [
+          2008,
+          12,
+          12
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Keizer",
+        "given": "Kees"
+      },
+      {
+        "family": "Lindenberg",
+        "given": "Siegwart"
+      },
+      {
+        "family": "Steg",
+        "given": "Linda"
+      }
+    ],
+    "container-title": [
+      "Science"
+    ]
+  }
+}

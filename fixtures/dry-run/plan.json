@@ -1,0 +1,12 @@
+{
+  "seed": "offline-chair",
+  "archetype": "scenario-mechanism-reframe",
+  "hookPattern": "contradiction",
+  "layout": "center-hero",
+  "palette": "warm-pastel",
+  "accent": "#FFD23F",
+  "pacing": {"beats": 5, "tailMs": 600},
+  "loop": false,
+  "sceneShortlist": ["table-chair","phone-desk","kitchen-counter","door-threshold","two-figures-bench","crowd-field"],
+  "musicTrack": "generated"
+}

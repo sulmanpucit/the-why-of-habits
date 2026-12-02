@@ -1,0 +1,36 @@
+{
+  "status": "ok",
+  "message": {
+    "DOI": "10.1037/0022-3514.58.6.1015",
+    "type": "journal-article",
+    "title": [
+      "A focus theory of normative conduct: Recycling the concept of norms to reduce littering in public places."
+    ],
+    "subtitle": [],
+    "issued": {
+      "date-parts": [
+        [
+          1990,
+          6
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Cialdini",
+        "given": "Robert B."
+      },
+      {
+        "family": "Reno",
+        "given": "Raymond R."
+      },
+      {
+        "family": "Kallgren",
+        "given": "Carl A."
+      }
+    ],
+    "container-title": [
+      "Journal of Personality and Social Psychology"
+    ]
+  }
+}

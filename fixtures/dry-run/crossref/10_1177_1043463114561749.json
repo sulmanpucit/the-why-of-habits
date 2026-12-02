@@ -1,0 +1,32 @@
+{
+  "status": "ok",
+  "message": {
+    "DOI": "10.1177/1043463114561749",
+    "type": "journal-article",
+    "title": [
+      "Disorder, social capital, and norm violation: Three field experiments on the broken windows thesis"
+    ],
+    "subtitle": [],
+    "issued": {
+      "date-parts": [
+        [
+          2015,
+          2
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Keuschnigg",
+        "given": "Marc"
+      },
+      {
+        "family": "Wolbring",
+        "given": "Tobias"
+      }
+    ],
+    "container-title": [
+      "Rationality and Society"
+    ]
+  }
+}
