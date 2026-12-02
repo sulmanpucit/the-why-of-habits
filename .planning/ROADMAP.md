@@ -74,10 +74,10 @@ Plans:
 
 **Wave 2** *(blocked on Wave 1 completion)*
 
-- [ ] 02-02-PLAN.md — Seed the approved 81-topic backlog, state store, next-topic selection with exact + semantic dedupe, `topic-next` (TOPIC-01..03)
-- [ ] 02-03-PLAN.md — silencedetect timing snap + sync validator, CC0 manifest/picker, generated bed, ducked two-pass -14 LUFS mix, `mix` command, AUDIO-02/03 rewording
-- [ ] 02-04-PLAN.md — Clay 3D kit: ThreeCanvas stage, pill people, 2 sets, seeded camera rigs, 4 contrast-safe palettes with scrims, swangle everywhere, determinism
-- [ ] 02-05-PLAN.md — Content engine: Haiku structured script, prompts/guides, mapping, base lint, capped gate loop, deterministic YouTube metadata, `script` command
+- [x] 02-02-PLAN.md — Seed the approved 81-topic backlog, state store, next-topic selection with exact + semantic dedupe, `topic-next` (TOPIC-01..03)
+- [x] 02-03-PLAN.md — silencedetect timing snap + sync validator, CC0 manifest/picker, generated bed, ducked two-pass -14 LUFS mix, `mix` command, AUDIO-02/03 rewording
+- [x] 02-04-PLAN.md — Clay 3D kit: ThreeCanvas stage, pill people, 2 sets, seeded camera rigs, 4 contrast-safe palettes with scrims, swangle everywhere, determinism
+- [x] 02-05-PLAN.md — Content engine: Haiku structured script, prompts/guides, mapping, base lint, capped gate loop, deterministic YouTube metadata, `script` command
 
 **Wave 3** *(blocked on Wave 2 completion)*
 
@@ -136,6 +136,6 @@ Plans:
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation, Render Feasibility & Platform Unblocking | 7/7 | Complete   | 2026-12-02 |
-| 2. Content Engine & Audio (Local Dry Run) | 1/14 | In Progress|  |
+| 2. Content Engine & Audio (Local Dry Run) | 5/14 | In Progress|  |
 | 3. Orchestration & YouTube Publishing | 0/TBD | Not started | - |
 | 4. Hardening & Growth | 0/TBD | Not started | - |
