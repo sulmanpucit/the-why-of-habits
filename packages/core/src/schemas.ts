@@ -135,6 +135,17 @@ export const PropBeatSchema = z.object({
   visual: BeatSpecSchema,
 });
 
+/**
+ * Caption widths measured in Chrome by the Short composition's calculateMetadata (plan 02-10).
+ * "heuristic" means measureText failed and chars x fontSize x 0.62 x 1.12 was used instead.
+ */
+export const CaptionMeasureSchema = z.object({
+  method: z.enum(["measureText", "heuristic"]),
+  maxWidthPx: z.number(),
+  overflowPages: z.array(z.number().int()),
+  widestPageIndex: z.number().int(),
+});
+
 export const VideoPropsSchema = z.object({
   seed: z.string(),
   accent: z.string().regex(/^#[0-9A-Fa-f]{6}$/),
@@ -161,6 +172,8 @@ export const VideoPropsSchema = z.object({
   captionPages: z.array(CaptionPageSchema),
   /** Present only when the script carries visuals (neon path). */
   beats: z.array(PropBeatSchema).optional(),
+  /** Filled in by calculateMetadata at render time (plan 02-10); absent in freshly built props. */
+  captionMeasure: CaptionMeasureSchema.optional(),
 });
 
 export type Callout = z.infer<typeof CalloutSchema>;
@@ -169,4 +182,5 @@ export type TtsConfig = z.infer<typeof TtsConfigSchema>;
 export type WordTiming = z.infer<typeof WordTimingSchema>;
 export type Caption = z.infer<typeof CaptionSchema>;
 export type VideoProps = z.infer<typeof VideoPropsSchema>;
+export type CaptionMeasure = z.infer<typeof CaptionMeasureSchema>;
 export type PropBeat = z.infer<typeof PropBeatSchema>;

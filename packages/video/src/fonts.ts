@@ -2,7 +2,8 @@ import { loadFont as loadMontserrat } from "@remotion/google-fonts/Montserrat";
 import { loadFont as loadInter } from "@remotion/google-fonts/Inter";
 import { loadFont as loadSpaceGrotesk } from "@remotion/google-fonts/SpaceGrotesk";
 
-const montserrat = loadMontserrat("normal", { weights: ["800", "900"], subsets: ["latin"] });
+/** Exported so calculateMetadata (plan 02-10) can wait for it before measuring flat-path captions. */
+export const montserrat = loadMontserrat("normal", { weights: ["800", "900"], subsets: ["latin"] });
 const inter = loadInter("normal", { weights: ["500", "600"], subsets: ["latin"] });
 
 export const DISPLAY_FONT = montserrat.fontFamily;
