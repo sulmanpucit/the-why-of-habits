@@ -1,0 +1,13 @@
+{
+  "verdict": "reject",
+  "myth_stance": "none",
+  "hook_paid_off": true,
+  "claims": [
+    {"claim_index":0,"supported":true,"label":"speculative","justification":"Framed as adjacent research on norms, not chair studies."},
+    {"claim_index":1,"supported":true,"label":"robust","justification":"Field experiments on littering in clean versus messy settings."},
+    {"claim_index":2,"supported":true,"label":"mixed","justification":"Disorder spreading was found, with smaller effects on replication."}
+  ],
+  "issues": [
+    {"type":"myth","beat_index":2,"detail":"The concept beat repeats a popular myth as settled fact.","fix":"Remove the myth or frame it clearly as a myth."}
+  ]
+}
