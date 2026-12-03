@@ -3,7 +3,14 @@ import { spring, useCurrentFrame, useVideoConfig, interpolate } from "remotion";
 import { BRAND, CAPTION_BOX, TYPE, type VideoProps } from "@pe/core";
 import { DISPLAY_FONT } from "./fonts";
 
-type Props = Pick<VideoProps, "captionPages"> & { textColor?: string; dimColor?: string };
+type Props = Pick<VideoProps, "captionPages"> & {
+  textColor?: string;
+  dimColor?: string;
+  /** Neon path overrides (Space Grotesk 700, cyan glow); defaults keep the Phase 1 look. */
+  fontFamily?: string;
+  fontWeight?: number;
+  textShadow?: string;
+};
 
 export const CAPTION_SHADOW = "0 2px 6px rgba(0,0,0,0.55), 0 0 18px rgba(0,0,0,0.35)";
 
@@ -16,6 +23,9 @@ export const Captions: React.FC<Props> = ({
   captionPages,
   textColor = BRAND.text,
   dimColor = BRAND.captionDim,
+  fontFamily = DISPLAY_FONT,
+  fontWeight = TYPE.captionWeight,
+  textShadow = CAPTION_SHADOW,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -33,12 +43,12 @@ export const Captions: React.FC<Props> = ({
         transform: "translateY(-50%)",
         textAlign: "center",
         whiteSpace: "pre",
-        fontFamily: DISPLAY_FONT,
-        fontWeight: TYPE.captionWeight,
+        fontFamily,
+        fontWeight,
         fontSize: page.fontSize,
         lineHeight: TYPE.captionLineHeight,
         color: dimColor,
-        textShadow: CAPTION_SHADOW,
+        textShadow,
       }}
     >
       {page.tokens.map((t, i) => {

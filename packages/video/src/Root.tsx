@@ -2,6 +2,7 @@ import React from "react";
 import { Composition } from "remotion";
 import { BRAND, VideoPropsSchema, type VideoProps } from "@pe/core";
 import { Short } from "./Short";
+import { GALLERY_FRAMES, NeonGallery } from "./neon/Gallery";
 
 const defaultProps: VideoProps = {
   seed: "default",
@@ -19,6 +20,22 @@ const defaultProps: VideoProps = {
 };
 
 export const Root: React.FC = () => (
+  <>
+    <ShortComposition />
+    {/* Owner-facing beat gallery (plan 02-15): one example per beat type, no audio. */}
+    <Composition
+      id="NeonGallery"
+      component={NeonGallery}
+      width={1080}
+      height={1920}
+      fps={30}
+      durationInFrames={GALLERY_FRAMES}
+      defaultProps={{ seed: "gallery" }}
+    />
+  </>
+);
+
+const ShortComposition: React.FC = () => (
   <Composition
     id="Short"
     component={Short}
