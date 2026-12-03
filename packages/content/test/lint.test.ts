@@ -2,10 +2,17 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { ScriptLlmSchema, type ScriptLlm } from "@pe/core";
-import { CARE_PATTERN, lintScriptBase } from "../src/lint";
+import { CARE_PATTERN, lintBeats, lintScriptBase } from "../src/lint";
 
 const root = path.resolve(__dirname, "../../..");
 const fixture = ScriptLlmSchema.parse(JSON.parse(readFileSync(path.join(root, "fixtures/dry-run/llm-script.json"), "utf8")));
+
+type Visual = ScriptLlm["beats"][number]["visuals"][number];
+function withVisual(beat: number, k: number, patch: Partial<Visual>): ScriptLlm {
+  const beats = fixture.beats.map((b) => ({ ...b, visuals: b.visuals.map((v) => ({ ...v })) }));
+  beats[beat]!.visuals[k] = { ...beats[beat]!.visuals[k]!, ...patch };
+  return { ...fixture, beats };
+}
 
 function withNarration(idx: number, text: string): ScriptLlm {
   const beats = fixture.beats.map((b) => ({ ...b }));
@@ -49,18 +56,16 @@ describe("lintScriptBase", () => {
     expect(lintScriptBase(withNarration(1, t)).some((i) => i.startsWith("chars:"))).toBe(true);
   });
 
-  it("flags British spelling in narration and callout text", () => {
+  it("flags British spelling in narration and on-screen labels", () => {
     expect(lintScriptBase(withNarration(1, "Your favourite behaviour.")).some((i) => i.startsWith("spelling:") && i.includes("favourite"))).toBe(true);
-    const beats = fixture.beats.map((b) => ({ ...b }));
-    beats[2] = { ...beats[2], callout_text: "Colour code" };
-    expect(lintScriptBase({ ...fixture, beats }).some((i) => i.startsWith("spelling:") && i.includes("colour"))).toBe(true);
+    const issues = lintScriptBase(withVisual(2, 0, { label: "Colour code" }));
+    expect(issues.some((i) => i.startsWith("beats:") && i.includes("colour"))).toBe(true);
+    expect(lintBeats(withVisual(4, 3, { type: "timeline", ticks: ["Mum", "Today"] })).some((i) => i.includes("mum"))).toBe(true);
   });
 
-  it("flags care patterns in narration and callouts", () => {
+  it("flags care patterns in narration and on-screen labels", () => {
     expect(lintScriptBase(withNarration(1, "This is a disorder.")).some((i) => i.startsWith("care:"))).toBe(true);
-    const beats = fixture.beats.map((b) => ({ ...b }));
-    beats[2] = { ...beats[2], callout_text: "Seek help" };
-    expect(lintScriptBase({ ...fixture, beats }).some((i) => i.startsWith("care:"))).toBe(true);
+    expect(lintScriptBase(withVisual(2, 1, { label2: "Seek help" })).some((i) => i.startsWith("beats:") && i.includes("Seek help"))).toBe(true);
   });
 
   it.each(["secure", "procure", "curious", "accurate", "therapeutic", "the bipolarity of magnets", "a disorderly queue"])(
@@ -74,9 +79,24 @@ describe("lintScriptBase", () => {
     expect(CARE_PATTERN.test(t)).toBe(true);
   });
 
-  it("flags callout on beat 0", () => {
-    const beats = fixture.beats.map((b) => ({ ...b }));
-    beats[0] = { ...beats[0], callout_kind: "pill", callout_text: "x" };
-    expect(lintScriptBase({ ...fixture, beats }).some((i) => i.startsWith("callout:"))).toBe(true);
+  it("flags a visual unit over 14 words and asks to split it", () => {
+    const long = "Standing up from a big wooden table can trigger a tiny routine that runs on autopilot.";
+    const issues = lintScriptBase(withNarration(1, `${long} Your hands often move before you decide anything.`));
+    expect(issues.some((i) => i.startsWith("beats:") && i.includes("16 words") && i.includes("split"))).toBe(true);
+  });
+
+  it("flags the same beat type twice in a row, across beat boundaries too", () => {
+    const issues = lintBeats(withVisual(1, 0, { type: "object-action", subject: "chair", mode: "drop", label: "" }));
+    expect(issues.some((i) => i.includes("beat 0 visual 0 and beat 1 visual 0 are both object-action"))).toBe(true);
+    expect(lintBeats(withVisual(3, 1, { type: "grid-fill" })).some((i) => i.includes("both grid-fill"))).toBe(true);
+  });
+
+  it.each(["Proof", "evidence", "Science says", "It proves"])("flags an on-screen evidence claim: %s", (label) => {
+    expect(lintScriptBase(withVisual(2, 0, { label })).some((i) => i.startsWith("beats:") && i.includes("evidence claim"))).toBe(true);
+  });
+
+  it("ignores sentinel labels and has no callout rule", () => {
+    expect(lintBeats(fixture)).toEqual([]);
+    expect(lintScriptBase(fixture).some((i) => i.startsWith("callout:"))).toBe(false);
   });
 });

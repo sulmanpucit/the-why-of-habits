@@ -1,5 +1,6 @@
+import { BEAT_LIMITS, VISUAL_SUBJECTS } from "@pe/core";
 import type { Topic, VariationPlan } from "@pe/core";
-import { ARCHETYPE_GUIDES, CARE_RULES, HEDGING_RUBRIC, HOOK_GUIDES } from "./guides";
+import { ARCHETYPE_GUIDES, BEAT_GUIDES, CARE_RULES, HEDGING_RUBRIC, HOOK_GUIDES } from "./guides";
 
 export const SCRIPT_SYSTEM = [
   "You write original narration for a ~45 second vertical psychology short explaining everyday habits.",
@@ -27,12 +28,20 @@ export function buildScriptPrompt(topic: Topic, plan: VariationPlan, feedback: s
     `Archetype: ${ARCHETYPE_GUIDES[plan.archetype]}`,
     `Hook pattern: ${HOOK_GUIDES[plan.hookPattern]}`,
     `Write exactly ${plan.pacing.beats} beats.`,
-    `Scene types to choose from (scene_type): ${plan.sceneShortlist.join(", ")}`,
+    "",
+    "Visuals: one visual per sentence, in order, in each beat's visuals array. Write sentences of 4-12 words and do not join clauses with commas; a sentence under 4 words merges into the one before it.",
+    "Beat types to choose from (visuals[].type):",
+    ...plan.beatShortlist.map((t) => `- ${t}: ${BEAT_GUIDES[t]}`),
+    `The first visual of beat 0 must be ${plan.hookBeat}. Never use the same type twice in a row.`,
+    `Subjects (subject, subject2): ${VISUAL_SUBJECTS.join(", ")}`,
+    `On-screen labels: label at most ${BEAT_LIMITS.label} characters, label2 at most ${BEAT_LIMITS.tag}, each tick at most ${BEAT_LIMITS.tick}, a kinetic-word label is one word of at most ${BEAT_LIMITS.word} letters. Use only letters, digits, spaces and % $ / & ' . , ! ? -. US spelling, no medical or advice wording, and never "proof", "evidence" or "science says" on screen.`,
+    'Unused visual fields take sentinels: "none" for subject, subject2 and mode, "" for label and label2, [] for ticks, 0 for count and value, false for flag.',
+    "",
     "Target total narration length: 600-760 characters.",
     HEDGING_RUBRIC,
     CARE_RULES,
     'Bans: no digits, no square or angle brackets, no emoji, no "science proves", no medical or diagnostic language, no advice.',
-    "Use US spelling. Beat 0 has role hook and no callout. The last beat has role payoff.",
+    "Use US spelling. Beat 0 has role hook. The last beat has role payoff.",
   ];
   if (plan.loop) {
     parts.push("Loop: make the final sentence echo the opening so the video loops seamlessly.");

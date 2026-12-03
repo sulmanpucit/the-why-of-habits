@@ -9,7 +9,8 @@
     ]},
     {"role":"concept","narration":"No one has studied chairs, but psychologists have studied norms. Tidy places can quietly signal a rule: leave it as you found it.","visuals":[
       {"type":"crossed-out","subject":"chair","subject2":"none","mode":"none","label":"Not studied","label2":"","ticks":[],"count":0,"value":0,"flag":false},
-      {"type":"kinetic-word","subject":"none","subject2":"none","mode":"none","label":"rule","label2":"Leave it","ticks":[],"count":0,"value":0,"flag":false}
+      {"type":"kinetic-word","subject":"none","subject2":"none","mode":"none","label":"rule","label2":"Tidy places","ticks":[],"count":0,"value":0,"flag":false},
+      {"type":"copy-pair","subject":"chair","subject2":"none","mode":"none","label":"","label2":"","ticks":[],"count":0,"value":0,"flag":false}
     ]},
     {"role":"evidence","narration":"One study found that people littered less in a clean setting. In a messy one, they littered more. Another found that visible mess can spread to other small rule breaks.","visuals":[
       {"type":"grid-fill","subject":"Trash2","subject2":"none","mode":"none","label":"Clean setting","label2":"","ticks":[],"count":9,"value":2,"flag":false},

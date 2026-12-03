@@ -1,4 +1,4 @@
-import type { Archetype, HookPattern } from "@pe/core";
+import type { Archetype, BeatType, HookPattern } from "@pe/core";
 
 export const ARCHETYPE_GUIDES: Record<Archetype, string> = {
   "myth-flip":
@@ -27,3 +27,27 @@ export const HEDGING_RUBRIC =
 
 export const CARE_RULES =
   'Care rules: frame the behavior as normal. No pathology or clinical labels, no diagnosis, no medical claims, and no advice or "you should".';
+
+/** One line per neon beat type: when to use it and which flat visual fields matter (D-03). */
+export const BEAT_GUIDES: Record<BeatType, string> = {
+  "object-action":
+    "an object does something; subject = the object, mode = slide-in, slide-out, drop, shake, spin or grow, label = optional caption",
+  "crossed-out": "something absent, denied or not true; subject = the thing, label = optional caption",
+  eye: "watching, noticing or not looking; mode = blink, close or watch, label = optional caption",
+  "kinetic-word": "one key word on screen; label = the word (one word, up to 10 letters), label2 = optional small tag",
+  counter: "a number that grows; value = the final number (1-9999), label = unit word, label2 = optional badge",
+  "chain-reaction": "one thing leads to the next; count = 3-7 pieces, label = start tag, label2 = end tag",
+  "people-group":
+    "other people or social influence; count = 2-5 figures, value = index of the highlighted figure (0 to count-1), flag = draw links between them",
+  "copy-pair": "copying or learning from someone; subject = what is copied",
+  "grid-fill":
+    "many instances or a share of a group; subject = the item, count = 4-20 cells, value = cells filled (0 to count), label = optional caption",
+  "icon-pulse": "a feeling or idea that glows; subject = the icon, flag = radiating rays",
+  "closing-ring": "completion or closure; subject = the icon inside the ring",
+  "progress-bar":
+    "progress or something left unfinished; value = percent 0-100, flag = stalls before the end, subject = optional icon",
+  "notification-badge": "a nagging reminder or pull for attention; subject = the icon, count = 1-9 on the badge",
+  transform: "it is really about something else; subject = what it looks like, subject2 = what it really is",
+  timeline: "change over time; ticks = 2-4 short tick labels, label = marker caption",
+  "toggle-switch": "a state flip such as autopilot; label = switch name, mode = on or off",
+};
