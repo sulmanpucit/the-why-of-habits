@@ -2,7 +2,8 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { BEAT_ICONS, BEAT_TYPES, type VideoProps } from "@pe/core";
+import { BEAT_ICONS, BEAT_TYPES, BeatSpecSchema, type VideoProps } from "@pe/core";
+import { BEAT_EXAMPLES } from "../src/beats/examples";
 import { BEAT_ICON_COMPONENTS } from "../src/neon/icons";
 import { BEAT_COMPONENTS } from "../src/beats";
 import { NeonShort } from "../src/neon/NeonShort";
@@ -40,6 +41,27 @@ describe("BEAT_COMPONENTS", () => {
     for (const [type, C] of Object.entries(BEAT_COMPONENTS)) {
       expect(BEAT_TYPES as readonly string[]).toContain(type);
       expect(isComponent(C), type).toBe(true);
+    }
+  });
+});
+
+describe("full coverage (16 of 16)", () => {
+  it("registers exactly BEAT_TYPES", () => {
+    expect(Object.keys(BEAT_COMPONENTS).sort()).toEqual([...BEAT_TYPES].sort());
+  });
+
+  it("has one parsing example per beat type", () => {
+    expect(BEAT_EXAMPLES.map((e) => e.type).sort()).toEqual([...BEAT_TYPES].sort());
+    for (const ex of BEAT_EXAMPLES) {
+      expect(BeatSpecSchema.safeParse(ex).success, ex.type).toBe(true);
+    }
+  });
+
+  it("beat components only take the params-only BeatProps contract", () => {
+    // Static check: no beat reads props.beats, captions, title or scenes (params-only rendering).
+    for (const f of ["objects.tsx", "symbols.tsx", "data.tsx"]) {
+      const src = readFileSync(path.join(here, "../src/beats", f), "utf8");
+      expect(src, f).not.toMatch(/captionPages|props\.beats|\btitle\b|\.scenes\b/);
     }
   });
 });
