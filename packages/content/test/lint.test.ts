@@ -62,7 +62,7 @@ describe("lintScriptBase", () => {
     expect(lintScriptBase(withNarration(1, "Your favourite behaviour.")).some((i) => i.startsWith("spelling:") && i.includes("favourite"))).toBe(true);
     const issues = lintScriptBase(withVisual(2, 0, { label: "Colour code" }));
     expect(issues.some((i) => i.startsWith("beats:") && i.includes("colour"))).toBe(true);
-    expect(lintBeats(withVisual(4, 3, { type: "timeline", ticks: ["Mum", "Today"] })).some((i) => i.includes("mum"))).toBe(true);
+    expect(lintBeats(withVisual(4, 2, { type: "timeline", ticks: ["Mum", "Today"] })).some((i) => i.includes("mum"))).toBe(true);
   });
 
   it("flags care patterns in narration and on-screen labels", () => {
