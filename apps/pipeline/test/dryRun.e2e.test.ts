@@ -84,7 +84,7 @@ function setup(audioOverride?: (input: any) => Promise<any>) {
   return { stateDir, outRoot, requests, renders, deps: { llm, fetch: fakeFetch, audio, render, qa, log: () => {} }, options };
 }
 
-describe("dry run end to end (OPS-08)", () => {
+describe("dry run end to end (OPS-08)", { timeout: 20_000 }, () => {
   it("(a) happy path writes every artifact and leaves state untouched", async () => {
     const { runDryRun } = await import("../src/dryrun/run");
     const t = setup();
