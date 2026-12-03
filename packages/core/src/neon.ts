@@ -41,8 +41,10 @@ export type NeonAccent = (typeof NEON_ACCENTS)[number];
 export const NEON_QUALITY = ["full", "lean"] as const;
 export type NeonQuality = (typeof NEON_QUALITY)[number];
 /**
- * "lean" since plan 02-16: with the container drop-shadow on, swangle renders of neon45 flipped one
- * background pixel by 1 level in a few of the first ~30 frames (render warm-up), so framemd5 differed
- * between identical renders (CI run 47117863800). Lean renders were frame-identical.
+ * "full" again (debug session neon-render-nondeterminism). Plan 02-16 had switched to "lean" because
+ * CI renders of neon45 differed (runs 47117863800 full, 47131351708 lean). The glow was not the
+ * cause: the background grid was. Its half-pixel, gradient-painted, group-opacity lines rounded
+ * +-1 level differently per render tab under swangle shared-memory capture. With the grid made
+ * deterministic (Background.tsx), full-glow neon45 renders are framemd5-identical on the runner.
  */
-export const ACTIVE_NEON_QUALITY: NeonQuality = "lean";
+export const ACTIVE_NEON_QUALITY: NeonQuality = "full";

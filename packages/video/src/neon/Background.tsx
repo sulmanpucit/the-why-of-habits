@@ -5,7 +5,48 @@ import { BEAT_BOX } from "./layout";
 
 const { width: W, height: H } = FRAME;
 /** Grid fades from caption-band opacity to full opacity across this y range (above the beat box). */
-const FADE: [number, number] = [BEAT_BOX.top - 140, BEAT_BOX.top + 40];
+export const FADE: [number, number] = [BEAT_BOX.top - 140, BEAT_BOX.top + 40];
+/** Height of one solid step of the vertical lines' fade (45 steps across the 180px FADE range). */
+export const FADE_STEP = 4;
+
+/** One grid stroke: a vertical span (x, y0..y1) or a horizontal line (y, 0..W), with its final alpha. */
+export type GridStroke =
+  | { kind: "v"; x: number; y0: number; y1: number; alpha: number }
+  | { kind: "h"; y: number; alpha: number };
+
+/**
+ * Grid geometry for one frame, kept render-deterministic (debug session neon-render-nondeterminism):
+ * under swangle with Remotion's shared-memory frame capture, the two render tabs rounded
+ * partially-covered and low-alpha grid pixels differently (+-1 level), which made neon renders
+ * differ on CI. So:
+ * - every 1px line sits on a pixel centre (+0.5) and the drift is whole pixels, so (with
+ *   crispEdges) each line covers exactly one pixel column or row, with no anti-aliasing;
+ * - the vertical fade uses solid-colour FADE_STEP spans, not an SVG gradient paint;
+ * - NEON.grid.opacity is folded into each stroke's alpha instead of a group opacity layer.
+ */
+export function gridStrokes(frame: number): GridStroke[] {
+  const { step, driftPerFrame, opacity, captionBandOpacity } = NEON.grid;
+  const drift = Math.round(frame * driftPerFrame) % step;
+  const band = captionBandOpacity / opacity;
+  const fade = (y: number) => {
+    if (y <= FADE[0]) return band;
+    if (y >= FADE[1]) return 1;
+    return band + ((y - FADE[0]) / (FADE[1] - FADE[0])) * (1 - band);
+  };
+  const spans: [number, number][] = [[0, FADE[0]]];
+  for (let y = FADE[0]; y < FADE[1]; y += FADE_STEP) spans.push([y, Math.min(y + FADE_STEP, FADE[1])]);
+  spans.push([FADE[1], H]);
+
+  const strokes: GridStroke[] = [];
+  for (let i = 0; i <= Math.ceil(W / step); i++) {
+    for (const [y0, y1] of spans) strokes.push({ kind: "v", x: i * step + 0.5, y0, y1, alpha: fade((y0 + y1) / 2) * opacity });
+  }
+  for (let i = 0; i < Math.ceil(H / step) + 2; i++) {
+    const y = i * step - drift + 0.5;
+    strokes.push({ kind: "h", y, alpha: fade(y) * opacity });
+  }
+  return strokes;
+}
 
 /**
  * Spike neon background: navy radial gradient plus a faint grid drifting upwards. In the caption
@@ -14,34 +55,31 @@ const FADE: [number, number] = [BEAT_BOX.top - 140, BEAT_BOX.top + 40];
  */
 export const Background: React.FC = () => {
   const f = useCurrentFrame();
-  const { step, driftPerFrame, color, opacity, captionBandOpacity } = NEON.grid;
-  const drift = (f * driftPerFrame) % step;
-  const band = captionBandOpacity / opacity;
-  const hOpacity = (y: number) => {
-    if (y <= FADE[0]) return band;
-    if (y >= FADE[1]) return 1;
-    return band + ((y - FADE[0]) / (FADE[1] - FADE[0])) * (1 - band);
-  };
+  const { color } = NEON.grid;
+  const strokes = gridStrokes(f);
+  // One path per vertical fade step (all columns share its alpha), one line per horizontal.
+  const vPaths = new Map<number, { d: string; alpha: number }>();
+  for (const s of strokes) {
+    if (s.kind !== "v") continue;
+    const p = vPaths.get(s.y0) ?? { d: "", alpha: s.alpha };
+    p.d += `M${s.x} ${s.y0}V${s.y1}`;
+    vPaths.set(s.y0, p);
+  }
   return (
     <AbsoluteFill
       style={{
         background: `radial-gradient(ellipse at 50% 55%, ${NEON.bg.center} 0%, ${NEON.bg.mid} 65%, ${NEON.bg.edge} 100%)`,
       }}
     >
-      <svg width={W} height={H} style={{ position: "absolute", opacity }}>
-        <defs>
-          <linearGradient id="neon-vgrid" gradientUnits="userSpaceOnUse" x1={0} y1={FADE[0]} x2={0} y2={FADE[1]}>
-            <stop offset="0" stopColor={color} stopOpacity={band} />
-            <stop offset="1" stopColor={color} stopOpacity={1} />
-          </linearGradient>
-        </defs>
-        {Array.from({ length: Math.ceil(W / step) + 1 }).map((_, i) => (
-          <line key={`v${i}`} x1={i * step} y1={0} x2={i * step} y2={H} stroke="url(#neon-vgrid)" strokeWidth={1} />
+      <svg width={W} height={H} shapeRendering="crispEdges" style={{ position: "absolute" }}>
+        {[...vPaths].map(([y0, p]) => (
+          <path key={`v${y0}`} d={p.d} stroke={color} strokeOpacity={p.alpha} strokeWidth={1} />
         ))}
-        {Array.from({ length: Math.ceil(H / step) + 2 }).map((_, i) => {
-          const y = i * step - drift;
-          return <line key={`h${i}`} x1={0} y1={y} x2={W} y2={y} stroke={color} strokeOpacity={hOpacity(y)} strokeWidth={1} />;
-        })}
+        {strokes.map((s) =>
+          s.kind === "h" ? (
+            <line key={`h${s.y}`} x1={0} y1={s.y} x2={W} y2={s.y} stroke={color} strokeOpacity={s.alpha} strokeWidth={1} />
+          ) : null,
+        )}
       </svg>
       {/* Caption-band shade: no brighter than NEON.bg.captionBand behind the captions. */}
       <AbsoluteFill
