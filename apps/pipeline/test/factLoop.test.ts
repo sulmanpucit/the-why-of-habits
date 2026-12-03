@@ -87,6 +87,7 @@ function setup(opts: { slug?: string; script?: Answer; checker?: Answer }) {
 function debunkScript() {
   const s = fx("llm-script.json");
   s.beats[0].narration = "Everyone says opposites attract, but the research actually says otherwise.";
+  s.beats[0].visuals = s.beats[0].visuals.slice(0, 1); // one sentence, one visual
   s.claims = [
     { ...s.claims[0] },
     { ...s.claims[1], source_index: 0 },
