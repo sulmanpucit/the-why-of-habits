@@ -1,7 +1,10 @@
 import { BEAT_LIMITS, countWords, findBritishSpellings, splitBeats } from "@pe/core";
 import type { ScriptLlm, Topic } from "@pe/core";
 import { checkDenylist, type Denylist, type DenylistHit } from "./factcheck/denylist";
+import { REHOOK_PHRASES } from "./guides";
+import { sentences } from "./hookCheck";
 import type { ScriptGate } from "./scriptLoop";
+import { normalizeWords, sameWords, spokenTitle } from "./spokenTitle";
 
 export const LINT_LIMITS = { minChars: 600, maxChars: 760, hardMaxChars: 880 } as const;
 
@@ -95,6 +98,50 @@ export function lintScriptBase(llm: ScriptLlm): string[] {
   return issues;
 }
 
+// ---------------------------------------------------------------------------------------------
+// D-17: question-first retention format. Both rules are rewrite feedback, never a hard reject.
+
+/** Indices of the middle third of `n` beats, where the re-hook belongs (5 -> 1..3, 6 -> 2..3). */
+export function middleBeats(n: number): number[] {
+  const edge = Math.floor(n / 3);
+  const out: number[] = [];
+  for (let i = edge; i < n - edge; i++) out.push(i);
+  return out;
+}
+
+const padWords = (t: string) => ` ${normalizeWords(t).join(" ").replace(/\bhere is\b/g, "heres")} `;
+const REHOOK_KEYS = REHOOK_PHRASES.map(padWords);
+
+/** True when the text contains a re-hook phrase from REHOOK_PHRASES. */
+export function hasRehook(text: string): boolean {
+  const t = padWords(text);
+  return REHOOK_KEYS.some((k) => t.includes(k));
+}
+
+/**
+ * D-17 format lint. Issues start with "format:".
+ * 1. Sentence 1 of beat 0 is the topic title question, word for word (case and punctuation
+ *    ignored, title digits spoken as words).
+ * 2. Soft: some sentence in the middle third of the beats carries a re-hook phrase.
+ */
+export function lintFormat(llm: ScriptLlm, topic: Pick<Topic, "title">): string[] {
+  const issues: string[] = [];
+  const spoken = spokenTitle(topic.title);
+  const opener = sentences(llm.beats[0]?.narration ?? "")[0] ?? "";
+  if (!sameWords(opener, topic.title)) {
+    issues.push(
+      `format: beat 0 must open with the title question, word for word: "${spoken}" Then put the twist line in the next sentence.`,
+    );
+  }
+  const mid = middleBeats(llm.beats.length);
+  if (!mid.some((i) => sentences(llm.beats[i]?.narration ?? "").some(hasRehook))) {
+    issues.push(
+      `format: no mid-video re-hook; open a sentence in beat ${mid[0]}${mid.length > 1 ? `-${mid[mid.length - 1]}` : ""} with a re-hook such as "But here's the strange part", "Here's the twist" or "And it goes deeper"`,
+    );
+  }
+  return issues;
+}
+
 export const baseLintGate: ScriptGate = {
   name: "lint",
   exitCode: 10,
@@ -103,6 +150,18 @@ export const baseLintGate: ScriptGate = {
     return { status: issues.length ? "rewrite" : "pass", issues };
   },
 };
+
+/** Base lint plus the D-17 format rules for one topic (the standalone `script` command). */
+export function formatLintGate(topic: Pick<Topic, "title">): ScriptGate {
+  return {
+    name: "lint",
+    exitCode: 10,
+    async check({ llm }) {
+      const issues = [...lintScriptBase(llm), ...lintFormat(llm, topic)];
+      return { status: issues.length ? "rewrite" : "pass", issues };
+    },
+  };
+}
 
 // ---------------------------------------------------------------------------------------------
 // Plan 02-09: deterministic fact lint (FACT-02, FACT-04, SCRIPT-04; D-12, D-14, D-15).

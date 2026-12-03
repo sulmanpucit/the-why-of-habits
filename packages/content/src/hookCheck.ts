@@ -17,6 +17,12 @@ const CONFESSION = /you('ve| have) (done|said|felt|thought)|admit it|we all/i;
 /** "you" (or "you're") followed by another word: second-person present scene. */
 const SECOND_PERSON = /\byou(?:'re)?\s+[a-z]+/i;
 
+/** Sentences as splitBeats sees them: they end at . ? or ! followed by whitespace. */
+export function sentences(text: string): string[] {
+  const t = text.replace(/\s+/g, " ").trim();
+  return t ? t.split(/(?<=[.?!]) /) : [];
+}
+
 export function firstSentence(text: string): string {
   const t = text.replace(/\s+/g, " ").trim();
   const m = t.match(/^.*?[.?!](?=\s|$)/);
