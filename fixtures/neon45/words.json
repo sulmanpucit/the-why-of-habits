@@ -1,0 +1,693 @@
+{
+  "provider": "elevenlabs-fal",
+  "voice": "Brian",
+  "rate": "n/a",
+  "model": "fal-ai/elevenlabs/tts/eleven-v3",
+  "words": [
+    {
+      "text": "Why",
+      "startMs": 0,
+      "endMs": 160
+    },
+    {
+      "text": "do",
+      "startMs": 213,
+      "endMs": 320
+    },
+    {
+      "text": "some",
+      "startMs": 368,
+      "endMs": 560
+    },
+    {
+      "text": "people",
+      "startMs": 594,
+      "endMs": 800
+    },
+    {
+      "text": "always",
+      "startMs": 857,
+      "endMs": 1200
+    },
+    {
+      "text": "push",
+      "startMs": 1264,
+      "endMs": 1520
+    },
+    {
+      "text": "their",
+      "startMs": 1560,
+      "endMs": 1760
+    },
+    {
+      "text": "chair",
+      "startMs": 1813,
+      "endMs": 2080
+    },
+    {
+      "text": "in",
+      "startMs": 2133,
+      "endMs": 2240
+    },
+    {
+      "text": "before",
+      "startMs": 2274,
+      "endMs": 2480
+    },
+    {
+      "text": "they",
+      "startMs": 2528,
+      "endMs": 2720
+    },
+    {
+      "text": "leave",
+      "startMs": 2747,
+      "endMs": 2880
+    },
+    {
+      "text": "a",
+      "startMs": 2920,
+      "endMs": 2960
+    },
+    {
+      "text": "table?",
+      "startMs": 3027,
+      "endMs": 3440
+    },
+    {
+      "text": "Nobody",
+      "startMs": 3566,
+      "endMs": 4320
+    },
+    {
+      "text": "asked",
+      "startMs": 4373,
+      "endMs": 4640
+    },
+    {
+      "text": "them",
+      "startMs": 4672,
+      "endMs": 4800
+    },
+    {
+      "text": "to.",
+      "startMs": 4907,
+      "endMs": 5520
+    },
+    {
+      "text": "Nobody",
+      "startMs": 5577,
+      "endMs": 5920
+    },
+    {
+      "text": "is",
+      "startMs": 5973,
+      "endMs": 6080
+    },
+    {
+      "text": "even",
+      "startMs": 6128,
+      "endMs": 6320
+    },
+    {
+      "text": "watching.",
+      "startMs": 6382,
+      "endMs": 6960
+    },
+    {
+      "text": "One",
+      "startMs": 7140,
+      "endMs": 7680
+    },
+    {
+      "text": "likely",
+      "startMs": 7737,
+      "endMs": 8080
+    },
+    {
+      "text": "reason",
+      "startMs": 8160,
+      "endMs": 8640
+    },
+    {
+      "text": "is",
+      "startMs": 8693,
+      "endMs": 8800
+    },
+    {
+      "text": "habit.",
+      "startMs": 8880,
+      "endMs": 9720
+    },
+    {
+      "text": "Habits",
+      "startMs": 9830,
+      "endMs": 10320
+    },
+    {
+      "text": "are",
+      "startMs": 10380,
+      "endMs": 10560
+    },
+    {
+      "text": "actions",
+      "startMs": 10620,
+      "endMs": 11040
+    },
+    {
+      "text": "that",
+      "startMs": 11072,
+      "endMs": 11200
+    },
+    {
+      "text": "become",
+      "startMs": 11246,
+      "endMs": 11520
+    },
+    {
+      "text": "automatic",
+      "startMs": 11592,
+      "endMs": 12240
+    },
+    {
+      "text": "after",
+      "startMs": 12293,
+      "endMs": 12560
+    },
+    {
+      "text": "many",
+      "startMs": 12592,
+      "endMs": 12720
+    },
+    {
+      "text": "repetitions",
+      "startMs": 12787,
+      "endMs": 13520
+    },
+    {
+      "text": "in",
+      "startMs": 13547,
+      "endMs": 13600
+    },
+    {
+      "text": "the",
+      "startMs": 13640,
+      "endMs": 13760
+    },
+    {
+      "text": "same",
+      "startMs": 13808,
+      "endMs": 14000
+    },
+    {
+      "text": "setting.",
+      "startMs": 14050,
+      "endMs": 14480
+    },
+    {
+      "text": "Standing",
+      "startMs": 14587,
+      "endMs": 15440
+    },
+    {
+      "text": "up",
+      "startMs": 15493,
+      "endMs": 15600
+    },
+    {
+      "text": "from",
+      "startMs": 15632,
+      "endMs": 15760
+    },
+    {
+      "text": "a",
+      "startMs": 15800,
+      "endMs": 15840
+    },
+    {
+      "text": "table",
+      "startMs": 15920,
+      "endMs": 16320
+    },
+    {
+      "text": "can",
+      "startMs": 16360,
+      "endMs": 16480
+    },
+    {
+      "text": "trigger",
+      "startMs": 16520,
+      "endMs": 16800
+    },
+    {
+      "text": "the",
+      "startMs": 16820,
+      "endMs": 16880
+    },
+    {
+      "text": "whole",
+      "startMs": 16920,
+      "endMs": 17120
+    },
+    {
+      "text": "routine.",
+      "startMs": 17180,
+      "endMs": 17680
+    },
+    {
+      "text": "Another",
+      "startMs": 17800,
+      "endMs": 18640
+    },
+    {
+      "text": "part",
+      "startMs": 18688,
+      "endMs": 18880
+    },
+    {
+      "text": "is",
+      "startMs": 18960,
+      "endMs": 19120
+    },
+    {
+      "text": "social",
+      "startMs": 19177,
+      "endMs": 19520
+    },
+    {
+      "text": "learning.",
+      "startMs": 19564,
+      "endMs": 20000
+    },
+    {
+      "text": "Many",
+      "startMs": 20176,
+      "endMs": 20880
+    },
+    {
+      "text": "of",
+      "startMs": 20907,
+      "endMs": 20960
+    },
+    {
+      "text": "us",
+      "startMs": 21013,
+      "endMs": 21120
+    },
+    {
+      "text": "were",
+      "startMs": 21168,
+      "endMs": 21360
+    },
+    {
+      "text": "taught",
+      "startMs": 21394,
+      "endMs": 21600
+    },
+    {
+      "text": "this",
+      "startMs": 21632,
+      "endMs": 21760
+    },
+    {
+      "text": "as",
+      "startMs": 21813,
+      "endMs": 21920
+    },
+    {
+      "text": "children,",
+      "startMs": 21973,
+      "endMs": 22800
+    },
+    {
+      "text": "and",
+      "startMs": 22840,
+      "endMs": 22960
+    },
+    {
+      "text": "we",
+      "startMs": 22987,
+      "endMs": 23040
+    },
+    {
+      "text": "absorb",
+      "startMs": 23109,
+      "endMs": 23520
+    },
+    {
+      "text": "small",
+      "startMs": 23587,
+      "endMs": 23920
+    },
+    {
+      "text": "rules",
+      "startMs": 23987,
+      "endMs": 24320
+    },
+    {
+      "text": "about",
+      "startMs": 24373,
+      "endMs": 24640
+    },
+    {
+      "text": "shared",
+      "startMs": 24686,
+      "endMs": 24960
+    },
+    {
+      "text": "spaces.",
+      "startMs": 25051,
+      "endMs": 25680
+    },
+    {
+      "text": "Following",
+      "startMs": 25784,
+      "endMs": 26720
+    },
+    {
+      "text": "them",
+      "startMs": 26768,
+      "endMs": 26960
+    },
+    {
+      "text": "can",
+      "startMs": 27020,
+      "endMs": 27200
+    },
+    {
+      "text": "feel",
+      "startMs": 27264,
+      "endMs": 27520
+    },
+    {
+      "text": "considerate.",
+      "startMs": 27600,
+      "endMs": 28481
+    },
+    {
+      "text": "There",
+      "startMs": 28613,
+      "endMs": 29280
+    },
+    {
+      "text": "may",
+      "startMs": 29320,
+      "endMs": 29440
+    },
+    {
+      "text": "also",
+      "startMs": 29504,
+      "endMs": 29760
+    },
+    {
+      "text": "be",
+      "startMs": 29813,
+      "endMs": 29920
+    },
+    {
+      "text": "a",
+      "startMs": 29960,
+      "endMs": 30000
+    },
+    {
+      "text": "sense",
+      "startMs": 30040,
+      "endMs": 30240
+    },
+    {
+      "text": "of",
+      "startMs": 30267,
+      "endMs": 30320
+    },
+    {
+      "text": "closure.",
+      "startMs": 30400,
+      "endMs": 31280
+    },
+    {
+      "text": "A",
+      "startMs": 31440,
+      "endMs": 31600
+    },
+    {
+      "text": "chair",
+      "startMs": 31640,
+      "endMs": 31840
+    },
+    {
+      "text": "left",
+      "startMs": 31888,
+      "endMs": 32080
+    },
+    {
+      "text": "out",
+      "startMs": 32160,
+      "endMs": 32400
+    },
+    {
+      "text": "can",
+      "startMs": 32420,
+      "endMs": 32480
+    },
+    {
+      "text": "feel",
+      "startMs": 32544,
+      "endMs": 32800
+    },
+    {
+      "text": "like",
+      "startMs": 32832,
+      "endMs": 32960
+    },
+    {
+      "text": "an",
+      "startMs": 32987,
+      "endMs": 33040
+    },
+    {
+      "text": "unfinished",
+      "startMs": 33091,
+      "endMs": 33600
+    },
+    {
+      "text": "task,",
+      "startMs": 33696,
+      "endMs": 34560
+    },
+    {
+      "text": "and",
+      "startMs": 34580,
+      "endMs": 34640
+    },
+    {
+      "text": "that",
+      "startMs": 34688,
+      "endMs": 34880
+    },
+    {
+      "text": "nags",
+      "startMs": 34960,
+      "endMs": 35360
+    },
+    {
+      "text": "at",
+      "startMs": 35387,
+      "endMs": 35440
+    },
+    {
+      "text": "some",
+      "startMs": 35488,
+      "endMs": 35680
+    },
+    {
+      "text": "people",
+      "startMs": 35714,
+      "endMs": 35920
+    },
+    {
+      "text": "more",
+      "startMs": 35968,
+      "endMs": 36160
+    },
+    {
+      "text": "than",
+      "startMs": 36192,
+      "endMs": 36320
+    },
+    {
+      "text": "others.",
+      "startMs": 36377,
+      "endMs": 36800
+    },
+    {
+      "text": "So",
+      "startMs": 37013,
+      "endMs": 37440
+    },
+    {
+      "text": "a",
+      "startMs": 37480,
+      "endMs": 37520
+    },
+    {
+      "text": "pushed-in",
+      "startMs": 37577,
+      "endMs": 38160
+    },
+    {
+      "text": "chair",
+      "startMs": 38253,
+      "endMs": 38720
+    },
+    {
+      "text": "is",
+      "startMs": 38827,
+      "endMs": 39040
+    },
+    {
+      "text": "rarely",
+      "startMs": 39086,
+      "endMs": 39360
+    },
+    {
+      "text": "about",
+      "startMs": 39400,
+      "endMs": 39600
+    },
+    {
+      "text": "the",
+      "startMs": 39620,
+      "endMs": 39680
+    },
+    {
+      "text": "chair.",
+      "startMs": 39747,
+      "endMs": 40240
+    },
+    {
+      "text": "It",
+      "startMs": 40453,
+      "endMs": 40880
+    },
+    {
+      "text": "is",
+      "startMs": 40907,
+      "endMs": 40960
+    },
+    {
+      "text": "a",
+      "startMs": 41040,
+      "endMs": 41120
+    },
+    {
+      "text": "tiny",
+      "startMs": 41216,
+      "endMs": 41600
+    },
+    {
+      "text": "habit,",
+      "startMs": 41653,
+      "endMs": 42240
+    },
+    {
+      "text": "shaped",
+      "startMs": 42286,
+      "endMs": 42560
+    },
+    {
+      "text": "over",
+      "startMs": 42608,
+      "endMs": 42800
+    },
+    {
+      "text": "years,",
+      "startMs": 42880,
+      "endMs": 43680
+    },
+    {
+      "text": "that",
+      "startMs": 43712,
+      "endMs": 43840
+    },
+    {
+      "text": "says",
+      "startMs": 43888,
+      "endMs": 44080
+    },
+    {
+      "text": "a",
+      "startMs": 44120,
+      "endMs": 44160
+    },
+    {
+      "text": "lot",
+      "startMs": 44240,
+      "endMs": 44480
+    },
+    {
+      "text": "about",
+      "startMs": 44520,
+      "endMs": 44720
+    },
+    {
+      "text": "how",
+      "startMs": 44760,
+      "endMs": 44880
+    },
+    {
+      "text": "our",
+      "startMs": 44920,
+      "endMs": 45040
+    },
+    {
+      "text": "brains",
+      "startMs": 45097,
+      "endMs": 45440
+    },
+    {
+      "text": "turn",
+      "startMs": 45488,
+      "endMs": 45680
+    },
+    {
+      "text": "about",
+      "startMs": 45733,
+      "endMs": 46000
+    },
+    {
+      "text": "20",
+      "startMs": 46080,
+      "endMs": 46480
+    },
+    {
+      "text": "small",
+      "startMs": 46533,
+      "endMs": 46800
+    },
+    {
+      "text": "choices",
+      "startMs": 46860,
+      "endMs": 47280
+    },
+    {
+      "text": "a",
+      "startMs": 47360,
+      "endMs": 47440
+    },
+    {
+      "text": "day",
+      "startMs": 47540,
+      "endMs": 47840
+    },
+    {
+      "text": "into",
+      "startMs": 47952,
+      "endMs": 48400
+    },
+    {
+      "text": "autopilot.",
+      "startMs": 48480,
+      "endMs": 49200
+    }
+  ]
+}

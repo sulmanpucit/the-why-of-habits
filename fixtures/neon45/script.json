@@ -1,0 +1,177 @@
+{
+  "id": "chair-push-in",
+  "title": "Why do people push their chair in?",
+  "voice": "en-GB-RyanNeural",
+  "rate": "+12%",
+  "seed": "neon45-v1",
+  "accent": "#FF4FD8",
+  "scenes": [
+    {
+      "id": "hook",
+      "icon": "Armchair",
+      "narration": "Why do some people always push their chair in before they leave a table? Nobody asked them to. Nobody is even watching.",
+      "visuals": [
+        {
+          "type": "object-action",
+          "params": {
+            "subject": "chair-table",
+            "action": "slide-in"
+          }
+        },
+        {
+          "type": "crossed-out",
+          "params": {
+            "subject": "question",
+            "label": "Nobody asked"
+          }
+        },
+        {
+          "type": "eye",
+          "params": {
+            "mode": "close",
+            "label": "Nobody looking"
+          }
+        }
+      ]
+    },
+    {
+      "id": "habit",
+      "icon": "Repeat",
+      "callout": {
+        "kind": "pill",
+        "text": "Habit loop",
+        "icon": "Repeat"
+      },
+      "narration": "One likely reason is habit. Habits are actions that become automatic after many repetitions in the same setting. Standing up from a table can trigger the whole routine.",
+      "visuals": [
+        {
+          "type": "kinetic-word",
+          "params": {
+            "word": "HABIT",
+            "tag": "REASON 1"
+          }
+        },
+        {
+          "type": "counter",
+          "params": {
+            "to": 300,
+            "unit": "repetitions",
+            "badge": "AUTOMATIC"
+          }
+        },
+        {
+          "type": "chain-reaction",
+          "params": {
+            "count": 6,
+            "startLabel": "stand up",
+            "endLabel": "chair in"
+          }
+        }
+      ]
+    },
+    {
+      "id": "norms",
+      "icon": "Users",
+      "narration": "Another part is social learning. Many of us were taught this as children, and we absorb small rules about shared spaces. Following them can feel considerate.",
+      "visuals": [
+        {
+          "type": "people-group",
+          "params": {
+            "count": 3,
+            "highlight": 1,
+            "links": true
+          }
+        },
+        {
+          "type": "copy-pair",
+          "params": {
+            "subject": "chair-table"
+          }
+        },
+        {
+          "type": "grid-fill",
+          "params": {
+            "subject": "chair-table",
+            "count": 9,
+            "filled": 9,
+            "caption": "shared spaces"
+          }
+        },
+        {
+          "type": "icon-pulse",
+          "params": {
+            "subject": "Heart",
+            "rays": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "order",
+      "icon": "Puzzle",
+      "narration": "There may also be a sense of closure. A chair left out can feel like an unfinished task, and that nags at some people more than others.",
+      "visuals": [
+        {
+          "type": "closing-ring",
+          "params": {
+            "subject": "Check"
+          }
+        },
+        {
+          "type": "progress-bar",
+          "params": {
+            "percent": 90,
+            "stall": true,
+            "subject": "chair-table"
+          }
+        },
+        {
+          "type": "notification-badge",
+          "params": {
+            "subject": "Bell",
+            "count": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "icon": "Brain",
+      "callout": {
+        "kind": "count",
+        "value": 20,
+        "prefix": "~",
+        "label": "small choices a day"
+      },
+      "narration": "So a pushed-in chair is rarely about the chair. It is a tiny habit, shaped over years, that says a lot about how our brains turn about 20 small choices a day into autopilot.",
+      "visuals": [
+        {
+          "type": "transform",
+          "params": {
+            "from": "chair",
+            "to": "Brain"
+          }
+        },
+        {
+          "type": "timeline",
+          "params": {
+            "ticks": [
+              "age 5",
+              "15",
+              "30"
+            ],
+            "marker": "habit"
+          }
+        },
+        {
+          "type": "toggle-switch",
+          "params": {
+            "label": "AUTOPILOT",
+            "to": "on"
+          }
+        }
+      ]
+    }
+  ],
+  "layout": "center-hero"
+}

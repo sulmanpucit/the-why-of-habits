@@ -1,0 +1,1118 @@
+{
+  "provider": "elevenlabs-fal",
+  "voice": "Brian",
+  "rate": "n/a",
+  "model": "fal-ai/elevenlabs/tts/eleven-v3",
+  "words": [
+    {
+      "text": "You",
+      "startMs": 0,
+      "endMs": 80
+    },
+    {
+      "text": "are",
+      "startMs": 120,
+      "endMs": 240
+    },
+    {
+      "text": "sitting",
+      "startMs": 280,
+      "endMs": 560
+    },
+    {
+      "text": "there,",
+      "startMs": 613,
+      "endMs": 1200
+    },
+    {
+      "text": "and",
+      "startMs": 1240,
+      "endMs": 1360
+    },
+    {
+      "text": "your",
+      "startMs": 1376,
+      "endMs": 1440
+    },
+    {
+      "text": "hand",
+      "startMs": 1520,
+      "endMs": 1840
+    },
+    {
+      "text": "reaches",
+      "startMs": 1900,
+      "endMs": 2320
+    },
+    {
+      "text": "for",
+      "startMs": 2360,
+      "endMs": 2480
+    },
+    {
+      "text": "your",
+      "startMs": 2496,
+      "endMs": 2560
+    },
+    {
+      "text": "phone.",
+      "startMs": 2640,
+      "endMs": 3120
+    },
+    {
+      "text": "It",
+      "startMs": 3333,
+      "endMs": 3760
+    },
+    {
+      "text": "did",
+      "startMs": 3820,
+      "endMs": 4000
+    },
+    {
+      "text": "not",
+      "startMs": 4060,
+      "endMs": 4240
+    },
+    {
+      "text": "buzz.",
+      "startMs": 4336,
+      "endMs": 4800
+    },
+    {
+      "text": "It",
+      "startMs": 4907,
+      "endMs": 5120
+    },
+    {
+      "text": "did",
+      "startMs": 5160,
+      "endMs": 5280
+    },
+    {
+      "text": "not",
+      "startMs": 5340,
+      "endMs": 5520
+    },
+    {
+      "text": "ring.",
+      "startMs": 5616,
+      "endMs": 6080
+    },
+    {
+      "text": "So",
+      "startMs": 6267,
+      "endMs": 6640
+    },
+    {
+      "text": "why",
+      "startMs": 6720,
+      "endMs": 6960
+    },
+    {
+      "text": "did",
+      "startMs": 7000,
+      "endMs": 7120
+    },
+    {
+      "text": "you",
+      "startMs": 7140,
+      "endMs": 7200
+    },
+    {
+      "text": "check",
+      "startMs": 7253,
+      "endMs": 7520
+    },
+    {
+      "text": "it",
+      "startMs": 7547,
+      "endMs": 7600
+    },
+    {
+      "text": "anyway?",
+      "startMs": 7669,
+      "endMs": 8160
+    },
+    {
+      "text": "One",
+      "startMs": 8400,
+      "endMs": 9120
+    },
+    {
+      "text": "idea",
+      "startMs": 9200,
+      "endMs": 9520
+    },
+    {
+      "text": "comes",
+      "startMs": 9560,
+      "endMs": 9760
+    },
+    {
+      "text": "from",
+      "startMs": 9808,
+      "endMs": 10000
+    },
+    {
+      "text": "research",
+      "startMs": 10053,
+      "endMs": 10480
+    },
+    {
+      "text": "on",
+      "startMs": 10560,
+      "endMs": 10720
+    },
+    {
+      "text": "reward.",
+      "startMs": 10823,
+      "endMs": 11520
+    },
+    {
+      "text": "When",
+      "startMs": 11648,
+      "endMs": 12160
+    },
+    {
+      "text": "a",
+      "startMs": 12200,
+      "endMs": 12240
+    },
+    {
+      "text": "reward",
+      "startMs": 12309,
+      "endMs": 12720
+    },
+    {
+      "text": "arrives",
+      "startMs": 12780,
+      "endMs": 13200
+    },
+    {
+      "text": "unpredictably,",
+      "startMs": 13264,
+      "endMs": 14560
+    },
+    {
+      "text": "like",
+      "startMs": 14592,
+      "endMs": 14720
+    },
+    {
+      "text": "a",
+      "startMs": 14760,
+      "endMs": 14800
+    },
+    {
+      "text": "notification",
+      "startMs": 14868,
+      "endMs": 15680
+    },
+    {
+      "text": "now",
+      "startMs": 15740,
+      "endMs": 15920
+    },
+    {
+      "text": "and",
+      "startMs": 15940,
+      "endMs": 16000
+    },
+    {
+      "text": "then,",
+      "startMs": 16048,
+      "endMs": 16800
+    },
+    {
+      "text": "people",
+      "startMs": 16846,
+      "endMs": 17120
+    },
+    {
+      "text": "tend",
+      "startMs": 17152,
+      "endMs": 17280
+    },
+    {
+      "text": "to",
+      "startMs": 17333,
+      "endMs": 17440
+    },
+    {
+      "text": "keep",
+      "startMs": 17472,
+      "endMs": 17600
+    },
+    {
+      "text": "checking",
+      "startMs": 17644,
+      "endMs": 18000
+    },
+    {
+      "text": "more",
+      "startMs": 18064,
+      "endMs": 18320
+    },
+    {
+      "text": "often",
+      "startMs": 18387,
+      "endMs": 18720
+    },
+    {
+      "text": "than",
+      "startMs": 18800,
+      "endMs": 19120
+    },
+    {
+      "text": "when",
+      "startMs": 19152,
+      "endMs": 19280
+    },
+    {
+      "text": "it",
+      "startMs": 19307,
+      "endMs": 19360
+    },
+    {
+      "text": "arrives",
+      "startMs": 19420,
+      "endMs": 19840
+    },
+    {
+      "text": "on",
+      "startMs": 19867,
+      "endMs": 19920
+    },
+    {
+      "text": "a",
+      "startMs": 19960,
+      "endMs": 20000
+    },
+    {
+      "text": "fixed",
+      "startMs": 20053,
+      "endMs": 20320
+    },
+    {
+      "text": "schedule.",
+      "startMs": 20373,
+      "endMs": 20880
+    },
+    {
+      "text": "Your",
+      "startMs": 21040,
+      "endMs": 21680
+    },
+    {
+      "text": "phone",
+      "startMs": 21733,
+      "endMs": 22000
+    },
+    {
+      "text": "sometimes",
+      "startMs": 22056,
+      "endMs": 22560
+    },
+    {
+      "text": "has",
+      "startMs": 22600,
+      "endMs": 22720
+    },
+    {
+      "text": "something",
+      "startMs": 22760,
+      "endMs": 23120
+    },
+    {
+      "text": "good,",
+      "startMs": 23200,
+      "endMs": 23920
+    },
+    {
+      "text": "and",
+      "startMs": 23960,
+      "endMs": 24080
+    },
+    {
+      "text": "sometimes",
+      "startMs": 24128,
+      "endMs": 24560
+    },
+    {
+      "text": "nothing,",
+      "startMs": 24610,
+      "endMs": 25520
+    },
+    {
+      "text": "and",
+      "startMs": 25560,
+      "endMs": 25680
+    },
+    {
+      "text": "that",
+      "startMs": 25728,
+      "endMs": 25920
+    },
+    {
+      "text": "uncertainty",
+      "startMs": 25993,
+      "endMs": 26800
+    },
+    {
+      "text": "can",
+      "startMs": 26860,
+      "endMs": 27040
+    },
+    {
+      "text": "keep",
+      "startMs": 27104,
+      "endMs": 27360
+    },
+    {
+      "text": "you",
+      "startMs": 27380,
+      "endMs": 27440
+    },
+    {
+      "text": "looking.",
+      "startMs": 27490,
+      "endMs": 28000
+    },
+    {
+      "text": "Habit",
+      "startMs": 28173,
+      "endMs": 29040
+    },
+    {
+      "text": "plays",
+      "startMs": 29080,
+      "endMs": 29280
+    },
+    {
+      "text": "a",
+      "startMs": 29320,
+      "endMs": 29360
+    },
+    {
+      "text": "part",
+      "startMs": 29440,
+      "endMs": 29760
+    },
+    {
+      "text": "too.",
+      "startMs": 29840,
+      "endMs": 30480
+    },
+    {
+      "text": "If",
+      "startMs": 30613,
+      "endMs": 30880
+    },
+    {
+      "text": "you",
+      "startMs": 30920,
+      "endMs": 31040
+    },
+    {
+      "text": "have",
+      "startMs": 31072,
+      "endMs": 31200
+    },
+    {
+      "text": "grabbed",
+      "startMs": 31250,
+      "endMs": 31600
+    },
+    {
+      "text": "your",
+      "startMs": 31616,
+      "endMs": 31680
+    },
+    {
+      "text": "phone",
+      "startMs": 31747,
+      "endMs": 32080
+    },
+    {
+      "text": "during",
+      "startMs": 32126,
+      "endMs": 32400
+    },
+    {
+      "text": "every",
+      "startMs": 32467,
+      "endMs": 32800
+    },
+    {
+      "text": "short",
+      "startMs": 32840,
+      "endMs": 33040
+    },
+    {
+      "text": "pause",
+      "startMs": 33107,
+      "endMs": 33440
+    },
+    {
+      "text": "for",
+      "startMs": 33480,
+      "endMs": 33600
+    },
+    {
+      "text": "years,",
+      "startMs": 33680,
+      "endMs": 34560
+    },
+    {
+      "text": "the",
+      "startMs": 34580,
+      "endMs": 34640
+    },
+    {
+      "text": "pause",
+      "startMs": 34720,
+      "endMs": 35120
+    },
+    {
+      "text": "itself",
+      "startMs": 35200,
+      "endMs": 35680
+    },
+    {
+      "text": "becomes",
+      "startMs": 35720,
+      "endMs": 36000
+    },
+    {
+      "text": "the",
+      "startMs": 36040,
+      "endMs": 36160
+    },
+    {
+      "text": "cue.",
+      "startMs": 36260,
+      "endMs": 36640
+    },
+    {
+      "text": "Waiting",
+      "startMs": 36760,
+      "endMs": 37600
+    },
+    {
+      "text": "in",
+      "startMs": 37653,
+      "endMs": 37760
+    },
+    {
+      "text": "line,",
+      "startMs": 37840,
+      "endMs": 38480
+    },
+    {
+      "text": "a",
+      "startMs": 38520,
+      "endMs": 38560
+    },
+    {
+      "text": "quiet",
+      "startMs": 38627,
+      "endMs": 38960
+    },
+    {
+      "text": "moment,",
+      "startMs": 39017,
+      "endMs": 39840
+    },
+    {
+      "text": "or",
+      "startMs": 39893,
+      "endMs": 40000
+    },
+    {
+      "text": "a",
+      "startMs": 40040,
+      "endMs": 40080
+    },
+    {
+      "text": "slow",
+      "startMs": 40144,
+      "endMs": 40400
+    },
+    {
+      "text": "part",
+      "startMs": 40448,
+      "endMs": 40640
+    },
+    {
+      "text": "of",
+      "startMs": 40667,
+      "endMs": 40720
+    },
+    {
+      "text": "a",
+      "startMs": 40760,
+      "endMs": 40800
+    },
+    {
+      "text": "conversation",
+      "startMs": 40868,
+      "endMs": 41680
+    },
+    {
+      "text": "can",
+      "startMs": 41780,
+      "endMs": 42080
+    },
+    {
+      "text": "start",
+      "startMs": 42133,
+      "endMs": 42400
+    },
+    {
+      "text": "the",
+      "startMs": 42420,
+      "endMs": 42480
+    },
+    {
+      "text": "reach",
+      "startMs": 42547,
+      "endMs": 42880
+    },
+    {
+      "text": "before",
+      "startMs": 42937,
+      "endMs": 43280
+    },
+    {
+      "text": "you",
+      "startMs": 43300,
+      "endMs": 43360
+    },
+    {
+      "text": "decide",
+      "startMs": 43417,
+      "endMs": 43760
+    },
+    {
+      "text": "anything.",
+      "startMs": 43813,
+      "endMs": 44400
+    },
+    {
+      "text": "Then",
+      "startMs": 44544,
+      "endMs": 45120
+    },
+    {
+      "text": "there",
+      "startMs": 45147,
+      "endMs": 45280
+    },
+    {
+      "text": "is",
+      "startMs": 45307,
+      "endMs": 45360
+    },
+    {
+      "text": "boredom.",
+      "startMs": 45430,
+      "endMs": 46000
+    },
+    {
+      "text": "Many",
+      "startMs": 46144,
+      "endMs": 46720
+    },
+    {
+      "text": "people",
+      "startMs": 46766,
+      "endMs": 47040
+    },
+    {
+      "text": "find",
+      "startMs": 47088,
+      "endMs": 47280
+    },
+    {
+      "text": "an",
+      "startMs": 47333,
+      "endMs": 47440
+    },
+    {
+      "text": "empty",
+      "startMs": 47493,
+      "endMs": 47760
+    },
+    {
+      "text": "moment",
+      "startMs": 47817,
+      "endMs": 48160
+    },
+    {
+      "text": "surprisingly",
+      "startMs": 48222,
+      "endMs": 48960
+    },
+    {
+      "text": "hard.",
+      "startMs": 49040,
+      "endMs": 49520
+    },
+    {
+      "text": "In",
+      "startMs": 49733,
+      "endMs": 50160
+    },
+    {
+      "text": "some",
+      "startMs": 50224,
+      "endMs": 50480
+    },
+    {
+      "text": "lab",
+      "startMs": 50540,
+      "endMs": 50720
+    },
+    {
+      "text": "studies,",
+      "startMs": 50770,
+      "endMs": 51200
+    },
+    {
+      "text": "people",
+      "startMs": 51246,
+      "endMs": 51520
+    },
+    {
+      "text": "even",
+      "startMs": 51568,
+      "endMs": 51760
+    },
+    {
+      "text": "chose",
+      "startMs": 51827,
+      "endMs": 52160
+    },
+    {
+      "text": "to",
+      "startMs": 52187,
+      "endMs": 52240
+    },
+    {
+      "text": "give",
+      "startMs": 52272,
+      "endMs": 52400
+    },
+    {
+      "text": "themselves",
+      "startMs": 52451,
+      "endMs": 52960
+    },
+    {
+      "text": "small",
+      "startMs": 53053,
+      "endMs": 53520
+    },
+    {
+      "text": "electric",
+      "startMs": 53582,
+      "endMs": 54080
+    },
+    {
+      "text": "shocks",
+      "startMs": 54171,
+      "endMs": 54720
+    },
+    {
+      "text": "rather",
+      "startMs": 54834,
+      "endMs": 55520
+    },
+    {
+      "text": "than",
+      "startMs": 55552,
+      "endMs": 55680
+    },
+    {
+      "text": "sit",
+      "startMs": 55760,
+      "endMs": 56000
+    },
+    {
+      "text": "alone",
+      "startMs": 56053,
+      "endMs": 56320
+    },
+    {
+      "text": "with",
+      "startMs": 56352,
+      "endMs": 56480
+    },
+    {
+      "text": "their",
+      "startMs": 56493,
+      "endMs": 56560
+    },
+    {
+      "text": "thoughts",
+      "startMs": 56613,
+      "endMs": 57040
+    },
+    {
+      "text": "for",
+      "startMs": 57080,
+      "endMs": 57200
+    },
+    {
+      "text": "about",
+      "startMs": 57240,
+      "endMs": 57440
+    },
+    {
+      "text": "15",
+      "startMs": 57520,
+      "endMs": 57920
+    },
+    {
+      "text": "minutes.",
+      "startMs": 57970,
+      "endMs": 58400
+    },
+    {
+      "text": "A",
+      "startMs": 58680,
+      "endMs": 58960
+    },
+    {
+      "text": "phone",
+      "startMs": 59027,
+      "endMs": 59360
+    },
+    {
+      "text": "is",
+      "startMs": 59413,
+      "endMs": 59520
+    },
+    {
+      "text": "an",
+      "startMs": 59600,
+      "endMs": 59760
+    },
+    {
+      "text": "easy",
+      "startMs": 59824,
+      "endMs": 60080
+    },
+    {
+      "text": "escape.",
+      "startMs": 60160,
+      "endMs": 61040
+    },
+    {
+      "text": "Add",
+      "startMs": 61140,
+      "endMs": 61440
+    },
+    {
+      "text": "a",
+      "startMs": 61480,
+      "endMs": 61520
+    },
+    {
+      "text": "fear",
+      "startMs": 61584,
+      "endMs": 61840
+    },
+    {
+      "text": "of",
+      "startMs": 61867,
+      "endMs": 61920
+    },
+    {
+      "text": "missing",
+      "startMs": 61970,
+      "endMs": 62320
+    },
+    {
+      "text": "out.",
+      "startMs": 62400,
+      "endMs": 62720
+    },
+    {
+      "text": "We",
+      "startMs": 62907,
+      "endMs": 63280
+    },
+    {
+      "text": "are",
+      "startMs": 63340,
+      "endMs": 63520
+    },
+    {
+      "text": "social",
+      "startMs": 63577,
+      "endMs": 63920
+    },
+    {
+      "text": "animals,",
+      "startMs": 64000,
+      "endMs": 64880
+    },
+    {
+      "text": "and",
+      "startMs": 64920,
+      "endMs": 65040
+    },
+    {
+      "text": "an",
+      "startMs": 65093,
+      "endMs": 65200
+    },
+    {
+      "text": "unseen",
+      "startMs": 65280,
+      "endMs": 65760
+    },
+    {
+      "text": "message",
+      "startMs": 65820,
+      "endMs": 66240
+    },
+    {
+      "text": "can",
+      "startMs": 66300,
+      "endMs": 66480
+    },
+    {
+      "text": "feel",
+      "startMs": 66512,
+      "endMs": 66640
+    },
+    {
+      "text": "like",
+      "startMs": 66672,
+      "endMs": 66800
+    },
+    {
+      "text": "a",
+      "startMs": 66840,
+      "endMs": 66880
+    },
+    {
+      "text": "loose",
+      "startMs": 66933,
+      "endMs": 67200
+    },
+    {
+      "text": "end.",
+      "startMs": 67280,
+      "endMs": 67600
+    },
+    {
+      "text": "A",
+      "startMs": 67960,
+      "endMs": 68320
+    },
+    {
+      "text": "small",
+      "startMs": 68373,
+      "endMs": 68640
+    },
+    {
+      "text": "trick",
+      "startMs": 68707,
+      "endMs": 69040
+    },
+    {
+      "text": "is",
+      "startMs": 69093,
+      "endMs": 69200
+    },
+    {
+      "text": "to",
+      "startMs": 69253,
+      "endMs": 69360
+    },
+    {
+      "text": "notice",
+      "startMs": 69406,
+      "endMs": 69680
+    },
+    {
+      "text": "the",
+      "startMs": 69720,
+      "endMs": 69840
+    },
+    {
+      "text": "urge,",
+      "startMs": 69936,
+      "endMs": 70640
+    },
+    {
+      "text": "and",
+      "startMs": 70680,
+      "endMs": 70800
+    },
+    {
+      "text": "wait",
+      "startMs": 70864,
+      "endMs": 71120
+    },
+    {
+      "text": "ten",
+      "startMs": 71180,
+      "endMs": 71360
+    },
+    {
+      "text": "seconds",
+      "startMs": 71430,
+      "endMs": 71920
+    },
+    {
+      "text": "before",
+      "startMs": 71966,
+      "endMs": 72240
+    },
+    {
+      "text": "you",
+      "startMs": 72280,
+      "endMs": 72400
+    },
+    {
+      "text": "act.",
+      "startMs": 72480,
+      "endMs": 72880
+    },
+    {
+      "text": "Naming",
+      "startMs": 73029,
+      "endMs": 73920
+    },
+    {
+      "text": "it",
+      "startMs": 74000,
+      "endMs": 74160
+    },
+    {
+      "text": "often",
+      "startMs": 74227,
+      "endMs": 74560
+    },
+    {
+      "text": "weakens",
+      "startMs": 74608,
+      "endMs": 74960
+    },
+    {
+      "text": "the",
+      "startMs": 75000,
+      "endMs": 75120
+    },
+    {
+      "text": "autopilot",
+      "startMs": 75187,
+      "endMs": 75760
+    },
+    {
+      "text": "a",
+      "startMs": 75800,
+      "endMs": 75840
+    },
+    {
+      "text": "little.",
+      "startMs": 75874,
+      "endMs": 76240
+    },
+    {
+      "text": "So",
+      "startMs": 76427,
+      "endMs": 76800
+    },
+    {
+      "text": "the",
+      "startMs": 76820,
+      "endMs": 76880
+    },
+    {
+      "text": "phantom",
+      "startMs": 76940,
+      "endMs": 77360
+    },
+    {
+      "text": "check",
+      "startMs": 77440,
+      "endMs": 77840
+    },
+    {
+      "text": "is",
+      "startMs": 77920,
+      "endMs": 78080
+    },
+    {
+      "text": "not",
+      "startMs": 78140,
+      "endMs": 78320
+    },
+    {
+      "text": "weakness.",
+      "startMs": 78373,
+      "endMs": 78880
+    },
+    {
+      "text": "It",
+      "startMs": 79093,
+      "endMs": 79520
+    },
+    {
+      "text": "is",
+      "startMs": 79573,
+      "endMs": 79680
+    },
+    {
+      "text": "a",
+      "startMs": 79720,
+      "endMs": 79760
+    },
+    {
+      "text": "brain",
+      "startMs": 79827,
+      "endMs": 80160
+    },
+    {
+      "text": "doing",
+      "startMs": 80213,
+      "endMs": 80480
+    },
+    {
+      "text": "what",
+      "startMs": 80528,
+      "endMs": 80720
+    },
+    {
+      "text": "brains",
+      "startMs": 80789,
+      "endMs": 81200
+    },
+    {
+      "text": "do,",
+      "startMs": 81307,
+      "endMs": 81920
+    },
+    {
+      "text": "chasing",
+      "startMs": 81980,
+      "endMs": 82400
+    },
+    {
+      "text": "a",
+      "startMs": 82440,
+      "endMs": 82480
+    },
+    {
+      "text": "maybe.",
+      "startMs": 82547,
+      "endMs": 83040
+    }
+  ]
+}
