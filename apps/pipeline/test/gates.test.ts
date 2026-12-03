@@ -90,6 +90,8 @@ describe("gate registry", () => {
   it("every non-lint gate passes the fixture script under the fixture plan", async () => {
     const ctx = ctxFor(mkdtempSync(path.join(tmpdir(), "pe-g-")));
     ctx.plan = VariationPlanSchema.parse(readJson(path.join(FX, "plan.json")));
+    // The checker gate (plan 02-12) calls the LLM: answer with the canned pass review.
+    ctx.deps.llm = { parse: async (req: any) => req.schema.parse(readJson(path.join(FX, "llm-factcheck-pass.json"))) };
     const llm = readJson(path.join(FX, "llm-script.json"));
     const script = scriptLlmToScript(llm, ctx.topic, ctx.plan);
     const gates = buildGates(ctx).filter((g) => g.name !== "lint");

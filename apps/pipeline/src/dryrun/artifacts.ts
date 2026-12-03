@@ -58,10 +58,30 @@ function visualsLine(ctx: DryRunContext): string[] {
   return [`- Beats: ${beats.length}`, `- Sequence: ${beats.map((b) => b.visual?.type ?? "?").join(" > ")}`];
 }
 
+export const FAIL_CLOSED_HEADING = "## Fact-check failed closed";
+
+/**
+ * FACT-05 alert line for a run that ended with the fact-check exit code (10), else null.
+ * Phase 3 turns this line into a GitHub issue (OPS-04).
+ */
+export function failClosedLine(ctx: DryRunContext): string | null {
+  if (ctx.exitCode !== 10) return null;
+  const f = ctx.failure;
+  const n = ctx.attempts;
+  const issue = (f?.issue ?? ctx.error ?? "no detail").replace(/\s+/g, " ").trim();
+  return `FACT-CHECK FAILED CLOSED: ${f?.reason ?? "reject"} after ${n} attempt(s) (${f?.gate ?? "unknown"}): ${issue}`;
+}
+
 /** summary.md, built from ctx fields only (no environment values, T-02-06-3). */
 export async function writeSummary(ctx: DryRunContext): Promise<void> {
   const a = ctx.audio;
-  const lines: string[] = [`# Dry run ${ctx.runId}`, ""];
+  const alert = failClosedLine(ctx);
+  const lines: string[] = [];
+  if (alert) {
+    process.stderr.write(`${alert}\n`);
+    lines.push(FAIL_CLOSED_HEADING, "", alert, "");
+  }
+  lines.push(`# Dry run ${ctx.runId}`, "");
 
   lines.push("## Topic", "");
   if (ctx.topic) {
