@@ -81,8 +81,8 @@ Plans:
 
 **Wave 3** *(blocked on Wave 2 completion)*
 
-- [ ] 02-06-PLAN.md — Dry-run orchestrator + `dry-run` command (offline, --record, exit codes, voice/fallback record); acceptance test and offline smoke GREEN
-- [ ] 02-07-PLAN.md — Neon beat library 1/3: 16 parameterised beat types as zod contracts, fixed neon tokens, sentence-to-beat splitter, word-timed props.beats, script schema with a beat per sentence (mapScript/prompt/lint)
+- [x] 02-06-PLAN.md — Dry-run orchestrator + `dry-run` command (offline, --record, exit codes, voice/fallback record); acceptance test and offline smoke GREEN
+- [x] 02-07-PLAN.md — Neon beat library 1/3: 16 parameterised beat types as zod contracts, fixed neon tokens, sentence-to-beat splitter, word-timed props.beats, script schema with a beat per sentence (mapScript/prompt/lint)
 - [ ] 02-08-PLAN.md — CC0 curious lo-fi music pack: shortlist, owner downloads (one at a time), hashed licence manifest, Content ID note
 
 **Wave 4** *(blocked on Wave 3 completion)*
@@ -138,6 +138,6 @@ Plans:
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation, Render Feasibility & Platform Unblocking | 7/7 | Complete   | 2026-12-02 |
-| 2. Content Engine & Audio (Local Dry Run) | 5/14 | In Progress|  |
+| 2. Content Engine & Audio (Local Dry Run) | 7/16 | In Progress|  |
 | 3. Orchestration & YouTube Publishing | 0/TBD | Not started | - |
 | 4. Hardening & Growth | 0/TBD | Not started | - |
