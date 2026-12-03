@@ -25,10 +25,10 @@ export type CacheEntry = z.infer<typeof CacheEntrySchema>;
 
 const key = (doi: string) => doi.trim().toLowerCase();
 
-/** True when the entry was checked fewer than 30 days before `date`. */
+/** True when the entry was checked fewer than 30 days before `date` (or after it, for back-dated runs). */
 export function isFresh(entry: CacheEntry, date: string): boolean {
   const age = Date.parse(date.slice(0, 10)) - Date.parse(entry.checkedAt.slice(0, 10));
-  return Number.isFinite(age) && age >= 0 && age < CACHE_TTL_DAYS * 86_400_000;
+  return Number.isFinite(age) && age < CACHE_TTL_DAYS * 86_400_000;
 }
 
 /** DOI -> verification result cache, persisted as `{ version: 1, entries: { "<doi>": entry } }`. */
