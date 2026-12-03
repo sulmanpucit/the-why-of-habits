@@ -1,0 +1,296 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "power-posing",
+      "patterns": [
+        "power[- ]?pos(e|es|ed|ing)\\b.{0,60}(testosterone|cortisol|hormone|confiden|risk[- ]taking|bolder)",
+        "(testosterone|cortisol|hormones?)\\b.{0,60}power[- ]?pos(e|es|ed|ing)\\b",
+        "(stand(ing)?|pose|posing) like (a )?(superhero|wonder woman).{0,60}(testosterone|cortisol|hormone|confiden)"
+      ],
+      "debunkAllowed": false,
+      "topics": [],
+      "note": "Hormonal and behavioral power-posing effects failed to replicate (PITFALLS Pitfall 5)."
+    },
+    {
+      "id": "ego-depletion",
+      "patterns": [
+        "ego[- ]depletion",
+        "willpower (is|works like|acts like) a (muscle|battery|limited (resource|supply|tank))",
+        "(willpower|self[- ]control)\\b.{0,30}\\b(runs out|run out|gets used up|depletes|is depleted|drains away)"
+      ],
+      "debunkAllowed": false,
+      "topics": [],
+      "note": "Large multi-lab replications found ego depletion near zero."
+    },
+    {
+      "id": "stanford-prison-experiment",
+      "patterns": ["stanford prison", "zimbardo"],
+      "debunkAllowed": false,
+      "topics": [],
+      "note": "Guards were coached; not evidence of situational evil. Never cite."
+    },
+    {
+      "id": "learning-styles",
+      "patterns": [
+        "learning styles?",
+        "\\b(visual|auditory|kinesthetic|kinaesthetic) learners?\\b",
+        "(learn|learns) best (through|by|with) (your|their) (preferred )?(style|sense)"
+      ],
+      "debunkAllowed": false,
+      "topics": [],
+      "note": "Matching teaching to a learning style does not improve learning."
+    },
+    {
+      "id": "ten-percent-brain",
+      "patterns": [
+        "\\b(ten|10) ?(percent|per cent|%) of (your|our|the|their) brains?",
+        "only use (a )?(tiny )?(fraction|part|tenth) of (your|our|the|their) brains?"
+      ],
+      "debunkAllowed": false,
+      "topics": [],
+      "note": "Myth; virtually all of the brain is active."
+    },
+    {
+      "id": "left-right-brain",
+      "patterns": [
+        "\\b(left|right)[- ]brain(ed)? (people|person|thinkers?|types?|personalit)",
+        "you(?:'re| are) (a )?(left|right)[- ]brain(ed)?",
+        "(creative|logical|artistic|analytical) (right|left) (brain|hemisphere|side of (your|the) brain)",
+        "(right|left) (brain|hemisphere|side of (your|the) brain) (is|makes you) (more )?(creative|logical|artistic|analytical)"
+      ],
+      "debunkAllowed": false,
+      "topics": [],
+      "note": "No evidence for left- or right-brained personality types."
+    },
+    {
+      "id": "mozart-effect",
+      "patterns": [
+        "mozart effect",
+        "(mozart|classical music)\\b.{0,40}(makes?|made|will make) (you|babies|kids|children|people) (smarter|more intelligent|cleverer)"
+      ],
+      "debunkAllowed": false,
+      "topics": [],
+      "note": "Small, short-lived arousal effect at best; no lasting IQ gain."
+    },
+    {
+      "id": "ten-thousand-hours",
+      "patterns": [
+        "\\b(ten|10,?) ?thousand hours",
+        "\\b10,000 hours"
+      ],
+      "debunkAllowed": false,
+      "topics": [],
+      "note": "Practice explains a minority of skill variance; the rule is a misreading."
+    },
+    {
+      "id": "marshmallow-destiny",
+      "patterns": [
+        "marshmallow (test|experiment|study|task)\\b.{0,80}(success|destiny|predicts?|future|life outcomes|sat scores|grades|later in life)",
+        "(kids|children) who (waited|could wait|resisted)\\b.{0,80}(succe|did better|grew up|later in life|higher scores)"
+      ],
+      "debunkAllowed": false,
+      "topics": [],
+      "note": "Predictive power shrinks sharply once family background is controlled."
+    },
+    {
+      "id": "pop-dunning-kruger",
+      "patterns": [
+        "dunning[- ]kruger\\b.{0,80}(stupid|dumb|idiots?|incompetent|fools?)",
+        "(stupid|dumb|incompetent|ignorant) people (think|believe|are sure) they(?:'re| are) (smart|geniuses|brilliant|experts?|the smartest)"
+      ],
+      "debunkAllowed": false,
+      "topics": [],
+      "note": "The pop version ('dumb people think they are smart') misstates the finding, which is partly a statistical artifact."
+    },
+    {
+      "id": "facial-feedback-settled",
+      "patterns": [
+        "facial feedback",
+        "(forc(e|ing)|fak(e|ing)) (a )?smil(e|ing)\\b.{0,50}(makes?|will make|to make) you.{0,20}happ",
+        "pen (in|between) (your|their) (mouth|teeth|lips)"
+      ],
+      "debunkAllowed": false,
+      "topics": [],
+      "note": "Facial feedback is contested after mixed replications; never present it as settled."
+    },
+    {
+      "id": "behavioral-priming-elderly",
+      "patterns": [
+        "(reading|hearing|seeing) (words )?(about|related to) (old age|the elderly|elderly|old people|aging)\\b.{0,60}walk",
+        "walk(ed|ing)? (more )?slowly\\b.{0,60}(elderly|old age|florida|wrinkl)",
+        "(behavio(u)?ral|social) priming"
+      ],
+      "debunkAllowed": false,
+      "topics": [],
+      "note": "Bargh elderly-walking priming failed to replicate."
+    },
+    {
+      "id": "growth-mindset-big-effects",
+      "patterns": [
+        "growth mindset\\b.{0,60}(transforms?|dramatically|massively|boosts?|raises?|skyrocket|huge|doubles?|changes everything)",
+        "(believing|thinking) you can (grow|improve)\\b.{0,40}(transforms?|dramatically|massively|skyrocket|doubles?)"
+      ],
+      "debunkAllowed": false,
+      "topics": [],
+      "note": "Meta-analyses find very small average effects."
+    },
+    {
+      "id": "wansink",
+      "patterns": ["wansink", "bottomless (soup )?bowls?", "cornell food (and|&) brand lab"],
+      "debunkAllowed": false,
+      "topics": [],
+      "note": "Wansink's work was widely retracted; excluded as a policy (backlog draft)."
+    },
+    {
+      "id": "hangry-glucose",
+      "patterns": [
+        "(low )?blood (sugar|glucose)\\b.{0,60}(angry|anger|hangry|irritab|aggress|snap at)",
+        "hangry\\b.{0,60}(blood sugar|glucose)",
+        "(glucose|sugar)\\b.{0,40}(restores?|refuels?|recharges?|tops? up) (your )?(self[- ]control|willpower)"
+      ],
+      "debunkAllowed": false,
+      "topics": [],
+      "note": "The glucose model of self-control and 'hangry = low glucose' do not hold up."
+    },
+    {
+      "id": "google-effect",
+      "patterns": [
+        "google effect",
+        "digital amnesia",
+        "(the internet|google|search engines?|smartphones?) (is|are) (making|rotting|ruining) (us|you|our|your|people)\\b.{0,30}(memor|forget|dumb|stupid|brains?)"
+      ],
+      "debunkAllowed": false,
+      "topics": [],
+      "note": "Sparrow et al. 2011 'Google effect' failed to replicate."
+    },
+    {
+      "id": "hawthorne-effect",
+      "patterns": ["hawthorne (effect|studies|study|experiments?|works)"],
+      "debunkAllowed": false,
+      "topics": [],
+      "note": "The original Hawthorne data do not show the popular effect."
+    },
+    {
+      "id": "kitty-genovese-38-witnesses",
+      "patterns": [
+        "kitty genovese",
+        "genovese",
+        "(thirty[- ]eight|38) (witnesses|neighbors|neighbours|people|bystanders)\\b.{0,40}(watched|did nothing|saw|ignored|heard)"
+      ],
+      "debunkAllowed": false,
+      "topics": [],
+      "note": "The '38 witnesses' story is inaccurate. Do not retell it, even when debunking (crowds-and-helping notes)."
+    },
+    {
+      "id": "seven-38-55-rule",
+      "patterns": [
+        "mehrabian",
+        "\\b(seven|7) ?(percent|per cent|%)\\b.{0,40}\\b(words|verbal|what you say)",
+        "(fifty[- ]five|55) ?(percent|per cent|%)\\b.{0,40}(body language|nonverbal|non-verbal)",
+        "(ninety[- ]three|93) ?(percent|per cent|%) of (all )?communication"
+      ],
+      "debunkAllowed": false,
+      "topics": [],
+      "note": "7-38-55 applies only to ambiguous single-word feelings in a lab task."
+    },
+    {
+      "id": "goldfish-attention-span",
+      "patterns": [
+        "attention spans?\\b.{0,40}goldfish",
+        "goldfish\\b.{0,40}attention spans?",
+        "(eight|8)[- ]second attention spans?"
+      ],
+      "debunkAllowed": false,
+      "topics": [],
+      "note": "The goldfish statistic has no traceable source."
+    },
+    {
+      "id": "crying-detox",
+      "patterns": [
+        "(tears|crying|cry)\\b.{0,40}(flush(es)?|releases?|removes?|gets? rid of|detox(es|ify)?|washes? out)\\b.{0,30}(toxins|stress hormones|cortisol|chemicals)",
+        "toxins?\\b.{0,20}(in|through|via) (your |our )?tears"
+      ],
+      "debunkAllowed": false,
+      "topics": [],
+      "note": "Emotional tears do not measurably flush stress hormones or toxins."
+    },
+    {
+      "id": "psychopaths-dont-yawn",
+      "patterns": [
+        "psychopaths?\\b.{0,40}(don't|do not|rarely|never|can't|cannot|less likely to|won't) (catch |contagiously )?yawn",
+        "yawn\\w*\\b.{0,60}psychopath"
+      ],
+      "debunkAllowed": false,
+      "topics": [],
+      "note": "A small single study turned into a meme; never use (contagious-yawning notes)."
+    },
+    {
+      "id": "broken-windows-policing",
+      "patterns": [
+        "broken windows (policing|theory of crime|crime)",
+        "broken windows\\b.{0,60}(crime|police|policing|arrests?|criminals?)"
+      ],
+      "debunkAllowed": false,
+      "topics": [],
+      "note": "Contested policing angle; leave it out (pushing-your-chair-in notes)."
+    },
+    {
+      "id": "ariely-wertenbroch-2002",
+      "patterns": ["ariely", "wertenbroch", "procrastination,? deadlines,? and performance"],
+      "debunkAllowed": false,
+      "topics": [],
+      "note": "Retracted (Crossref updated-by, doi:10.1111/1467-9280.00441); Ariely-coauthored work is excluded as a policy."
+    },
+    {
+      "id": "opposites-attract",
+      "patterns": ["opposites (really |actually |do )?attract"],
+      "debunkAllowed": true,
+      "topics": ["opposites-attract-myth"],
+      "note": "Similarity predicts attraction; allowed only as a clear debunk on the myth-check topic."
+    },
+    {
+      "id": "couples-converge-in-looks",
+      "patterns": [
+        "(couples|spouses|partners|married people)\\b.{0,60}\\b(start to|grow to|come to|begin to|end up|slowly|gradually) (look(ing)? (more )?(alike|like each other|the same)|resembl)",
+        "(look(ing)? more alike|grow (to look )?alike) (over|with) (time|the years|age)"
+      ],
+      "debunkAllowed": true,
+      "topics": ["couples-look-alike"],
+      "note": "Tea-makorn & Kosinski 2020: couples start similar and do not converge."
+    },
+    {
+      "id": "dunbar-150-hard-limit",
+      "patterns": [
+        "(can only|can't|cannot|can not|never) (have|keep|maintain|handle|manage)\\b.{0,40}(a hundred (and )?fifty|one hundred (and )?fifty|\\b150\\b)",
+        "brains?\\b.{0,40}(limit|limits|cap|caps|max out)\\b.{0,40}(a hundred (and )?fifty|one hundred (and )?fifty|\\b150\\b)",
+        "(hard|strict|fixed|built-in) (limit|cap|maximum) of\\b.{0,20}(fifty|\\b150\\b)"
+      ],
+      "debunkAllowed": true,
+      "topics": ["dunbar-150-friends"],
+      "note": "The 150 estimate has huge uncertainty (Lindenfors 2021). Say 'contested', not 'debunked'."
+    },
+    {
+      "id": "yawning-empathy",
+      "patterns": [
+        "yawn\\w*\\b.{0,60}\\b(sign|proof|measure|test|because) (of )?(your )?(empathy|you care|caring)",
+        "(empathetic|empathic|caring|kind) people\\b.{0,40}(catch|yawn)",
+        "catch(ing|es)? (a )?yawns?\\b.{0,20}(means|shows|proves)\\b.{0,30}(empath|care)"
+      ],
+      "debunkAllowed": true,
+      "topics": ["contagious-yawning"],
+      "note": "Yawn contagion is robust; the empathy link is not established."
+    },
+    {
+      "id": "bystander-nobody-helps",
+      "patterns": [
+        "(nobody|no one|no-one) (helps|will help|ever helps|steps in|intervenes)\\b.{0,40}(crowd|when others|other people|bystanders|people around)",
+        "(in a crowd|when others are around|with bystanders|surrounded by people)\\b.{0,40}(nobody|no one|no-one) (helps|will help|steps in|intervenes)",
+        "the more (people|bystanders|witnesses)\\b.{0,40}less likely (anyone|someone|anybody)"
+      ],
+      "debunkAllowed": true,
+      "topics": ["crowds-and-helping"],
+      "note": "Philpot et al.: someone intervened in about 9 of 10 filmed conflicts."
+    }
+  ]
+}

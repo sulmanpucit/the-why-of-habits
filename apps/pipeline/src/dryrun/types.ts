@@ -22,6 +22,8 @@ export interface DryRunOptions {
   concurrency: number;
   planOverride?: Partial<VariationPlan>;
   reuse?: string;
+  /** Committed citation cache (default data/citation-cache.json); overlaid by <stateDir>/citation-cache.json. */
+  citationCachePath?: string;
 }
 
 export interface AudioStageInput {

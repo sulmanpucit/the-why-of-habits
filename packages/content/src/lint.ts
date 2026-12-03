@@ -1,5 +1,6 @@
 import { BEAT_LIMITS, countWords, findBritishSpellings, splitBeats } from "@pe/core";
-import type { ScriptLlm } from "@pe/core";
+import type { ScriptLlm, Topic } from "@pe/core";
+import { checkDenylist, type Denylist, type DenylistHit } from "./factcheck/denylist";
 import type { ScriptGate } from "./scriptLoop";
 
 export const LINT_LIMITS = { minChars: 600, maxChars: 760, hardMaxChars: 880 } as const;
@@ -102,3 +103,149 @@ export const baseLintGate: ScriptGate = {
     return { status: issues.length ? "rewrite" : "pass", issues };
   },
 };
+
+// ---------------------------------------------------------------------------------------------
+// Plan 02-09: deterministic fact lint (FACT-02, FACT-04, SCRIPT-04; D-12, D-14, D-15).
+// These rules override the LLM checker: they run first and cannot be argued with.
+
+/** Words that make a weak claim honest (D-12). A mixed/single/speculative claim's beat needs one. */
+export const HEDGES = [
+  "one study",
+  "a study",
+  "researchers think",
+  "psychologists think",
+  "may",
+  "might",
+  "can",
+  "one idea",
+  "partly",
+  "suggests",
+  "likely",
+  "seems",
+  "no one has studied",
+] as const;
+
+/** Overclaims that are never allowed in narration (D-12). */
+export const BANNED_PHRASES = [
+  "science proves",
+  "science has proven",
+  "scientifically proven",
+  "scientists proved",
+  "scientists have proven",
+  "it's proven",
+  "studies prove",
+  "research proves",
+  "proven fact",
+  "always works",
+  "never fails",
+  "guaranteed",
+] as const;
+
+/** Phrasing reserved for robust findings. */
+const ROBUST_ONLY = /\b(research|studies|science) (shows?|has shown|have shown|confirms?)\b/i;
+
+/** Pathologizing labels (D-14), in addition to CARE_PATTERN. */
+export const PATHOLOGY_PATTERN =
+  /\b(narcissists?|narcissistic|psychopaths?|psychopathic|sociopaths?|sociopathic|toxic|mentally ill|disorders?|diagnos(?:e|es|ed|is|ing)|symptoms?|red flags?)\b/i;
+
+const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const phraseRe = (list: readonly string[], flags: string) => new RegExp(`\\b(${list.map(escapeRe).join("|")})\\b`, flags);
+const HEDGE_RE = phraseRe(HEDGES, "i");
+const BANNED_RE = phraseRe(BANNED_PHRASES, "gi");
+const YEAR_RE = /\b(1[5-9]\d\d|20\d\d)\b/g;
+const ET_AL_RE = /\bet\.? al\b/i;
+const WEAK_LABELS = new Set(["mixed", "single", "speculative"]);
+
+const straight = (t: string) => t.replace(/[‘’]/g, "'");
+
+/** Family names from "Family, Given; Family, Given" or "A, B, C" author strings (3+ letters only). */
+export function sourceSurnames(authors: string): string[] {
+  let parts: string[];
+  if (authors.includes(";")) {
+    parts = authors.split(";").map((a) => a.split(",")[0] ?? "");
+  } else {
+    const p = authors.split(/,|\band\b|&/);
+    parts = p.length === 2 ? [p[0] ?? ""] : p;
+  }
+  return [...new Set(parts.map((s) => s.trim()).filter((s) => /^\p{Lu}[\p{L}'-]{2,}$/u.test(s)))];
+}
+
+/**
+ * Fact lint for one script against its topic. Issues start with "hedging:", "banned:",
+ * "citation:" or "care:". An empty array means the script is clean.
+ */
+export function lintFact(llm: ScriptLlm, topic: Topic): string[] {
+  const issues: string[] = [];
+  const narr = llm.beats.map((b) => straight(b.narration));
+  const all = narr.join(" ");
+
+  // Hedging bound to each claim's evidence label (FACT-04).
+  llm.claims.forEach((c, k) => {
+    if (!WEAK_LABELS.has(c.evidence)) return;
+    const text = narr[c.beat_index];
+    if (text === undefined) return;
+    const robust = text.match(ROBUST_ONLY);
+    if (robust) {
+      issues.push(
+        `hedging: beat ${c.beat_index} says "${robust[0]}" but claim ${k} is ${c.evidence}; use "one study found" or "psychologists think"`,
+      );
+    } else if (!HEDGE_RE.test(text)) {
+      issues.push(
+        `hedging: beat ${c.beat_index} states a ${c.evidence} claim (claim ${k}) without a hedge; add one such as "one study found", "psychologists think" or "can"`,
+      );
+    }
+  });
+
+  const banned = new Set((all.match(BANNED_RE) ?? []).map((m) => m.toLowerCase()));
+  if (banned.size) issues.push(`banned: remove overclaiming phrasing (${[...banned].join(", ")}); hedge to match the evidence`);
+
+  // Citations: narration may only name what a claim actually cites from the closed source list.
+  const cited = new Set<number>();
+  llm.claims.forEach((c, k) => {
+    if (c.source_index >= topic.sources.length) {
+      issues.push(`citation: claim ${k} cites source ${c.source_index}, but the topic has only ${topic.sources.length} sources`);
+    } else if (c.source_index >= 0) cited.add(c.source_index);
+  });
+  const citedYears = new Set([...cited].map((i) => topic.sources[i]!.year));
+  for (const y of new Set(all.match(YEAR_RE) ?? [])) {
+    if (!citedYears.has(Number(y))) {
+      issues.push(`citation: narration mentions ${y}, which is not the year of a cited source; say "one study" instead`);
+    }
+  }
+  topic.sources.forEach((s, i) => {
+    if (cited.has(i)) return;
+    for (const name of sourceSurnames(s.authors)) {
+      if (new RegExp(`\\b${escapeRe(name)}\\b`, "u").test(all)) {
+        issues.push(`citation: narration names ${name}, but no claim cites source ${i}; cite it or say "one study"`);
+      }
+    }
+  });
+  if (ET_AL_RE.test(all)) issues.push(`citation: do not say "et al" in narration; name at most "a study"`);
+
+  // Pathologizing labels (D-14).
+  const labels = new Set<string>();
+  for (const t of narr) for (const m of t.match(new RegExp(PATHOLOGY_PATTERN.source, "gi")) ?? []) labels.add(m.toLowerCase());
+  if (labels.size) {
+    issues.push(`care: remove pathologizing labels (${[...labels].join(", ")}); describe the behavior as normal, never as a diagnosis`);
+  }
+  return issues;
+}
+
+/** Issue text for a denylist reject, shared with the dry-run lint gate. */
+export function denylistIssue(hit: DenylistHit): string {
+  return `myth: beat ${hit.beatIndex} states the "${hit.entryId}" myth as true; a myth asserted is not rewritable`;
+}
+
+/** Deterministic fact gate: a denylisted myth rejects (not rewritable); lint issues rewrite. */
+export function factLintGate(topic: Topic, denylist: Denylist): ScriptGate {
+  return {
+    name: "lint-fact",
+    exitCode: 10,
+    async check({ llm }) {
+      const rejects = checkDenylist(llm, topic, denylist).filter((h) => h.action === "reject");
+      if (rejects.length) return { status: "reject", issues: rejects.map(denylistIssue) };
+      const issues = lintFact(llm, topic);
+      return { status: issues.length ? "rewrite" : "pass", issues };
+    },
+  };
+}
