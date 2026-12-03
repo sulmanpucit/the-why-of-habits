@@ -3,10 +3,10 @@
   "archetype": "scenario-mechanism-reframe",
   "hookPattern": "contradiction",
   "layout": "center-hero",
-  "palette": "warm-pastel",
-  "accent": "#FFD23F",
+  "accent": "#FF4FD8",
   "pacing": {"beats": 5, "tailMs": 600},
   "loop": false,
-  "sceneShortlist": ["table-chair","phone-desk","kitchen-counter","door-threshold","two-figures-bench","crowd-field"],
+  "beatShortlist": ["object-action","toggle-switch","icon-pulse","crossed-out","kinetic-word","grid-fill","notification-badge","chain-reaction","closing-ring","transform","copy-pair","counter","eye"],
+  "hookBeat": "object-action",
   "musicTrack": "generated"
 }

@@ -1,10 +1,28 @@
 {
   "beats": [
-    {"role":"hook","narration":"Nobody asked you to push your chair in. You did anyway. Why?","scene_type":"table-chair","icon":"Armchair","callout_kind":"none","callout_value":0,"callout_prefix":"","callout_label":"","callout_text":""},
-    {"role":"habit","narration":"Standing up from a table can trigger a tiny routine that runs on autopilot. Your hands often move before you decide anything.","scene_type":"kitchen-counter","icon":"Hand","callout_kind":"none","callout_value":0,"callout_prefix":"","callout_label":"","callout_text":""},
-    {"role":"concept","narration":"No one has studied chairs, but psychologists have studied norms. Tidy places can quietly signal a rule: leave it as you found it.","scene_type":"two-figures-bench","icon":"Users","callout_kind":"pill","callout_value":0,"callout_prefix":"","callout_label":"","callout_text":"Leave it as you found it"},
-    {"role":"evidence","narration":"One study found that people littered less in a clean setting than in a messy one. Another found that visible mess can spread to other small rule breaks.","scene_type":"crowd-field","icon":"Eye","callout_kind":"none","callout_value":0,"callout_prefix":"","callout_label":"","callout_text":""},
-    {"role":"payoff","narration":"Pushing a chair in costs almost nothing, so the cue is easy to follow. It is probably habit plus a quiet nudge from the room, not a verdict on your character.","scene_type":"table-chair","icon":"Brain","callout_kind":"none","callout_value":0,"callout_prefix":"","callout_label":"","callout_text":""}
+    {"role":"hook","narration":"Nobody asked you to push your chair in. You did anyway. Why?","visuals":[
+      {"type":"object-action","subject":"chair-table","subject2":"none","mode":"slide-in","label":"","label2":"","ticks":[],"count":0,"value":0,"flag":false}
+    ]},
+    {"role":"habit","narration":"Standing up from a table can trigger a tiny routine that runs on autopilot. Your hands often move before you decide anything.","visuals":[
+      {"type":"toggle-switch","subject":"none","subject2":"none","mode":"on","label":"AUTOPILOT","label2":"","ticks":[],"count":0,"value":0,"flag":false},
+      {"type":"icon-pulse","subject":"Hand","subject2":"none","mode":"none","label":"","label2":"","ticks":[],"count":0,"value":0,"flag":false}
+    ]},
+    {"role":"concept","narration":"No one has studied chairs, but psychologists have studied norms. Tidy places can quietly signal a rule: leave it as you found it.","visuals":[
+      {"type":"crossed-out","subject":"chair","subject2":"none","mode":"none","label":"Not studied","label2":"","ticks":[],"count":0,"value":0,"flag":false},
+      {"type":"kinetic-word","subject":"none","subject2":"none","mode":"none","label":"rule","label2":"Tidy places","ticks":[],"count":0,"value":0,"flag":false},
+      {"type":"copy-pair","subject":"chair","subject2":"none","mode":"none","label":"","label2":"","ticks":[],"count":0,"value":0,"flag":false}
+    ]},
+    {"role":"evidence","narration":"One study found that people littered less in a clean setting. In a messy one, they littered more. Another found that visible mess can spread to other small rule breaks.","visuals":[
+      {"type":"grid-fill","subject":"Trash2","subject2":"none","mode":"none","label":"Clean setting","label2":"","ticks":[],"count":9,"value":2,"flag":false},
+      {"type":"notification-badge","subject":"Trash2","subject2":"none","mode":"none","label":"","label2":"","ticks":[],"count":7,"value":0,"flag":false},
+      {"type":"chain-reaction","subject":"none","subject2":"none","mode":"none","label":"Mess","label2":"Rule breaks","ticks":[],"count":5,"value":0,"flag":false}
+    ]},
+    {"role":"payoff","narration":"Pushing a chair in costs almost nothing, so the cue is easy to follow. It is probably habit plus a quiet nudge from the room, not a verdict on your character.","visuals":[
+      {"type":"object-action","subject":"chair","subject2":"none","mode":"slide-in","label":"Costs nothing","label2":"","ticks":[],"count":0,"value":0,"flag":false},
+      {"type":"closing-ring","subject":"Check","subject2":"none","mode":"none","label":"","label2":"","ticks":[],"count":0,"value":0,"flag":false},
+      {"type":"transform","subject":"chair","subject2":"Brain","mode":"none","label":"","label2":"","ticks":[],"count":0,"value":0,"flag":false},
+      {"type":"crossed-out","subject":"User","subject2":"none","mode":"none","label":"Not a verdict","label2":"","ticks":[],"count":0,"value":0,"flag":false}
+    ]}
   ],
   "claims": [
     {"text":"Norms about tidiness are studied, though chairs are not.","beat_index":2,"source_index":-1,"evidence":"speculative","hedge_phrase":"No one has studied chairs, but"},

@@ -1,34 +1,58 @@
-import { ScriptSchema, toUsSpelling } from "@pe/core";
-import type { Script, ScriptLlm, Topic, VariationPlan } from "@pe/core";
+import { BeatParamError, ICON_NAMES, ScriptSchema, beatFromLlm, splitBeats, toUsSpelling } from "@pe/core";
+import type { BeatSpec, IconName, LlmVisual, Script, ScriptLlm, Topic, VariationPlan } from "@pe/core";
 
 type Beat = ScriptLlm["beats"][number];
 
-function callout(b: Beat, i: number): Script["scenes"][number]["callout"] {
-  if (i === 0 || b.callout_kind === "none") return undefined;
-  if (b.callout_kind === "count") {
-    const prefix = toUsSpelling(b.callout_prefix).slice(0, 3);
-    const label = toUsSpelling(b.callout_label).slice(0, 32);
-    return {
-      kind: "count",
-      value: Math.max(0, b.callout_value),
-      ...(prefix ? { prefix } : {}),
-      ...(label ? { label } : {}),
-    };
+const usLabels = (v: LlmVisual): LlmVisual => ({
+  ...v,
+  label: toUsSpelling(v.label),
+  label2: toUsSpelling(v.label2),
+  ticks: v.ticks.map(toUsSpelling),
+});
+
+/** Flat LLM visuals -> typed BeatSpecs, one per splitBeats unit. Errors become `[map]` rewrite feedback. */
+function mapVisuals(b: Beat, i: number): BeatSpec[] {
+  const units = splitBeats(b.narration);
+  if (b.visuals.length !== units.length) {
+    throw new Error(
+      `beat ${i} has ${b.visuals.length} visuals but its narration has ${units.length} units; give exactly ${units.length} visuals, one per unit: ${units
+        .map((u, k) => `${k + 1}) "${u}"`)
+        .join(" ")}`,
+    );
   }
-  const text = toUsSpelling(b.callout_text).slice(0, 28);
-  return text ? { kind: "pill", text } : undefined;
+  return b.visuals.map((v, k) => {
+    try {
+      return beatFromLlm(usLabels(v));
+    } catch (err) {
+      if (err instanceof BeatParamError) throw new Error(`beat ${i} visual ${k}: ${err.message}`);
+      throw err;
+    }
+  });
+}
+
+const SCENE_ICONS: ReadonlySet<string> = new Set(ICON_NAMES);
+
+/** Legacy scene icon: the first visual subject the Phase 1 icon scene can draw, else Brain. */
+function sceneIcon(visuals: BeatSpec[]): IconName {
+  for (const v of visuals) {
+    const p = v.params as Record<string, unknown>;
+    for (const key of ["subject", "from", "to"]) {
+      const s = p[key];
+      if (typeof s === "string" && SCENE_ICONS.has(s)) return s as IconName;
+    }
+  }
+  return "Brain";
 }
 
 export function scriptLlmToScript(llm: ScriptLlm, topic: Topic, plan: VariationPlan): Script {
   const scenes = llm.beats.map((b, i) => {
-    const c = callout(b, i);
+    const visuals = mapVisuals(b, i);
     return {
       id: `b${i}-${b.role}`,
       narration: b.narration,
-      icon: b.icon,
-      sceneType: b.scene_type,
+      icon: sceneIcon(visuals),
       role: b.role,
-      ...(c ? { callout: c } : {}),
+      visuals,
     };
   });
   return ScriptSchema.parse({
@@ -36,7 +60,6 @@ export function scriptLlmToScript(llm: ScriptLlm, topic: Topic, plan: VariationP
     title: topic.title,
     seed: plan.seed,
     accent: plan.accent,
-    palette: plan.palette,
     layout: plan.layout,
     loop: plan.loop,
     tailMs: plan.pacing.tailMs,

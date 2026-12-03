@@ -63,8 +63,13 @@ export const HistoryRecordSchema = z.object({
   archetype: z.string(),
   hookPattern: z.string(),
   layout: z.string(),
-  palette: z.string(),
-  sceneTypes: z.array(z.string()),
+  /** Legacy clay fields (pre-neon records). */
+  palette: z.string().optional(),
+  sceneTypes: z.array(z.string()).optional(),
+  /** Neon beat types used, in order (plan 02-11 rotation window). */
+  beatTypes: z.array(z.string()).default([]),
+  /** Neon accent used (plan 02-11 rotation window). */
+  accent: z.string().optional(),
   pacingBeats: z.number().int(),
   loop: z.boolean(),
   musicTrack: z.string(),

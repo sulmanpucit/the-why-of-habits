@@ -1,58 +1,99 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { ScriptLlmSchema, ScriptSchema, VariationPlanSchema } from "@pe/core";
+import { ScriptLlmSchema, ScriptSchema, VariationPlanSchema, WordsFileSchema, countWords, splitBeats, type ScriptLlm } from "@pe/core";
 import { scriptLlmToScript } from "../src/mapScript";
+import { lintScriptBase } from "../src/lint";
 import { topic } from "./helpers";
 
 const root = path.resolve(__dirname, "../../..");
 const llm = ScriptLlmSchema.parse(JSON.parse(readFileSync(path.join(root, "fixtures/dry-run/llm-script.json"), "utf8")));
 const plan = VariationPlanSchema.parse(JSON.parse(readFileSync(path.join(root, "fixtures/dry-run/plan.json"), "utf8")));
+const words = WordsFileSchema.parse(JSON.parse(readFileSync(path.join(root, "fixtures/dry-run/words.json"), "utf8")));
 
-describe("scriptLlmToScript", () => {
-  it("maps fixture to a valid Script", () => {
+type Visual = ScriptLlm["beats"][number]["visuals"][number];
+function withVisual(beat: number, k: number, patch: Partial<Visual>): ScriptLlm {
+  const beats = llm.beats.map((b) => ({ ...b, visuals: b.visuals.map((v) => ({ ...v })) }));
+  beats[beat]!.visuals[k] = { ...beats[beat]!.visuals[k]!, ...patch };
+  return { ...llm, beats };
+}
+
+describe("offline fixture (neon)", () => {
+  it("parses, lints clean, maps to a valid Script and matches words.json token count", () => {
+    expect(lintScriptBase(llm)).toEqual([]);
     const s = scriptLlmToScript(llm, topic, plan);
     expect(ScriptSchema.safeParse(s).success).toBe(true);
+    expect(llm.beats.map((b) => b.role)).toEqual(["hook", "habit", "concept", "evidence", "payoff"]);
+    const tokens = countWords(llm.beats.map((b) => b.narration).join(" "));
+    expect(tokens).toBe(words.words.length);
+  });
+
+  it("uses at least 8 distinct types, opens with the plan hook beat, never repeats a type in a row, and stays in the shortlist", () => {
+    const types = llm.beats.flatMap((b) => b.visuals.map((v) => v.type));
+    expect(new Set(types).size).toBeGreaterThanOrEqual(8);
+    expect(types[0]).toBe(plan.hookBeat);
+    for (let i = 1; i < types.length; i++) expect(types[i]).not.toBe(types[i - 1]);
+    for (const t of types) expect(plan.beatShortlist).toContain(t);
+  });
+});
+
+describe("scriptLlmToScript", () => {
+  it("maps fixture to a valid Script with typed visuals and no palette, sceneType or callout", () => {
+    const s = scriptLlmToScript(llm, topic, plan);
     expect(s.id).toBe(topic.slug);
     expect(s.title).toBe(topic.title);
     expect(s.seed).toBe(plan.seed);
     expect(s.accent).toBe(plan.accent);
-    expect(s.palette).toBe(plan.palette);
     expect(s.layout).toBe(plan.layout);
     expect(s.tailMs).toBe(600);
+    expect(s.palette).toBeUndefined();
     expect(s.scenes.map((x) => x.id)).toEqual(["b0-hook", "b1-habit", "b2-concept", "b3-evidence", "b4-payoff"]);
-    expect(s.scenes[2].callout).toEqual({ kind: "pill", text: "Leave it as you found it".slice(0, 28) });
-    expect(s.scenes[0].callout).toBeUndefined();
-    expect(s.scenes[2].sceneType).toBe("two-figures-bench");
-    expect(s.scenes[2].role).toBe("concept");
+    for (const sc of s.scenes) {
+      expect(sc.callout).toBeUndefined();
+      expect(sc.sceneType).toBeUndefined();
+      expect(sc.visuals).toHaveLength(splitBeats(sc.narration).length);
+    }
+    expect(s.scenes[2]!.role).toBe("concept");
+    expect(s.scenes[0]!.visuals![0]).toEqual({ type: "object-action", params: { subject: "chair-table", action: "slide-in" } });
+    expect(s.scenes[2]!.visuals![1]).toEqual({ type: "kinetic-word", params: { word: "RULE", tag: "Tidy places" } });
   });
 
-  it("maps count callouts, omits empty prefix/label, truncates", () => {
-    const beats = llm.beats.map((b) => ({ ...b }));
-    beats[1] = { ...beats[1], callout_kind: "count", callout_value: 12, callout_prefix: "", callout_label: "" };
-    beats[3] = {
-      ...beats[3],
-      callout_kind: "count",
-      callout_value: 3,
-      callout_prefix: "~$$$$",
-      callout_label: "Favourite behaviour of many neighbours today",
-    };
-    const s = scriptLlmToScript({ ...llm, beats }, topic, plan);
-    expect(s.scenes[1].callout).toEqual({ kind: "count", value: 12 });
-    const c = s.scenes[3].callout as { kind: "count"; prefix?: string; label?: string };
-    expect(c.prefix).toBe("~$$");
-    expect(c.label!.length).toBeLessThanOrEqual(32);
-    expect(c.label!.startsWith("Favorite behavior")).toBe(true);
+  it("derives the scene icon from the first drawable icon subject, else Brain", () => {
+    const s = scriptLlmToScript(llm, topic, plan);
+    expect(s.scenes[1]!.icon).toBe("Hand");
+    expect(s.scenes[0]!.icon).toBe("Brain");
+    expect(s.scenes[3]!.icon).toBe("Brain");
   });
 
-  it("applies US spelling and truncation to pill text, never callout on beat 0", () => {
+  it("throws listing the expected count and the units when visuals are misaligned", () => {
     const beats = llm.beats.map((b) => ({ ...b }));
-    beats[0] = { ...beats[0], callout_kind: "pill", callout_text: "nope" };
-    beats[2] = { ...beats[2], callout_kind: "pill", callout_text: "Favourite colour of every neighbour" };
-    const s = scriptLlmToScript({ ...llm, beats }, topic, plan);
-    expect(s.scenes[0].callout).toBeUndefined();
-    const c = s.scenes[2].callout as { kind: "pill"; text: string };
-    expect(c.text.length).toBeLessThanOrEqual(28);
-    expect(c.text.startsWith("Favorite color")).toBe(true);
+    beats[3] = { ...beats[3]!, visuals: beats[3]!.visuals.slice(0, 2) };
+    const err = (() => {
+      try {
+        scriptLlmToScript({ ...llm, beats }, topic, plan);
+      } catch (e) {
+        return e as Error;
+      }
+    })();
+    expect(err).toBeInstanceOf(Error);
+    expect(err!.message).toContain("beat 3 has 2 visuals");
+    expect(err!.message).toContain("give exactly 3 visuals");
+    expect(err!.message).toContain('"In a messy one, they littered more."');
+  });
+
+  it("throws beat <i> visual <k> with the BeatParamError message on a bad param", () => {
+    expect(() => scriptLlmToScript(withVisual(3, 2, { count: 9 }), topic, plan)).toThrow(/^beat 3 visual 2: chain-reaction: count/);
+    expect(() => scriptLlmToScript(withVisual(4, 2, { subject2: "none" }), topic, plan)).toThrow(/beat 4 visual 2: transform: to \(from subject2\)/);
+  });
+
+  it("applies US spelling to labels, label2 and ticks", () => {
+    const a = scriptLlmToScript(withVisual(2, 0, { label: "Colour" }), topic, plan);
+    expect(a.scenes[2]!.visuals![0]).toEqual({ type: "crossed-out", params: { subject: "chair", label: "Color" } });
+    const b = scriptLlmToScript(
+      withVisual(4, 3, { type: "timeline", subject: "none", ticks: ["Mum", "Today"], label: "Behaviour" }),
+      topic,
+      plan,
+    );
+    expect(b.scenes[4]!.visuals![3]).toEqual({ type: "timeline", params: { ticks: ["Mom", "Today"], marker: "Behavior" } });
   });
 });

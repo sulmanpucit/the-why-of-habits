@@ -11,11 +11,11 @@ const plan: VariationPlan = {
   archetype: "countdown",
   hookPattern: "number",
   layout: "center-hero",
-  palette: "warm-pastel",
-  accent: "#FFD23F",
+  accent: "#FF4FD8",
   pacing: { beats: 6, tailMs: 600 },
   loop: true,
-  sceneShortlist: ["table-chair", "phone-desk", "kitchen-counter", "door-threshold", "two-figures-bench", "crowd-field"],
+  beatShortlist: ["counter", "eye", "kinetic-word", "chain-reaction", "people-group", "grid-fill", "timeline", "toggle-switch"],
+  hookBeat: "counter",
   musicTrack: "generated",
 };
 
@@ -88,7 +88,18 @@ describe("buildScriptPrompt", () => {
     expect(p).toContain("Countdown");
     expect(p).toContain("Number opener");
     expect(p).toContain("exactly 6 beats");
-    expect(p).toContain("table-chair");
+    expect(p).toContain("- counter: a number that grows");
+    expect(p).toContain("- toggle-switch:");
+    expect(p).not.toContain("- object-action:");
+    expect(p).toContain("The first visual of beat 0 must be counter.");
+    expect(p).toContain("Never use the same type twice in a row.");
+    expect(p).toContain("one visual per sentence");
+    expect(p).toContain("sentences of 4-12 words");
+    expect(p).toContain("do not join clauses with commas");
+    expect(p).toContain("chair-table, chair, table, figure, question");
+    expect(p).toContain("label at most 14 characters");
+    expect(p).not.toContain("scene_type");
+    expect(p).not.toContain("callout");
     expect(p).toContain("Loop:");
     expect(p).toContain("600-760");
     expect(p).toContain("science proves");

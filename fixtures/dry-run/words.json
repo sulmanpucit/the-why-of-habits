@@ -301,31 +301,31 @@
     {
       "text": "found",
       "startMs": 22170.541,
-      "endMs": 22449.541
+      "endMs": 22438.416
     },
     {
       "text": "that",
-      "startMs": 22460.708,
-      "endMs": 22594.624
+      "startMs": 22449.541,
+      "endMs": 22572.291
     },
     {
       "text": "people",
-      "startMs": 22605.791,
-      "endMs": 22851.332000000002
+      "startMs": 22583.5,
+      "endMs": 22840.208
     },
     {
       "text": "littered",
-      "startMs": 22862.5,
-      "endMs": 23130.375
+      "startMs": 22851.333,
+      "endMs": 23108.040999999997
     },
     {
       "text": "less",
-      "startMs": 23141.5,
-      "endMs": 23375.875
+      "startMs": 23119.208,
+      "endMs": 23364.749
     },
     {
       "text": "in",
-      "startMs": 23387.041,
+      "startMs": 23375.875,
       "endMs": 23465.166
     },
     {
@@ -336,252 +336,262 @@
     {
       "text": "clean",
       "startMs": 23532.125,
-      "endMs": 23855.791
+      "endMs": 23866.958
     },
     {
       "text": "setting",
-      "startMs": 23866.958,
-      "endMs": 24168.290999999997
+      "startMs": 23878.125,
+      "endMs": 24302.25
     },
     {
-      "text": "than",
-      "startMs": 24179.458,
-      "endMs": 24302.208
-    },
-    {
-      "text": "in",
-      "startMs": 24313.375,
-      "endMs": 24413.833
+      "text": "In",
+      "startMs": 25072.333,
+      "endMs": 25239.749
     },
     {
       "text": "a",
-      "startMs": 24425,
-      "endMs": 24469.625
+      "startMs": 25250.875,
+      "endMs": 25295.5
     },
     {
       "text": "messy",
-      "startMs": 24480.791,
-      "endMs": 24759.791
+      "startMs": 25306.708,
+      "endMs": 25574.583
     },
     {
       "text": "one",
-      "startMs": 24771,
-      "endMs": 25094.666
+      "startMs": 25585.708,
+      "endMs": 25875.874
+    },
+    {
+      "text": "they",
+      "startMs": 25976.333,
+      "endMs": 26076.790999999997
+    },
+    {
+      "text": "littered",
+      "startMs": 26087.958,
+      "endMs": 26400.458
+    },
+    {
+      "text": "more",
+      "startMs": 26411.625,
+      "endMs": 26746.458
     },
     {
       "text": "Another",
-      "startMs": 25864.75,
-      "endMs": 26188.416
+      "startMs": 27516.5,
+      "endMs": 27840.166
     },
     {
       "text": "found",
-      "startMs": 26199.541,
-      "endMs": 26489.707000000002
+      "startMs": 27851.333,
+      "endMs": 28141.499
     },
     {
       "text": "that",
-      "startMs": 26500.875,
-      "endMs": 26634.791
+      "startMs": 28152.666,
+      "endMs": 28286.582000000002
     },
     {
       "text": "visible",
-      "startMs": 26646,
-      "endMs": 26980.833
+      "startMs": 28297.75,
+      "endMs": 28632.583
     },
     {
       "text": "mess",
-      "startMs": 26991.958,
-      "endMs": 27226.333
+      "startMs": 28643.75,
+      "endMs": 28878.125
     },
     {
       "text": "can",
-      "startMs": 27237.5,
-      "endMs": 27382.583
+      "startMs": 28889.291,
+      "endMs": 29034.374
     },
     {
       "text": "spread",
-      "startMs": 27393.75,
-      "endMs": 27706.25
+      "startMs": 29045.541,
+      "endMs": 29358.041
     },
     {
       "text": "to",
-      "startMs": 27717.416,
-      "endMs": 27784.374
+      "startMs": 29369.208,
+      "endMs": 29436.165999999997
     },
     {
       "text": "other",
-      "startMs": 27795.541,
-      "endMs": 27996.416
+      "startMs": 29447.333,
+      "endMs": 29648.208
     },
     {
       "text": "small",
-      "startMs": 28007.583,
-      "endMs": 28364.708
+      "startMs": 29659.375,
+      "endMs": 30016.5
     },
     {
       "text": "rule",
-      "startMs": 28375.875,
-      "endMs": 28599.083
+      "startMs": 30027.666,
+      "endMs": 30250.874
     },
     {
       "text": "breaks",
-      "startMs": 28610.25,
-      "endMs": 29056.666
+      "startMs": 30262.041,
+      "endMs": 30708.457000000002
     },
     {
       "text": "Pushing",
-      "startMs": 29826.791,
-      "endMs": 30128.124
+      "startMs": 31478.583,
+      "endMs": 31779.915999999997
     },
     {
       "text": "a",
-      "startMs": 30139.291,
-      "endMs": 30183.916
+      "startMs": 31791.083,
+      "endMs": 31835.708
     },
     {
       "text": "chair",
-      "startMs": 30195.083,
-      "endMs": 30462.958
+      "startMs": 31846.875,
+      "endMs": 32114.75
     },
     {
       "text": "in",
-      "startMs": 30474.125,
-      "endMs": 30619.208
+      "startMs": 32125.875,
+      "endMs": 32270.958
     },
     {
       "text": "costs",
-      "startMs": 30630.375,
-      "endMs": 30965.208
+      "startMs": 32282.125,
+      "endMs": 32616.958
     },
     {
       "text": "almost",
-      "startMs": 30976.333,
-      "endMs": 31333.458
+      "startMs": 32628.125,
+      "endMs": 32985.25
     },
     {
       "text": "nothing",
-      "startMs": 31344.625,
-      "endMs": 31701.75
+      "startMs": 32996.416,
+      "endMs": 33353.541
     },
     {
       "text": "so",
-      "startMs": 31913.833,
-      "endMs": 31991.958
+      "startMs": 33565.625,
+      "endMs": 33643.75
     },
     {
       "text": "the",
-      "startMs": 32003.125,
-      "endMs": 32092.416
+      "startMs": 33654.916,
+      "endMs": 33744.206999999995
     },
     {
       "text": "cue",
-      "startMs": 32103.583,
-      "endMs": 32360.290999999997
+      "startMs": 33755.375,
+      "endMs": 34012.083
     },
     {
       "text": "is",
-      "startMs": 32371.416,
-      "endMs": 32549.999
+      "startMs": 34023.208,
+      "endMs": 34201.791
     },
     {
       "text": "easy",
-      "startMs": 32561.166,
-      "endMs": 32862.499
+      "startMs": 34212.958,
+      "endMs": 34514.291
     },
     {
       "text": "to",
-      "startMs": 32873.666,
-      "endMs": 32962.956999999995
+      "startMs": 34525.458,
+      "endMs": 34614.748999999996
     },
     {
       "text": "follow",
-      "startMs": 32974.125,
-      "endMs": 33375.916
+      "startMs": 34625.875,
+      "endMs": 35027.666
     },
     {
       "text": "It",
-      "startMs": 34146,
-      "endMs": 34313.416
+      "startMs": 35797.75,
+      "endMs": 35965.166
     },
     {
       "text": "is",
-      "startMs": 34324.541,
-      "endMs": 34424.998999999996
+      "startMs": 35976.333,
+      "endMs": 36076.791
     },
     {
       "text": "probably",
-      "startMs": 34436.166,
-      "endMs": 34804.456999999995
+      "startMs": 36087.958,
+      "endMs": 36456.248999999996
     },
     {
       "text": "habit",
-      "startMs": 34815.625,
-      "endMs": 35105.791
+      "startMs": 36467.416,
+      "endMs": 36757.581999999995
     },
     {
       "text": "plus",
-      "startMs": 35116.958,
-      "endMs": 35317.833
+      "startMs": 36768.75,
+      "endMs": 36969.625
     },
     {
       "text": "a",
-      "startMs": 35329,
-      "endMs": 35373.625
+      "startMs": 36980.791,
+      "endMs": 37025.416
     },
     {
       "text": "quiet",
-      "startMs": 35384.833,
-      "endMs": 35730.833
+      "startMs": 37036.625,
+      "endMs": 37382.625
     },
     {
       "text": "nudge",
-      "startMs": 35741.958,
-      "endMs": 36009.833
+      "startMs": 37393.75,
+      "endMs": 37661.625
     },
     {
       "text": "from",
-      "startMs": 36021,
-      "endMs": 36154.916
+      "startMs": 37672.75,
+      "endMs": 37806.666
     },
     {
       "text": "the",
-      "startMs": 36166.083,
-      "endMs": 36233.041
+      "startMs": 37817.875,
+      "endMs": 37884.833
     },
     {
       "text": "room",
-      "startMs": 36244.208,
-      "endMs": 36534.373999999996
+      "startMs": 37896,
+      "endMs": 38186.166
     },
     {
       "text": "not",
-      "startMs": 36791.083,
-      "endMs": 36947.333
+      "startMs": 38442.875,
+      "endMs": 38599.125
     },
     {
       "text": "a",
-      "startMs": 36958.5,
-      "endMs": 37003.125
+      "startMs": 38610.25,
+      "endMs": 38654.875
     },
     {
       "text": "verdict",
-      "startMs": 37014.291,
-      "endMs": 37393.748999999996
+      "startMs": 38666.083,
+      "endMs": 39045.541
     },
     {
       "text": "on",
-      "startMs": 37404.916,
-      "endMs": 37494.206999999995
+      "startMs": 39056.708,
+      "endMs": 39145.998999999996
     },
     {
       "text": "your",
-      "startMs": 37505.375,
-      "endMs": 37617
+      "startMs": 39157.125,
+      "endMs": 39268.75
     },
     {
       "text": "character",
-      "startMs": 37628.125,
-      "endMs": 38186.166
+      "startMs": 39279.916,
+      "endMs": 39837.956999999995
     }
   ]
 }
