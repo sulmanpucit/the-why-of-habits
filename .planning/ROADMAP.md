@@ -96,7 +96,7 @@ Plans:
 
 - [x] 02-10-PLAN.md — QA gate (10 checks on the final MP4 incl. one beat per sentence and no beat over ~5 s, measureText overflow, neon contrast, loudness), negative fixtures, `qa` command, ffmpeg in CI
 - [x] 02-12-PLAN.md — Adversarial Sonnet checker with deterministic overrides, fail-closed alerting, verified-only sources in descriptions, FACT-01/CLAUDE.md/PROJECT.md rewording (FACT-01/05/06)
-- [ ] 02-16-PLAN.md — Neon beat library 3/3: neon45 (spike reproduction) and neon75 (worst case) fixtures, framemd5 determinism, CI runner gate for the 75 s neon worst case (D-05, scripted verdict)
+- [x] 02-16-PLAN.md — Neon beat library 3/3: neon45 (spike reproduction) and neon75 (worst case) fixtures, framemd5 determinism, CI runner gate for the 75 s neon worst case (D-05, scripted verdict)
 
 **Wave 6** *(blocked on Wave 5 completion)*
 
@@ -138,6 +138,6 @@ Plans:
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation, Render Feasibility & Platform Unblocking | 7/7 | Complete   | 2026-12-02 |
-| 2. Content Engine & Audio (Local Dry Run) | 12/16 | In Progress|  |
+| 2. Content Engine & Audio (Local Dry Run) | 13/16 | In Progress|  |
 | 3. Orchestration & YouTube Publishing | 0/TBD | Not started | - |
 | 4. Hardening & Growth | 0/TBD | Not started | - |

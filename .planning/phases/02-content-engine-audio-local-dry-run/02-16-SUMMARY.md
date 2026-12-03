@@ -102,3 +102,7 @@ None.
 ## Self-Check: PASSED
 - All created files exist. Commits ff06403, c642f41, 4cc1a8f and 9de5ebb are on worktree-agent-a7886748fe7e71a7a.
 - out/neon45.mp4, out/neon75.mp4, both stills directories and out/bench-p2 exist.
+
+
+## Resolution (orchestrator, 2026-12-03)
+The lean fallback was superseded. The root cause was the background grid, and debug commits ad6f64a and 6e672a1 fix it. Full glow is restored. The final runner gate passed: `D-05 gate: PASS (quality=full, run 47167148599)`. neon75 rendered in 159.8 s at concurrency 2 with 23 % peak memory, and neon45 framemd5Equal=true.
