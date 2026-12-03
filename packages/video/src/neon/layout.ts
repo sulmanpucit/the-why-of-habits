@@ -14,5 +14,11 @@ export const OVER = 10;
 /** Beat 0 starts this many frames before frame 0, so frame 0 already shows a partly drawn hook. */
 export const PREROLL = 8;
 
+/**
+ * Extra lead for beat 0's drawing only (its BeatFrame motion is unaffected): at frame 0 the hook
+ * content is PREROLL + HOOK_LEAD frames in, so the draw-on (15 frames plus stagger) is complete.
+ */
+export const HOOK_LEAD = 16;
+
 /** Ground line used by grounded subjects (chairs, tables, figures, dominoes). */
 export const FLOOR = 790;

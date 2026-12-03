@@ -6,7 +6,7 @@ import { NEON_FONT } from "../fonts";
 import { BEAT_COMPONENTS } from "../beats";
 import { Background } from "./Background";
 import { BeatFrame } from "./BeatFrame";
-import { OVER, PREROLL } from "./layout";
+import { HOOK_LEAD, OVER, PREROLL } from "./layout";
 import { LUCIDE_DRAW_CSS, type BeatProps } from "./prims";
 
 /** The video's main neon accent; a non-neon (legacy) accent falls back to NEON.accent. */
@@ -46,14 +46,17 @@ export const NeonShort: React.FC<VideoProps> = (props) => {
         return (
           <Sequence key={beat.id} from={from} durationInFrames={last ? dur : dur + OVER} layout="none">
             <BeatFrame index={i} dur={dur} seed={props.seed} layout={layout} last={last}>
-              <C
-                spec={beat.visual}
-                seed={props.seed}
-                index={i}
-                durationInFrames={dur}
-                accent={swap ? other : main}
-                accent2={swap ? main : other}
-              />
+              {/* Beat 0's drawing runs HOOK_LEAD frames ahead so frame 0 shows the finished hook visual. */}
+              <Sequence from={i === 0 ? -HOOK_LEAD : 0} layout="none">
+                <C
+                  spec={beat.visual}
+                  seed={props.seed}
+                  index={i}
+                  durationInFrames={i === 0 ? dur + HOOK_LEAD : dur}
+                  accent={swap ? other : main}
+                  accent2={swap ? main : other}
+                />
+              </Sequence>
             </BeatFrame>
           </Sequence>
         );
