@@ -5,14 +5,14 @@
       {"type":"crossed-out","subject":"Handshake","subject2":"none","mode":"none","label":"Not manners","label2":"","ticks":[],"count":0,"value":0,"flag":false},
       {"type":"closing-ring","subject":"Brain","subject2":"none","mode":"none","label":"","label2":"","ticks":[],"count":0,"value":0,"flag":false}
     ]},
-    {"role":"habit","narration":"First, it's a habit. After hundreds of repeats, standing up can trigger the whole routine.","visuals":[
+    {"role":"habit","narration":"First, it's a habit. After hundreds of repeats, standing up can start the routine.","visuals":[
       {"type":"toggle-switch","subject":"none","subject2":"none","mode":"on","label":"AUTOPILOT","label2":"","ticks":[],"count":0,"value":0,"flag":false},
       {"type":"counter","subject":"none","subject2":"none","mode":"none","label":"repeats","label2":"","ticks":[],"count":0,"value":300,"flag":false}
     ]},
-    {"role":"concept","narration":"Second, we learned it as kids. Small rules about shared spaces tend to stick. Tidy places can quietly signal a rule to leave things neat.","visuals":[
+    {"role":"concept","narration":"Second, we learned it as kids. Small rules about shared spaces tend to stick. Tidy places can quietly signal a rule.","visuals":[
       {"type":"copy-pair","subject":"chair","subject2":"none","mode":"none","label":"","label2":"","ticks":[],"count":0,"value":0,"flag":false},
-      {"type":"kinetic-word","subject":"none","subject2":"none","mode":"none","label":"RULE","label2":"Tidy places","ticks":[],"count":0,"value":0,"flag":false},
-      {"type":"eye","subject":"none","subject2":"none","mode":"watch","label":"Tidy room","label2":"","ticks":[],"count":0,"value":0,"flag":false}
+      {"type":"eye","subject":"none","subject2":"none","mode":"watch","label":"Shared space","label2":"","ticks":[],"count":0,"value":0,"flag":false},
+      {"type":"kinetic-word","subject":"none","subject2":"none","mode":"none","label":"RULE","label2":"Tidy places","ticks":[],"count":0,"value":0,"flag":false}
     ]},
     {"role":"evidence","narration":"No one has studied chairs, but one study found something close. People littered less in a clean setting than in a messy one. But here's the strange part. Psychologists think a chair left out can feel like an unfinished task. And unfinished tasks tend to nag at us.","visuals":[
       {"type":"crossed-out","subject":"chair","subject2":"none","mode":"none","label":"Not studied","label2":"","ticks":[],"count":0,"value":0,"flag":false},

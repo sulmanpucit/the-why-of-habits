@@ -6,7 +6,11 @@ import { sentences } from "./hookCheck";
 import type { ScriptGate } from "./scriptLoop";
 import { normalizeWords, sameWords, spokenTitle } from "./spokenTitle";
 
-export const LINT_LIMITS = { minChars: 600, maxChars: 760, hardMaxChars: 880 } as const;
+/**
+ * maxLastUnitWords: a beat's last sentence also carries the scene-boundary pause, which QA counts
+ * toward the 5.5 s beat cap (plan 02-10 risk), so it is held to about 3.5 s of speech.
+ */
+export const LINT_LIMITS = { minChars: 600, maxChars: 760, hardMaxChars: 880, maxLastUnitWords: 10 } as const;
 
 export const CARE_PATTERN =
   /\b(diagnos\w*|disorders?|ADHD|autis\w*|clinical depression|PTSD|OCD|bipolar|narcissis\w*|psychopath\w*|sociopath\w*|mental illness|therapy|therapist|you should|you need to|seek help|cure[sd]?|treatments?)\b/i;
@@ -23,11 +27,19 @@ export function lintBeats(llm: ScriptLlm): string[] {
   const issues: string[] = [];
   let prev: { type: string; where: string } | undefined;
   llm.beats.forEach((b, i) => {
-    for (const u of splitBeats(b.narration)) {
+    const units = splitBeats(b.narration);
+    for (const u of units) {
       const n = countWords(u);
       if (n > BEAT_LIMITS.maxUnitWords) {
         issues.push(`beats: beat ${i} unit "${u}" has ${n} words (max ${BEAT_LIMITS.maxUnitWords}); split it into shorter sentences`);
       }
+    }
+    const lastUnit = units[units.length - 1];
+    const lastN = lastUnit ? countWords(lastUnit) : 0;
+    if (lastUnit && lastN > LINT_LIMITS.maxLastUnitWords && lastN <= BEAT_LIMITS.maxUnitWords) {
+      issues.push(
+        `beats: the last sentence of beat ${i} "${lastUnit}" has ${lastN} words (max ${LINT_LIMITS.maxLastUnitWords}, the pause before the next beat counts toward its time); shorten it or move a shorter sentence last`,
+      );
     }
     b.visuals.forEach((v, k) => {
       const where = `beat ${i} visual ${k}`;

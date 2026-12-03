@@ -88,10 +88,18 @@ describe("lintScriptBase", () => {
   });
 
   it("flags the same beat type twice in a row, across beat boundaries too", () => {
-    // The fixture hook ends on an eye visual (plan 02-10 split the hook into two units).
-    const issues = lintBeats(withVisual(1, 0, { type: "eye", subject: "none", mode: "blink", label: "" }));
-    expect(issues.some((i) => i.includes("beat 0 visual 1 and beat 1 visual 0 are both eye"))).toBe(true);
-    expect(lintBeats(withVisual(3, 1, { type: "grid-fill" })).some((i) => i.includes("both grid-fill"))).toBe(true);
+    // The D-17 fixture hook ends on a closing-ring visual (title, twist, open loop).
+    const issues = lintBeats(withVisual(1, 0, { type: "closing-ring", subject: "Brain", mode: "none", label: "" }));
+    expect(issues.some((i) => i.includes("beat 0 visual 2 and beat 1 visual 0 are both closing-ring"))).toBe(true);
+    expect(lintBeats(withVisual(3, 2, { type: "grid-fill" })).some((i) => i.includes("both grid-fill"))).toBe(true);
+  });
+
+  it("caps the last sentence of each beat at 10 words (the scene-boundary pause counts toward 5.5 s)", () => {
+    const long = "After hundreds and hundreds of repeats, standing up can start the routine.";
+    const issues = lintBeats(withNarration(1, `First, it's a habit. ${long}`));
+    expect(issues.some((i) => i.startsWith("beats:") && i.includes("last sentence of beat 1") && i.includes("12 words"))).toBe(true);
+    // The same sentence mid-beat is fine.
+    expect(lintBeats(withNarration(1, `${long} First, it's a habit.`)).some((i) => i.includes("last sentence"))).toBe(false);
   });
 
   it.each(["Proof", "evidence", "Science says", "It proves"])("flags an on-screen evidence claim: %s", (label) => {
