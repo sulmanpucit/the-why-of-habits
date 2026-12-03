@@ -3,7 +3,7 @@ import { z } from "zod";
 import type { VariationPlan } from "@pe/core";
 import { topic } from "./helpers";
 import { AnthropicLlmClient, LlmUnusableError } from "../src/llm";
-import { buildScriptPrompt } from "../src/prompts";
+import { SCRIPT_SYSTEM, buildScriptPrompt } from "../src/prompts";
 import { FACTCHECK_MODEL, SCRIPT_MODEL } from "../src/models";
 
 const plan: VariationPlan = {
@@ -86,7 +86,7 @@ describe("buildScriptPrompt", () => {
     expect(p).toContain("<sources>");
     expect(p).toContain("[0] Keizer, Lindenberg, Steg (2008). The spreading of disorder. Science.");
     expect(p).toContain("Countdown");
-    expect(p).toContain("Number opener");
+    expect(p).toContain("Number twist");
     expect(p).toContain("exactly 6 beats");
     expect(p).toContain("- counter: a number that grows");
     expect(p).toContain("- toggle-switch:");
@@ -105,10 +105,35 @@ describe("buildScriptPrompt", () => {
     expect(p).toContain("science proves");
     expect(p).not.toContain("Fix these issues");
   });
-  it("omits loop line when false and adds feedback", () => {
+  it("always asks for a loop ending (D-17) and adds feedback", () => {
     const p = buildScriptPrompt(topic, { ...plan, loop: false }, ["[lint] length: 900 chars"]);
-    expect(p).not.toContain("Loop:");
+    expect(p).toMatch(/^Loop: /m);
     expect(p).toContain("Fix these issues");
     expect(p).toContain("- [lint] length: 900 chars");
+  });
+
+  it("states the D-17 four-part structure, timings, bans and the literal opening sentence", () => {
+    const p = buildScriptPrompt(topic, plan, []);
+    expect(p).toContain('Opening sentence, word for word: "Why do people push their chair in when they leave?"');
+    for (const s of ["0-2 s", "2-5 s", "5-35 s", "35-45 s"]) expect(p).toContain(s);
+    expect(p).toMatch(/twist/i);
+    expect(p).toMatch(/must not answer the question/i);
+    expect(p).toContain("2-3");
+    expect(p).toContain("But here's the strange part");
+    expect(p).toMatch(/re-hook/i);
+    expect(p).toMatch(/flows? back into the opening question/i);
+    expect(p).toContain('no "in this video"');
+    expect(p).toContain(`no "let's dive in"`);
+    expect(p).toMatch(/no intro/i);
+    expect(p).toMatch(/first word/i);
+    // Digits in a title are spoken as words in the literal opening sentence.
+    const t150 = buildScriptPrompt({ ...topic, title: "Why do people say we can only have 150 friends?" }, plan, []);
+    expect(t150).toContain('"Why do people say we can only have one hundred fifty friends?"');
+  });
+
+  it("the system prompt states the fixed four-part structure and its bans", () => {
+    for (const s of ["0-2 s", "2-5 s", "5-35 s", "35-45 s", "in this video", "let's dive in"]) expect(SCRIPT_SYSTEM).toContain(s);
+    expect(SCRIPT_SYSTEM).toMatch(/title question/i);
+    expect(SCRIPT_SYSTEM).not.toMatch(/Deliver the hook in the first sentence/);
   });
 });

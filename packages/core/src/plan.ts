@@ -24,7 +24,11 @@ export const ARCHETYPES = [
   "scenario-mechanism-reframe",
   "countdown",
 ] as const;
-export const HOOK_PATTERNS = ["contradiction", "question", "scenario", "nobody-tells-you", "number", "confession"] as const;
+/**
+ * Twist-line patterns (VAR-03). Under D-17 the title question always opens the video, so the
+ * pattern shapes sentence 2 only and "question" is not one of them.
+ */
+export const HOOK_PATTERNS = ["contradiction", "scenario", "nobody-tells-you", "number", "confession"] as const;
 /** Neon transition grammar (plan 02-15): center-hero zoom-in, left-third slide from left, right-third slide from right, high-angle rise from below. */
 export const LAYOUTS = ["center-hero", "left-third", "right-third", "high-angle"] as const;
 /** @deprecated clay, superseded by neon beats (D-01 revised) */
@@ -55,6 +59,7 @@ export const VariationPlanSchema = z
       beats: z.number().int().min(5).max(7),
       tailMs: z.number().int().min(0).max(1200),
     }),
+    /** Always true since D-17 (every video loops); kept boolean so older plan artifacts parse. */
     loop: z.boolean(),
     /** Beat types the writer may use this video (D-03). */
     beatShortlist: z.array(z.enum(BEAT_TYPES)).min(8).max(16),
@@ -76,11 +81,11 @@ export type VariationPlan = z.infer<typeof VariationPlanSchema>;
 export const DEFAULT_PLAN: VariationPlan = {
   seed: "default",
   archetype: "scenario-mechanism-reframe",
-  hookPattern: "question",
+  hookPattern: "contradiction",
   layout: "center-hero",
   accent: NEON.accent,
-  pacing: { beats: 6, tailMs: 600 },
-  loop: false,
+  pacing: { beats: 6, tailMs: 0 },
+  loop: true,
   beatShortlist: [...BEAT_TYPES],
   hookBeat: "object-action",
   musicTrack: "generated",

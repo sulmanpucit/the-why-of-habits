@@ -3,9 +3,9 @@
   "myth_stance": "asserts",
   "hook_paid_off": true,
   "claims": [
-    {"claim_index":0,"supported":true,"label":"speculative","justification":"Framed as adjacent research on norms, not chair studies."},
+    {"claim_index":0,"supported":true,"label":"speculative","justification":"Hedged as an idea psychologists hold; no study of chairs exists."},
     {"claim_index":1,"supported":true,"label":"robust","justification":"Field experiments on littering in clean versus messy settings."},
-    {"claim_index":2,"supported":true,"label":"mixed","justification":"Disorder spreading was found, with smaller effects on replication."}
+    {"claim_index":2,"supported":true,"label":"mixed","justification":"Order and disorder acting as norm cues was found, with smaller effects on replication."}
   ],
   "issues": []
 }

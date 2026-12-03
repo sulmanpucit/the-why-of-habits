@@ -4,594 +4,649 @@
   "rate": "+12%",
   "words": [
     {
-      "text": "Nobody",
-      "startMs": 100,
-      "endMs": 557.5830000000001
-    },
-    {
-      "text": "asked",
-      "startMs": 568.75,
-      "endMs": 847.75
-    },
-    {
-      "text": "you",
-      "startMs": 858.916,
-      "endMs": 948.2070000000001
-    },
-    {
-      "text": "to",
-      "startMs": 959.375,
-      "endMs": 1059.833
-    },
-    {
-      "text": "push",
-      "startMs": 1071,
-      "endMs": 1294.208
-    },
-    {
-      "text": "your",
-      "startMs": 1305.375,
-      "endMs": 1439.291
-    },
-    {
-      "text": "chair",
-      "startMs": 1450.458,
-      "endMs": 1740.624
-    },
-    {
-      "text": "in",
-      "startMs": 1751.791,
-      "endMs": 2064.291
-    },
-    {
-      "text": "You",
-      "startMs": 2829,
-      "endMs": 2985.25
-    },
-    {
-      "text": "did",
-      "startMs": 2996.416,
-      "endMs": 3141.4990000000003
-    },
-    {
-      "text": "anyway",
-      "startMs": 3152.666,
-      "endMs": 3610.2490000000003
-    },
-    {
       "text": "Why",
-      "startMs": 4380.375,
-      "endMs": 4893.75
+      "startMs": 100,
+      "endMs": 345.541
     },
     {
-      "text": "Standing",
-      "startMs": 5663.833,
-      "endMs": 6132.583
-    },
-    {
-      "text": "up",
-      "startMs": 6143.75,
-      "endMs": 6255.375
-    },
-    {
-      "text": "from",
-      "startMs": 6266.5,
-      "endMs": 6400.416
-    },
-    {
-      "text": "a",
-      "startMs": 6411.625,
-      "endMs": 6456.25
-    },
-    {
-      "text": "table",
-      "startMs": 6467.416,
-      "endMs": 6791.082
-    },
-    {
-      "text": "can",
-      "startMs": 6802.25,
-      "endMs": 6947.333
-    },
-    {
-      "text": "trigger",
-      "startMs": 6958.5,
-      "endMs": 7248.666
-    },
-    {
-      "text": "a",
-      "startMs": 7259.833,
-      "endMs": 7337.958
-    },
-    {
-      "text": "tiny",
-      "startMs": 7349.125,
-      "endMs": 7661.625
-    },
-    {
-      "text": "routine",
-      "startMs": 7672.75,
-      "endMs": 8074.541
-    },
-    {
-      "text": "that",
-      "startMs": 8085.708,
-      "endMs": 8286.582999999999
-    },
-    {
-      "text": "runs",
-      "startMs": 8297.75,
-      "endMs": 8532.125
-    },
-    {
-      "text": "on",
-      "startMs": 8543.291,
-      "endMs": 8688.374
-    },
-    {
-      "text": "autopilot",
-      "startMs": 8699.541,
-      "endMs": 9458.456999999999
-    },
-    {
-      "text": "Your",
-      "startMs": 10228.583,
-      "endMs": 10418.333
-    },
-    {
-      "text": "hands",
-      "startMs": 10429.458,
-      "endMs": 10730.791000000001
-    },
-    {
-      "text": "often",
-      "startMs": 10741.958,
-      "endMs": 11032.124
-    },
-    {
-      "text": "move",
-      "startMs": 11043.291,
-      "endMs": 11288.831999999999
-    },
-    {
-      "text": "before",
-      "startMs": 11300,
-      "endMs": 11534.375
-    },
-    {
-      "text": "you",
-      "startMs": 11545.541,
-      "endMs": 11657.166
-    },
-    {
-      "text": "decide",
-      "startMs": 11668.291,
-      "endMs": 12092.416
-    },
-    {
-      "text": "anything",
-      "startMs": 12103.583,
-      "endMs": 12538.833
-    },
-    {
-      "text": "No",
-      "startMs": 13308.916,
-      "endMs": 13543.291
-    },
-    {
-      "text": "one",
-      "startMs": 13554.458,
-      "endMs": 13744.208
-    },
-    {
-      "text": "has",
-      "startMs": 13755.375,
-      "endMs": 13922.791
-    },
-    {
-      "text": "studied",
-      "startMs": 13933.916,
-      "endMs": 14246.416
-    },
-    {
-      "text": "chairs",
-      "startMs": 14257.583,
-      "endMs": 14737.499
-    },
-    {
-      "text": "but",
-      "startMs": 14882.583,
-      "endMs": 14994.208
-    },
-    {
-      "text": "psychologists",
-      "startMs": 15005.375,
-      "endMs": 15719.666
-    },
-    {
-      "text": "have",
-      "startMs": 15730.791,
-      "endMs": 15842.416
-    },
-    {
-      "text": "studied",
-      "startMs": 15853.583,
-      "endMs": 16177.249
-    },
-    {
-      "text": "norms",
-      "startMs": 16188.375,
-      "endMs": 16712.916
-    },
-    {
-      "text": "Tidy",
-      "startMs": 17483.041,
-      "endMs": 17817.874
-    },
-    {
-      "text": "places",
-      "startMs": 17829,
-      "endMs": 18197.291
-    },
-    {
-      "text": "can",
-      "startMs": 18208.5,
-      "endMs": 18353.583
-    },
-    {
-      "text": "quietly",
-      "startMs": 18364.75,
-      "endMs": 18788.875
-    },
-    {
-      "text": "signal",
-      "startMs": 18800,
-      "endMs": 19157.125
-    },
-    {
-      "text": "a",
-      "startMs": 19168.291,
-      "endMs": 19212.916
-    },
-    {
-      "text": "rule",
-      "startMs": 19224.125,
-      "endMs": 19503.125
-    },
-    {
-      "text": "leave",
-      "startMs": 19759.833,
-      "endMs": 19983.040999999997
-    },
-    {
-      "text": "it",
-      "startMs": 19994.208,
-      "endMs": 20083.499
-    },
-    {
-      "text": "as",
-      "startMs": 20094.625,
-      "endMs": 20172.75
-    },
-    {
-      "text": "you",
-      "startMs": 20183.916,
-      "endMs": 20273.207000000002
-    },
-    {
-      "text": "found",
-      "startMs": 20284.375,
-      "endMs": 20619.208
-    },
-    {
-      "text": "it",
-      "startMs": 20630.375,
-      "endMs": 20831.25
-    },
-    {
-      "text": "One",
-      "startMs": 21601.333,
-      "endMs": 21902.665999999997
-    },
-    {
-      "text": "study",
-      "startMs": 21913.833,
-      "endMs": 22159.374
-    },
-    {
-      "text": "found",
-      "startMs": 22170.541,
-      "endMs": 22438.416
-    },
-    {
-      "text": "that",
-      "startMs": 22449.541,
-      "endMs": 22572.291
+      "text": "do",
+      "startMs": 356.708,
+      "endMs": 468.333
     },
     {
       "text": "people",
-      "startMs": 22583.5,
-      "endMs": 22840.208
+      "startMs": 479.458,
+      "endMs": 747.3330000000001
     },
     {
-      "text": "littered",
-      "startMs": 22851.333,
-      "endMs": 23108.040999999997
+      "text": "push",
+      "startMs": 758.5,
+      "endMs": 970.5409999999999
     },
     {
-      "text": "less",
-      "startMs": 23119.208,
-      "endMs": 23364.749
-    },
-    {
-      "text": "in",
-      "startMs": 23375.875,
-      "endMs": 23465.166
-    },
-    {
-      "text": "a",
-      "startMs": 23476.333,
-      "endMs": 23520.958
-    },
-    {
-      "text": "clean",
-      "startMs": 23532.125,
-      "endMs": 23866.958
-    },
-    {
-      "text": "setting",
-      "startMs": 23878.125,
-      "endMs": 24302.25
-    },
-    {
-      "text": "In",
-      "startMs": 25072.333,
-      "endMs": 25239.749
-    },
-    {
-      "text": "a",
-      "startMs": 25250.875,
-      "endMs": 25295.5
-    },
-    {
-      "text": "messy",
-      "startMs": 25306.708,
-      "endMs": 25574.583
-    },
-    {
-      "text": "one",
-      "startMs": 25585.708,
-      "endMs": 25875.874
-    },
-    {
-      "text": "they",
-      "startMs": 25976.333,
-      "endMs": 26076.790999999997
-    },
-    {
-      "text": "littered",
-      "startMs": 26087.958,
-      "endMs": 26400.458
-    },
-    {
-      "text": "more",
-      "startMs": 26411.625,
-      "endMs": 26746.458
-    },
-    {
-      "text": "Another",
-      "startMs": 27516.5,
-      "endMs": 27840.166
-    },
-    {
-      "text": "found",
-      "startMs": 27851.333,
-      "endMs": 28141.499
-    },
-    {
-      "text": "that",
-      "startMs": 28152.666,
-      "endMs": 28286.582000000002
-    },
-    {
-      "text": "visible",
-      "startMs": 28297.75,
-      "endMs": 28632.583
-    },
-    {
-      "text": "mess",
-      "startMs": 28643.75,
-      "endMs": 28878.125
-    },
-    {
-      "text": "can",
-      "startMs": 28889.291,
-      "endMs": 29034.374
-    },
-    {
-      "text": "spread",
-      "startMs": 29045.541,
-      "endMs": 29358.041
-    },
-    {
-      "text": "to",
-      "startMs": 29369.208,
-      "endMs": 29436.165999999997
-    },
-    {
-      "text": "other",
-      "startMs": 29447.333,
-      "endMs": 29648.208
-    },
-    {
-      "text": "small",
-      "startMs": 29659.375,
-      "endMs": 30016.5
-    },
-    {
-      "text": "rule",
-      "startMs": 30027.666,
-      "endMs": 30250.874
-    },
-    {
-      "text": "breaks",
-      "startMs": 30262.041,
-      "endMs": 30708.457000000002
-    },
-    {
-      "text": "Pushing",
-      "startMs": 31478.583,
-      "endMs": 31779.915999999997
-    },
-    {
-      "text": "a",
-      "startMs": 31791.083,
-      "endMs": 31835.708
+      "text": "their",
+      "startMs": 981.708,
+      "endMs": 1104.458
     },
     {
       "text": "chair",
-      "startMs": 31846.875,
-      "endMs": 32114.75
+      "startMs": 1115.625,
+      "endMs": 1361.166
     },
     {
       "text": "in",
-      "startMs": 32125.875,
-      "endMs": 32270.958
+      "startMs": 1372.333,
+      "endMs": 1517.4160000000002
     },
     {
-      "text": "costs",
-      "startMs": 32282.125,
-      "endMs": 32616.958
+      "text": "when",
+      "startMs": 1528.583,
+      "endMs": 1673.6660000000002
     },
     {
-      "text": "almost",
-      "startMs": 32628.125,
-      "endMs": 32985.25
+      "text": "they",
+      "startMs": 1684.833,
+      "endMs": 1796.458
     },
     {
-      "text": "nothing",
-      "startMs": 32996.416,
-      "endMs": 33353.541
+      "text": "leave",
+      "startMs": 1807.583,
+      "endMs": 2332.1240000000003
     },
     {
-      "text": "so",
-      "startMs": 33565.625,
-      "endMs": 33643.75
+      "text": "It's",
+      "startMs": 3096.875,
+      "endMs": 3308.916
+    },
+    {
+      "text": "not",
+      "startMs": 3320.083,
+      "endMs": 3509.833
+    },
+    {
+      "text": "just",
+      "startMs": 3521,
+      "endMs": 3721.875
+    },
+    {
+      "text": "manners",
+      "startMs": 3733.041,
+      "endMs": 4179.457
+    },
+    {
+      "text": "Your",
+      "startMs": 4949.541,
+      "endMs": 5139.291
+    },
+    {
+      "text": "brain",
+      "startMs": 5150.458,
+      "endMs": 5474.124
+    },
+    {
+      "text": "is",
+      "startMs": 5485.25,
+      "endMs": 5596.875
+    },
+    {
+      "text": "quietly",
+      "startMs": 5608.041,
+      "endMs": 6043.291
+    },
+    {
+      "text": "closing",
+      "startMs": 6054.458,
+      "endMs": 6445.083
+    },
+    {
+      "text": "a",
+      "startMs": 6456.25,
+      "endMs": 6478.5829
+    },
+    {
+      "text": "loop",
+      "startMs": 6489.75,
+      "endMs": 6846.875
+    },
+    {
+      "text": "First",
+      "startMs": 7616.958,
+      "endMs": 8108.040999999999
+    },
+    {
+      "text": "it's",
+      "startMs": 8308.916,
+      "endMs": 8431.666
+    },
+    {
+      "text": "a",
+      "startMs": 8442.875,
+      "endMs": 8498.666
+    },
+    {
+      "text": "habit",
+      "startMs": 8509.833,
+      "endMs": 8967.416000000001
+    },
+    {
+      "text": "After",
+      "startMs": 9737.5,
+      "endMs": 10016.5
+    },
+    {
+      "text": "hundreds",
+      "startMs": 10027.666,
+      "endMs": 10373.666
+    },
+    {
+      "text": "of",
+      "startMs": 10384.833,
+      "endMs": 10462.958
+    },
+    {
+      "text": "repeats",
+      "startMs": 10474.125,
+      "endMs": 10942.875
+    },
+    {
+      "text": "standing",
+      "startMs": 11087.958,
+      "endMs": 11489.749
+    },
+    {
+      "text": "up",
+      "startMs": 11500.875,
+      "endMs": 11612.5
+    },
+    {
+      "text": "can",
+      "startMs": 11623.666,
+      "endMs": 11746.416
+    },
+    {
+      "text": "start",
+      "startMs": 11757.583,
+      "endMs": 12058.916000000001
     },
     {
       "text": "the",
-      "startMs": 33654.916,
-      "endMs": 33744.206999999995
+      "startMs": 12070.083,
+      "endMs": 12137.041000000001
     },
     {
-      "text": "cue",
+      "text": "routine",
+      "startMs": 12148.208,
+      "endMs": 12706.249
+    },
+    {
+      "text": "Second",
+      "startMs": 13476.333,
+      "endMs": 13978.583
+    },
+    {
+      "text": "we",
+      "startMs": 14123.666,
+      "endMs": 14235.291
+    },
+    {
+      "text": "learned",
+      "startMs": 14246.416,
+      "endMs": 14558.916
+    },
+    {
+      "text": "it",
+      "startMs": 14570.083,
+      "endMs": 14670.541000000001
+    },
+    {
+      "text": "as",
+      "startMs": 14681.708,
+      "endMs": 14782.166000000001
+    },
+    {
+      "text": "kids",
+      "startMs": 14793.291,
+      "endMs": 15317.831999999999
+    },
+    {
+      "text": "Small",
+      "startMs": 16087.958,
+      "endMs": 16523.208
+    },
+    {
+      "text": "rules",
+      "startMs": 16534.375,
+      "endMs": 16846.875
+    },
+    {
+      "text": "about",
+      "startMs": 16858.041,
+      "endMs": 17125.916
+    },
+    {
+      "text": "shared",
+      "startMs": 17137.041,
+      "endMs": 17427.207000000002
+    },
+    {
+      "text": "spaces",
+      "startMs": 17438.375,
+      "endMs": 17829
+    },
+    {
+      "text": "tend",
+      "startMs": 17840.166,
+      "endMs": 18063.374
+    },
+    {
+      "text": "to",
+      "startMs": 18074.541,
+      "endMs": 18141.499
+    },
+    {
+      "text": "stick",
+      "startMs": 18152.666,
+      "endMs": 18532.124
+    },
+    {
+      "text": "Tidy",
+      "startMs": 19302.25,
+      "endMs": 19637.083
+    },
+    {
+      "text": "places",
+      "startMs": 19648.208,
+      "endMs": 20038.833
+    },
+    {
+      "text": "can",
+      "startMs": 20050,
+      "endMs": 20206.25
+    },
+    {
+      "text": "quietly",
+      "startMs": 20217.416,
+      "endMs": 20663.832000000002
+    },
+    {
+      "text": "signal",
+      "startMs": 20675,
+      "endMs": 21054.458
+    },
+    {
+      "text": "a",
+      "startMs": 21065.625,
+      "endMs": 21110.25
+    },
+    {
+      "text": "rule",
+      "startMs": 21121.416,
+      "endMs": 21567.832000000002
+    },
+    {
+      "text": "No",
+      "startMs": 22337.958,
+      "endMs": 22561.165999999997
+    },
+    {
+      "text": "one",
+      "startMs": 22572.333,
+      "endMs": 22762.083
+    },
+    {
+      "text": "has",
+      "startMs": 22773.208,
+      "endMs": 22940.624
+    },
+    {
+      "text": "studied",
+      "startMs": 22951.791,
+      "endMs": 23264.291
+    },
+    {
+      "text": "chairs",
+      "startMs": 23275.458,
+      "endMs": 23755.374
+    },
+    {
+      "text": "but",
+      "startMs": 23866.958,
+      "endMs": 23989.708
+    },
+    {
+      "text": "one",
+      "startMs": 24000.875,
+      "endMs": 24212.916
+    },
+    {
+      "text": "study",
+      "startMs": 24224.125,
+      "endMs": 24492
+    },
+    {
+      "text": "found",
+      "startMs": 24503.125,
+      "endMs": 24826.791
+    },
+    {
+      "text": "something",
+      "startMs": 24837.958,
+      "endMs": 25172.790999999997
+    },
+    {
+      "text": "close",
+      "startMs": 25183.916,
+      "endMs": 25708.457000000002
+    },
+    {
+      "text": "People",
+      "startMs": 26478.583,
+      "endMs": 26779.915999999997
+    },
+    {
+      "text": "littered",
+      "startMs": 26791.083,
+      "endMs": 27036.624
+    },
+    {
+      "text": "less",
+      "startMs": 27047.75,
+      "endMs": 27282.125
+    },
+    {
+      "text": "in",
+      "startMs": 27293.291,
+      "endMs": 27371.416
+    },
+    {
+      "text": "a",
+      "startMs": 27382.583,
+      "endMs": 27427.208
+    },
+    {
+      "text": "clean",
+      "startMs": 27438.375,
+      "endMs": 27762.041
+    },
+    {
+      "text": "setting",
+      "startMs": 27773.208,
+      "endMs": 28085.708
+    },
+    {
+      "text": "than",
+      "startMs": 28096.875,
+      "endMs": 28219.625
+    },
+    {
+      "text": "in",
+      "startMs": 28230.791,
+      "endMs": 28331.249
+    },
+    {
+      "text": "a",
+      "startMs": 28342.416,
+      "endMs": 28375.916
+    },
+    {
+      "text": "messy",
+      "startMs": 28387.041,
+      "endMs": 28666.041
+    },
+    {
+      "text": "one",
+      "startMs": 28677.25,
+      "endMs": 29012.083
+    },
+    {
+      "text": "But",
+      "startMs": 29782.125,
+      "endMs": 29927.208
+    },
+    {
+      "text": "here's",
+      "startMs": 29938.375,
+      "endMs": 30206.25
+    },
+    {
+      "text": "the",
+      "startMs": 30217.416,
+      "endMs": 30295.541
+    },
+    {
+      "text": "strange",
+      "startMs": 30306.708,
+      "endMs": 30708.499
+    },
+    {
+      "text": "part",
+      "startMs": 30719.625,
+      "endMs": 31154.875
+    },
+    {
+      "text": "Psychologists",
+      "startMs": 31925,
+      "endMs": 32661.625
+    },
+    {
+      "text": "think",
+      "startMs": 32672.75,
+      "endMs": 32829
+    },
+    {
+      "text": "a",
+      "startMs": 32840.166,
+      "endMs": 32884.791
+    },
+    {
+      "text": "chair",
+      "startMs": 32896,
+      "endMs": 33119.208
+    },
+    {
+      "text": "left",
+      "startMs": 33130.375,
+      "endMs": 33420.541
+    },
+    {
+      "text": "out",
+      "startMs": 33431.708,
+      "endMs": 33576.791
+    },
+    {
+      "text": "can",
+      "startMs": 33587.958,
+      "endMs": 33744.208
+    },
+    {
+      "text": "feel",
       "startMs": 33755.375,
       "endMs": 34012.083
     },
     {
-      "text": "is",
+      "text": "like",
       "startMs": 34023.208,
       "endMs": 34201.791
     },
     {
-      "text": "easy",
+      "text": "an",
       "startMs": 34212.958,
-      "endMs": 34514.291
+      "endMs": 34279.916
+    },
+    {
+      "text": "unfinished",
+      "startMs": 34291.083,
+      "endMs": 34715.208
+    },
+    {
+      "text": "task",
+      "startMs": 34726.333,
+      "endMs": 35217.416
+    },
+    {
+      "text": "And",
+      "startMs": 35987.5,
+      "endMs": 36166.083
+    },
+    {
+      "text": "unfinished",
+      "startMs": 36177.25,
+      "endMs": 36623.666
+    },
+    {
+      "text": "tasks",
+      "startMs": 36634.833,
+      "endMs": 37036.623999999996
+    },
+    {
+      "text": "tend",
+      "startMs": 37047.75,
+      "endMs": 37293.291
     },
     {
       "text": "to",
-      "startMs": 34525.458,
-      "endMs": 34614.748999999996
+      "startMs": 37304.458,
+      "endMs": 37382.583
     },
     {
-      "text": "follow",
-      "startMs": 34625.875,
-      "endMs": 35027.666
-    },
-    {
-      "text": "It",
-      "startMs": 35797.75,
-      "endMs": 35965.166
-    },
-    {
-      "text": "is",
-      "startMs": 35976.333,
-      "endMs": 36076.791
-    },
-    {
-      "text": "probably",
-      "startMs": 36087.958,
-      "endMs": 36456.248999999996
-    },
-    {
-      "text": "habit",
-      "startMs": 36467.416,
-      "endMs": 36757.581999999995
-    },
-    {
-      "text": "plus",
-      "startMs": 36768.75,
-      "endMs": 36969.625
-    },
-    {
-      "text": "a",
-      "startMs": 36980.791,
-      "endMs": 37025.416
-    },
-    {
-      "text": "quiet",
-      "startMs": 37036.625,
-      "endMs": 37382.625
-    },
-    {
-      "text": "nudge",
+      "text": "nag",
       "startMs": 37393.75,
       "endMs": 37661.625
     },
     {
-      "text": "from",
+      "text": "at",
       "startMs": 37672.75,
-      "endMs": 37806.666
+      "endMs": 37795.5
+    },
+    {
+      "text": "us",
+      "startMs": 37806.708,
+      "endMs": 38063.416
+    },
+    {
+      "text": "So",
+      "startMs": 38833.5,
+      "endMs": 39000.916
+    },
+    {
+      "text": "that",
+      "startMs": 39012.041,
+      "endMs": 39168.291
+    },
+    {
+      "text": "little",
+      "startMs": 39179.458,
+      "endMs": 39391.498999999996
+    },
+    {
+      "text": "push",
+      "startMs": 39402.666,
+      "endMs": 39625.873999999996
+    },
+    {
+      "text": "isn't",
+      "startMs": 39637.041,
+      "endMs": 39860.248999999996
+    },
+    {
+      "text": "really",
+      "startMs": 39871.416,
+      "endMs": 40116.956999999995
+    },
+    {
+      "text": "about",
+      "startMs": 40128.125,
+      "endMs": 40351.333
     },
     {
       "text": "the",
-      "startMs": 37817.875,
-      "endMs": 37884.833
+      "startMs": 40362.5,
+      "endMs": 40418.291
     },
     {
-      "text": "room",
-      "startMs": 37896,
-      "endMs": 38186.166
+      "text": "chair",
+      "startMs": 40429.458,
+      "endMs": 40775.458
     },
     {
-      "text": "not",
-      "startMs": 38442.875,
-      "endMs": 38599.125
-    },
-    {
-      "text": "a",
-      "startMs": 38610.25,
-      "endMs": 38654.875
-    },
-    {
-      "text": "verdict",
-      "startMs": 38666.083,
-      "endMs": 39045.541
-    },
-    {
-      "text": "on",
-      "startMs": 39056.708,
-      "endMs": 39145.998999999996
+      "text": "It's",
+      "startMs": 41545.541,
+      "endMs": 41768.748999999996
     },
     {
       "text": "your",
-      "startMs": 39157.125,
-      "endMs": 39268.75
+      "startMs": 41779.916,
+      "endMs": 41902.666
     },
     {
-      "text": "character",
-      "startMs": 39279.916,
-      "endMs": 39837.956999999995
+      "text": "brain",
+      "startMs": 41913.833,
+      "endMs": 42237.498999999996
+    },
+    {
+      "text": "quietly",
+      "startMs": 42248.666,
+      "endMs": 42672.791
+    },
+    {
+      "text": "ticking",
+      "startMs": 42683.916,
+      "endMs": 42985.248999999996
+    },
+    {
+      "text": "a",
+      "startMs": 42996.416,
+      "endMs": 43041.041
+    },
+    {
+      "text": "box",
+      "startMs": 43052.25,
+      "endMs": 43509.833
+    },
+    {
+      "text": "You'll",
+      "startMs": 44279.916,
+      "endMs": 44480.791
+    },
+    {
+      "text": "catch",
+      "startMs": 44491.958,
+      "endMs": 44726.333
+    },
+    {
+      "text": "yourself",
+      "startMs": 44737.5,
+      "endMs": 45050
+    },
+    {
+      "text": "doing",
+      "startMs": 45061.166,
+      "endMs": 45284.373999999996
+    },
+    {
+      "text": "it",
+      "startMs": 45295.541,
+      "endMs": 45373.666
+    },
+    {
+      "text": "next",
+      "startMs": 45384.833,
+      "endMs": 45641.541
+    },
+    {
+      "text": "time",
+      "startMs": 45652.666,
+      "endMs": 45853.541
+    },
+    {
+      "text": "you",
+      "startMs": 45864.75,
+      "endMs": 45998.666
+    },
+    {
+      "text": "ask",
+      "startMs": 46009.833,
+      "endMs": 46433.958
     }
   ]
 }

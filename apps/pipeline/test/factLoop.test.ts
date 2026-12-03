@@ -86,8 +86,9 @@ function setup(opts: { slug?: string; script?: Answer; checker?: Answer }) {
 /** The canned script re-pointed at the opposites-attract myth-check topic, framed as a debunk. */
 function debunkScript() {
   const s = fx("llm-script.json");
-  s.beats[0].narration = "Everyone says opposites attract, but the research actually says otherwise.";
-  s.beats[0].visuals = s.beats[0].visuals.slice(0, 1); // one sentence, one visual
+  // D-17: the title question first (a myth posed as a question), then the twist.
+  s.beats[0].narration = "Why do people say opposites attract? Everyone says it, but the research actually says otherwise.";
+  s.beats[0].visuals = s.beats[0].visuals.slice(0, 2); // two sentences, two visuals
   s.claims = [
     { ...s.claims[0] },
     { ...s.claims[1], source_index: 0 },

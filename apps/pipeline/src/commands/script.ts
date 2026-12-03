@@ -3,7 +3,7 @@ import path from "node:path";
 import { DEFAULT_PLAN, ScriptLlmSchema, TopicsFileSchema, VariationPlanSchema } from "@pe/core";
 import type { ScriptLlm } from "@pe/core";
 import { AnthropicLlmClient } from "@pe/content/llm";
-import { baseLintGate } from "@pe/content/lint";
+import { formatLintGate } from "@pe/content/lint";
 import { scriptLlmToScript } from "@pe/content/mapScript";
 import { buildMetadata } from "@pe/content/metadata";
 import { SCRIPT_EFFORT, SCRIPT_MAX_TOKENS, SCRIPT_MODEL } from "@pe/content/models";
@@ -42,7 +42,7 @@ export async function run(args: string[]): Promise<void> {
         maxTokens: SCRIPT_MAX_TOKENS,
       }),
     toScript: (llm) => scriptLlmToScript(llm, topic, plan),
-    gates: [baseLintGate],
+    gates: [formatLintGate(topic)],
     log: (m) => console.log(`script: ${m}`),
   });
 

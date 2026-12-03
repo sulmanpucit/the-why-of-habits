@@ -45,7 +45,8 @@ describe("scriptLlmToScript", () => {
     expect(s.seed).toBe(plan.seed);
     expect(s.accent).toBe(plan.accent);
     expect(s.layout).toBe(plan.layout);
-    expect(s.tailMs).toBe(600);
+    expect(s.tailMs).toBe(0);
+    expect(s.loop).toBe(true);
     expect(s.palette).toBeUndefined();
     expect(s.scenes.map((x) => x.id)).toEqual(["b0-hook", "b1-habit", "b2-concept", "b3-evidence", "b4-payoff"]);
     for (const sc of s.scenes) {
@@ -55,14 +56,18 @@ describe("scriptLlmToScript", () => {
     }
     expect(s.scenes[2]!.role).toBe("concept");
     expect(s.scenes[0]!.visuals![0]).toEqual({ type: "object-action", params: { subject: "chair-table", action: "slide-in" } });
-    expect(s.scenes[2]!.visuals![1]).toEqual({ type: "kinetic-word", params: { word: "RULE", tag: "Tidy places" } });
+    expect(s.scenes[2]!.visuals![2]).toEqual({ type: "kinetic-word", params: { word: "RULE", tag: "Tidy places" } });
   });
 
   it("derives the scene icon from the first drawable icon subject, else Brain", () => {
     const s = scriptLlmToScript(llm, topic, plan);
-    expect(s.scenes[1]!.icon).toBe("Hand");
+    // Primitives (chair) and non-scene icons are skipped; the first scene icon wins.
+    const h = scriptLlmToScript(withVisual(2, 0, { subject: "Hand" }), topic, plan);
+    expect(h.scenes[2]!.icon).toBe("Hand");
+    // Beat 0: chair-table and Handshake are skipped, the closing-ring Brain is used.
     expect(s.scenes[0]!.icon).toBe("Brain");
-    expect(s.scenes[3]!.icon).toBe("Brain");
+    // No subject at all (toggle-switch, counter) falls back to Brain.
+    expect(s.scenes[1]!.icon).toBe("Brain");
   });
 
   it("throws listing the expected count and the units when visuals are misaligned", () => {
@@ -77,23 +82,23 @@ describe("scriptLlmToScript", () => {
     })();
     expect(err).toBeInstanceOf(Error);
     expect(err!.message).toContain("beat 3 has 2 visuals");
-    expect(err!.message).toContain("give exactly 3 visuals");
-    expect(err!.message).toContain('"In a messy one, they littered more."');
+    expect(err!.message).toContain("give exactly 5 visuals");
+    expect(err!.message).toContain('"But here\'s the strange part."');
   });
 
   it("throws beat <i> visual <k> with the BeatParamError message on a bad param", () => {
-    expect(() => scriptLlmToScript(withVisual(3, 2, { count: 9 }), topic, plan)).toThrow(/^beat 3 visual 2: chain-reaction: count/);
-    expect(() => scriptLlmToScript(withVisual(4, 2, { subject2: "none" }), topic, plan)).toThrow(/beat 4 visual 2: transform: to \(from subject2\)/);
+    expect(() => scriptLlmToScript(withVisual(3, 1, { count: 99 }), topic, plan)).toThrow(/^beat 3 visual 1: grid-fill: count/);
+    expect(() => scriptLlmToScript(withVisual(4, 0, { subject2: "none" }), topic, plan)).toThrow(/beat 4 visual 0: transform: to \(from subject2\)/);
   });
 
   it("applies US spelling to labels, label2 and ticks", () => {
-    const a = scriptLlmToScript(withVisual(2, 0, { label: "Colour" }), topic, plan);
-    expect(a.scenes[2]!.visuals![0]).toEqual({ type: "crossed-out", params: { subject: "chair", label: "Color" } });
+    const a = scriptLlmToScript(withVisual(3, 0, { label: "Colour" }), topic, plan);
+    expect(a.scenes[3]!.visuals![0]).toEqual({ type: "crossed-out", params: { subject: "chair", label: "Color" } });
     const b = scriptLlmToScript(
-      withVisual(4, 3, { type: "timeline", subject: "none", ticks: ["Mum", "Today"], label: "Behaviour" }),
+      withVisual(4, 2, { type: "timeline", subject: "none", ticks: ["Mum", "Today"], label: "Behaviour" }),
       topic,
       plan,
     );
-    expect(b.scenes[4]!.visuals![3]).toEqual({ type: "timeline", params: { ticks: ["Mom", "Today"], marker: "Behavior" } });
+    expect(b.scenes[4]!.visuals![2]).toEqual({ type: "timeline", params: { ticks: ["Mom", "Today"], marker: "Behavior" } });
   });
 });

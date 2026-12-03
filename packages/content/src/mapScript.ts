@@ -61,7 +61,7 @@ export function scriptLlmToScript(llm: ScriptLlm, topic: Topic, plan: VariationP
     seed: plan.seed,
     accent: plan.accent,
     layout: plan.layout,
-    loop: plan.loop,
+    loop: true, // D-17: every video loops back into the title question
     tailMs: plan.pacing.tailMs,
     scenes,
   });

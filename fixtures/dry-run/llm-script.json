@@ -1,36 +1,38 @@
 {
   "beats": [
-    {"role":"hook","narration":"Nobody asked you to push your chair in. You did anyway, why?","visuals":[
+    {"role":"hook","narration":"Why do people push their chair in when they leave? It's not just manners. Your brain is quietly closing a loop.","visuals":[
       {"type":"object-action","subject":"chair-table","subject2":"none","mode":"slide-in","label":"","label2":"","ticks":[],"count":0,"value":0,"flag":false},
-      {"type":"eye","subject":"none","subject2":"none","mode":"watch","label":"","label2":"","ticks":[],"count":0,"value":0,"flag":false}
+      {"type":"crossed-out","subject":"Handshake","subject2":"none","mode":"none","label":"Not manners","label2":"","ticks":[],"count":0,"value":0,"flag":false},
+      {"type":"closing-ring","subject":"Brain","subject2":"none","mode":"none","label":"","label2":"","ticks":[],"count":0,"value":0,"flag":false}
     ]},
-    {"role":"habit","narration":"Standing up from a table can trigger a tiny routine that runs on autopilot. Your hands often move before you decide anything.","visuals":[
+    {"role":"habit","narration":"First, it's a habit. After hundreds of repeats, standing up can start the routine.","visuals":[
       {"type":"toggle-switch","subject":"none","subject2":"none","mode":"on","label":"AUTOPILOT","label2":"","ticks":[],"count":0,"value":0,"flag":false},
-      {"type":"icon-pulse","subject":"Hand","subject2":"none","mode":"none","label":"","label2":"","ticks":[],"count":0,"value":0,"flag":false}
+      {"type":"counter","subject":"none","subject2":"none","mode":"none","label":"repeats","label2":"","ticks":[],"count":0,"value":300,"flag":false}
     ]},
-    {"role":"concept","narration":"No one has studied chairs, but psychologists have studied norms. Tidy places can quietly signal a rule: leave it as you found it.","visuals":[
+    {"role":"concept","narration":"Second, we learned it as kids. Small rules about shared spaces tend to stick. Tidy places can quietly signal a rule.","visuals":[
+      {"type":"copy-pair","subject":"chair","subject2":"none","mode":"none","label":"","label2":"","ticks":[],"count":0,"value":0,"flag":false},
+      {"type":"eye","subject":"none","subject2":"none","mode":"watch","label":"Shared space","label2":"","ticks":[],"count":0,"value":0,"flag":false},
+      {"type":"kinetic-word","subject":"none","subject2":"none","mode":"none","label":"RULE","label2":"Tidy places","ticks":[],"count":0,"value":0,"flag":false}
+    ]},
+    {"role":"evidence","narration":"No one has studied chairs, but one study found something close. People littered less in a clean setting than in a messy one. But here's the strange part. Psychologists think a chair left out can feel like an unfinished task. And unfinished tasks tend to nag at us.","visuals":[
       {"type":"crossed-out","subject":"chair","subject2":"none","mode":"none","label":"Not studied","label2":"","ticks":[],"count":0,"value":0,"flag":false},
-      {"type":"kinetic-word","subject":"none","subject2":"none","mode":"none","label":"rule","label2":"Tidy places","ticks":[],"count":0,"value":0,"flag":false},
-      {"type":"copy-pair","subject":"chair","subject2":"none","mode":"none","label":"","label2":"","ticks":[],"count":0,"value":0,"flag":false}
-    ]},
-    {"role":"evidence","narration":"One study found that people littered less in a clean setting. In a messy one, they littered more. Another found that visible mess can spread to other small rule breaks.","visuals":[
       {"type":"grid-fill","subject":"Trash2","subject2":"none","mode":"none","label":"Clean setting","label2":"","ticks":[],"count":9,"value":2,"flag":false},
-      {"type":"notification-badge","subject":"Trash2","subject2":"none","mode":"none","label":"","label2":"","ticks":[],"count":7,"value":0,"flag":false},
-      {"type":"chain-reaction","subject":"none","subject2":"none","mode":"none","label":"Mess","label2":"Rule breaks","ticks":[],"count":5,"value":0,"flag":false}
+      {"type":"icon-pulse","subject":"question","subject2":"none","mode":"none","label":"","label2":"","ticks":[],"count":0,"value":0,"flag":true},
+      {"type":"progress-bar","subject":"chair","subject2":"none","mode":"none","label":"","label2":"","ticks":[],"count":0,"value":80,"flag":true},
+      {"type":"notification-badge","subject":"Brain","subject2":"none","mode":"none","label":"","label2":"","ticks":[],"count":3,"value":0,"flag":false}
     ]},
-    {"role":"payoff","narration":"Pushing a chair in costs almost nothing, so the cue is easy to follow. It is probably habit plus a quiet nudge from the room, not a verdict on your character.","visuals":[
-      {"type":"object-action","subject":"chair","subject2":"none","mode":"slide-in","label":"Costs nothing","label2":"","ticks":[],"count":0,"value":0,"flag":false},
-      {"type":"closing-ring","subject":"Check","subject2":"none","mode":"none","label":"","label2":"","ticks":[],"count":0,"value":0,"flag":false},
+    {"role":"payoff","narration":"So that little push isn't really about the chair. It's your brain quietly ticking a box. You'll catch yourself doing it next time you ask","visuals":[
       {"type":"transform","subject":"chair","subject2":"Brain","mode":"none","label":"","label2":"","ticks":[],"count":0,"value":0,"flag":false},
-      {"type":"crossed-out","subject":"User","subject2":"none","mode":"none","label":"Not a verdict","label2":"","ticks":[],"count":0,"value":0,"flag":false}
+      {"type":"closing-ring","subject":"Check","subject2":"none","mode":"none","label":"","label2":"","ticks":[],"count":0,"value":0,"flag":false},
+      {"type":"object-action","subject":"chair-table","subject2":"none","mode":"slide-in","label":"","label2":"","ticks":[],"count":0,"value":0,"flag":false}
     ]}
   ],
   "claims": [
-    {"text":"Norms about tidiness are studied, though chairs are not.","beat_index":2,"source_index":-1,"evidence":"speculative","hedge_phrase":"No one has studied chairs, but"},
-    {"text":"People littered less in a clean setting than in a messy one.","beat_index":3,"source_index":0,"evidence":"robust","hedge_phrase":"One study found"},
-    {"text":"Visible disorder can spread to other small rule breaks.","beat_index":3,"source_index":1,"evidence":"mixed","hedge_phrase":"can"}
+    {"text":"A chair left out may feel like an unfinished task that nags at us.","beat_index":3,"source_index":-1,"evidence":"speculative","hedge_phrase":"Psychologists think"},
+    {"text":"People littered less in a clean setting than in a messy one.","beat_index":3,"source_index":0,"evidence":"robust","hedge_phrase":"one study found"},
+    {"text":"Tidy places can signal a norm that people then follow.","beat_index":2,"source_index":1,"evidence":"mixed","hedge_phrase":"can"}
   ],
   "myth_stance": "none",
-  "hook_promise": "Explains why people push their chair in without being asked.",
-  "payoff_delivers": "Habit plus a norm cue from a tidy room, hedged as partly explained."
+  "hook_promise": "Explains why people push their chair in when they leave, beyond manners.",
+  "payoff_delivers": "Habit, a learned norm cue and a sense of closing an unfinished task, hedged as partly explained."
 }

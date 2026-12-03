@@ -13,14 +13,31 @@ export const ARCHETYPE_GUIDES: Record<Archetype, string> = {
     "Countdown: three numbered reasons, spoken as words (first, second, third), never digits. Build to the strongest reason last.",
 };
 
+/**
+ * Twist-line patterns (VAR-02/03 under D-17). The title question is always sentence 1; the hook
+ * pattern shapes sentence 2 only, the open loop that must not answer the question.
+ */
 export const HOOK_GUIDES: Record<HookPattern, string> = {
-  contradiction: 'Contradiction opener, e.g. "Nobody asked you to do it. You did anyway. Why?"',
-  question: 'Question opener, e.g. "Why do you always do this without thinking?"',
-  scenario: 'Scenario opener, e.g. "You are halfway out the door when you turn back."',
-  "nobody-tells-you": 'Nobody-tells-you opener, e.g. "Nobody tells you why this tiny habit feels so right."',
-  number: 'Number opener with the number spelled out, e.g. "There are three reasons you do this."',
-  confession: 'Confession opener, e.g. "Admit it, you do this and never wonder why."',
+  contradiction: 'Contradiction twist, e.g. "It\'s not just manners." or "It changes nothing, yet you still do it."',
+  scenario: 'Scenario twist, e.g. "You are halfway out the door when your hands do it anyway."',
+  "nobody-tells-you": 'Nobody-tells-you twist, e.g. "Nobody tells you what your brain gets out of it."',
+  number: 'Number twist with the number spelled out, e.g. "There are three quiet reasons, and the last is strange."',
+  confession: 'Confession twist, e.g. "Admit it, you have done this without ever wondering why."',
 };
+
+/**
+ * Mid-video re-hook phrases (D-17 part 3). A sentence in the middle third of the beats should
+ * carry one; matching ignores case and punctuation, and "here is" counts as "here's".
+ */
+export const REHOOK_PHRASES = [
+  "here's the strange part",
+  "here's the twist",
+  "it goes deeper",
+  "here's the weird part",
+  "here's the surprising part",
+  "it gets stranger",
+  "here's where it gets interesting",
+] as const;
 
 export const HEDGING_RUBRIC =
   'Hedging: say "research shows" only for robust claims. For single, mixed or speculative claims use "one study found" or "psychologists think". Never write "science proves" or "studies prove". Do not put evidence labels on screen.';
