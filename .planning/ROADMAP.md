@@ -62,11 +62,11 @@ Plans:
 
   1. Running the dry-run command picks the next topic from a seeded 60+ topic backlog, never repeats a used slug or concept, and outputs a ~45s Shorts cut with YouTube metadata (title under 100 chars, 3-5 hashtags, description with verified sources and series tag).
   2. A script citing a myth-denylist finding, an unverifiable study, or a medical claim is rejected or rewritten; if the capped rewrite loop is exhausted the run fails closed with no output cleared for publish.
-  3. Consecutive dry-run videos visibly differ in archetype, scene components, layout, accent, pacing, and hook pattern, and a too-similar script is rejected by the similarity gate; some videos use a loopable ending.
+  3. Consecutive dry-run videos visibly differ in archetype, beat-type mix and order (neon motion beats), layout, accent, pacing, and hook pattern, and a too-similar script is rejected by the similarity gate; some videos use a loopable ending.
   4. Voice and captions stay in sync (timings validated and snapped to the audio with silencedetect), edge Ryan takes over automatically when fal/ElevenLabs Brian fails, and a ducked CC0 music bed plays under narration.
   5. The QA gate blocks a deliberately broken video (wrong duration, missing audio, caption overflow, low contrast, off-loudness) and passes a good one.
 
-**Plans**: 14 plans
+**Plans**: 16 plans
 Plans:
 **Wave 1**
 
@@ -76,29 +76,31 @@ Plans:
 
 - [x] 02-02-PLAN.md — Seed the approved 81-topic backlog, state store, next-topic selection with exact + semantic dedupe, `topic-next` (TOPIC-01..03)
 - [x] 02-03-PLAN.md — silencedetect timing snap + sync validator, CC0 manifest/picker, generated bed, ducked two-pass -14 LUFS mix, `mix` command, AUDIO-02/03 rewording
-- [x] 02-04-PLAN.md — Clay 3D kit: ThreeCanvas stage, pill people, 2 sets, seeded camera rigs, 4 contrast-safe palettes with scrims, swangle everywhere, determinism
+- [x] 02-04-PLAN.md — Clay 3D kit: ThreeCanvas stage, pill people, 2 sets, seeded camera rigs, 4 contrast-safe palettes with scrims, swangle everywhere, determinism — superseded by neon (kept as history; D-01 revised 2026-12-03)
 - [x] 02-05-PLAN.md — Content engine: Haiku structured script, prompts/guides, mapping, base lint, capped gate loop, deterministic YouTube metadata, `script` command
 
 **Wave 3** *(blocked on Wave 2 completion)*
 
 - [ ] 02-06-PLAN.md — Dry-run orchestrator + `dry-run` command (offline, --record, exit codes, voice/fallback record); acceptance test and offline smoke GREEN
-- [ ] 02-07-PLAN.md — New clay45/clay75 fixtures + CI runner gate for the 3D 75s worst case (D-05, scripted verdict), then the remaining 10 sets (12 total)
+- [ ] 02-07-PLAN.md — Neon beat library 1/3: 16 parameterised beat types as zod contracts, fixed neon tokens, sentence-to-beat splitter, word-timed props.beats, script schema with a beat per sentence (mapScript/prompt/lint)
 - [ ] 02-08-PLAN.md — CC0 curious lo-fi music pack: shortlist, owner downloads (one at a time), hashed licence manifest, Content ID note
-- [ ] 02-14-PLAN.md — ANTHROPIC_API_KEY checkpoint (R-7) + one live Haiku `script` smoke, prompt-only tuning
 
 **Wave 4** *(blocked on Wave 3 completion)*
 
 - [ ] 02-09-PLAN.md — Deterministic fact gates: myth denylist with debunk mode, hedging/banned/citation/care lint, Crossref + OpenAlex + S2 with seeded cache
-- [ ] 02-10-PLAN.md — QA gate (9 checks on the final MP4, measureText overflow, contrast, loudness), negative fixtures, `qa` command, ffmpeg in CI
-- [ ] 02-11-PLAN.md — Seeded variation engine with history windows, hook library, loop endings, similarity gate, consecutive-run proof
+- [ ] 02-11-PLAN.md — Seeded variation engine with history windows, hook library + hook beat, beat-type shortlist, loop endings, similarity gate (narration + beat sequence), consecutive-run proof
+- [ ] 02-14-PLAN.md — ANTHROPIC_API_KEY checkpoint (R-7) + one live Haiku `script` smoke (incl. neon beat visuals), prompt-only tuning
+- [ ] 02-15-PLAN.md — Neon beat library 2/3: Remotion renderer (ported spike prims, 16 beat components, BeatFrame, neon background, Space Grotesk captions), Short routes beats, clay path retired, gallery stills
 
 **Wave 5** *(blocked on Wave 4 completion)*
 
+- [ ] 02-10-PLAN.md — QA gate (10 checks on the final MP4 incl. one beat per sentence and no beat over ~5 s, measureText overflow, neon contrast, loudness), negative fixtures, `qa` command, ffmpeg in CI
 - [ ] 02-12-PLAN.md — Adversarial Sonnet checker with deterministic overrides, fail-closed alerting, verified-only sources in descriptions, FACT-01/CLAUDE.md/PROJECT.md rewording (FACT-01/05/06)
+- [ ] 02-16-PLAN.md — Neon beat library 3/3: neon45 (spike reproduction) and neon75 (worst case) fixtures, framemd5 determinism, CI runner gate for the 75 s neon worst case (D-05, scripted verdict)
 
 **Wave 6** *(blocked on Wave 5 completion)*
 
-- [ ] 02-13-PLAN.md — 3 consecutive live dry runs, final 12-set clay75 runner re-benchmark, runbook, owner review pack
+- [ ] 02-13-PLAN.md — 3 consecutive live dry runs, final neon75 runner re-benchmark, runbook, owner review pack
 
 **UI hint**: yes
 

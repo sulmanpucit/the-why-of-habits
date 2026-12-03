@@ -30,7 +30,7 @@
 
 ### Variation
 
-- [ ] **VAR-01**: A seeded variation engine selects narrative archetype (≥4), scene components (≥6), layout, accent, and pacing per video, frozen into render props
+- [ ] **VAR-01**: A seeded variation engine selects narrative archetype (≥4), visual components (≥6 neon beat types, one beat per sentence), layout, accent, and pacing per video, frozen into render props
 - [ ] **VAR-02**: No archetype + layout combination repeats within the last N videos (history constraint)
 - [ ] **VAR-03**: Hook pattern is chosen from a rotating library (contradiction, question, scenario, "nobody tells you", number) and logged per video
 - [ ] **VAR-04**: A similarity gate rejects scripts too similar to the last 20–30 scripts
