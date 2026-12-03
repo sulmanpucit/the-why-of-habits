@@ -11,6 +11,7 @@
     "test": "vitest run",
     "check:pins": "node scripts/check-remotion-pins.mjs",
     "smoke": "bash scripts/e2e-smoke.sh",
+    "smoke:dry-run": "bash scripts/dry-run-smoke.sh",
     "determinism": "bash scripts/verify-determinism.sh",
     "check:random": "bash scripts/check-no-unseeded-random.sh",
     "stills": "bash scripts/extract-stills.sh"

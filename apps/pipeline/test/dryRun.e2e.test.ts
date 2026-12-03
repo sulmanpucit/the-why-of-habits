@@ -1,14 +1,9 @@
-// RED acceptance test for the whole dry run (OPS-08). Skipped by default while the orchestrator
-// (apps/pipeline/src/dryrun/run.ts, plan 02-06) is missing so CI on main stays green; plan 02-06
-// deletes the PENDING gate. Force RED with PE_E2E_PENDING=0.
+// Acceptance test for the whole dry run (OPS-08). Runs unconditionally since plan 02-06.
 import { copyFileSync, existsSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { describe, expect, it } from "vitest";
-
-const PENDING =
-  !existsSync(fileURLToPath(new URL("../src/dryrun/run.ts", import.meta.url))) && process.env.PE_E2E_PENDING !== "0";
+import { describe, expect, it, vi } from "vitest";
 
 const ROOT = path.resolve(fileURLToPath(new URL("../../..", import.meta.url)));
 const FX = path.join(ROOT, "fixtures/dry-run");
@@ -89,7 +84,7 @@ function setup(audioOverride?: (input: any) => Promise<any>) {
   return { stateDir, outRoot, requests, renders, deps: { llm, fetch: fakeFetch, audio, render, qa, log: () => {} }, options };
 }
 
-describe.skipIf(PENDING)("dry run end to end (OPS-08)", () => {
+describe("dry run end to end (OPS-08)", () => {
   it("(a) happy path writes every artifact and leaves state untouched", async () => {
     const { runDryRun } = await import("../src/dryrun/run");
     const t = setup();
@@ -174,5 +169,109 @@ describe.skipIf(PENDING)("dry run end to end (OPS-08)", () => {
     const extra = path.join(ROOT, "apps/pipeline/src/commands/dry-run.ts");
     if (existsSync(extra)) files.push(extra);
     for (const f of files) expect(readFileSync(f, "utf8"), f).not.toContain("@pe/publishers");
+  });
+
+  it("(f) a hard reject stops before audio and, with record, marks the topic rejected", async () => {
+    vi.resetModules();
+    vi.doMock("../src/dryrun/gates/index", () => ({
+      buildGates: () => [
+        {
+          name: "checker",
+          exitCode: 10,
+          check: async () => ({ status: "reject", issues: ["myth asserted as true"] }),
+        },
+      ],
+    }));
+    try {
+      const { runDryRun } = await import("../src/dryrun/run");
+      let audioCalls = 0;
+      const t = setup(async () => {
+        audioCalls++;
+        throw new Error("audio must not run");
+      });
+      const res = await runDryRun({ ...t.options, record: true }, t.deps);
+      expect(res.exitCode).toBe(10);
+      expect(res.cleared).toBe(false);
+      expect(audioCalls).toBe(0);
+      expect(t.renders.length).toBe(0);
+      const outDir = path.join(t.outRoot, `${DATE}-${SLUG}`);
+      expect(existsSync(path.join(outDir, "run.json"))).toBe(true);
+      expect(existsSync(path.join(outDir, "summary.md"))).toBe(true);
+      expect(existsSync(path.join(outDir, "metadata.json"))).toBe(false);
+      const run = readJson(path.join(outDir, "run.json"));
+      expect(run.cleared).toBe(false);
+      expect(run.exitCode).toBe(10);
+      const topic = readJson(path.join(t.stateDir, "topics.json")).topics.find((x: any) => x.slug === SLUG);
+      expect(topic.status).toBe("rejected");
+      expect(topic.rejectReason).toBe("factcheck-reject: myth asserted as true");
+      expect(readJson(path.join(t.stateDir, "history.json")).records.length).toBe(0);
+    } finally {
+      vi.doUnmock("../src/dryrun/gates/index");
+      vi.resetModules();
+    }
+  });
+
+  it("(g) an exhausted rewrite loop leaves the topic queued and records the failure", async () => {
+    const { runDryRun } = await import("../src/dryrun/run");
+    const t = setup();
+    const short = readJson(path.join(FX, "llm-script.json"));
+    for (const b of short.beats) b.narration = "Too short.";
+    let calls = 0;
+    t.deps.llm = {
+      async parse(req: any) {
+        t.requests.push(req);
+        if (req.purpose === "script") {
+          calls++;
+          return structuredClone(short);
+        }
+        return readJson(path.join(FX, "llm-factcheck-pass.json"));
+      },
+    };
+    const res = await runDryRun({ ...t.options, record: true }, t.deps);
+    expect(res.exitCode).toBe(10);
+    expect(res.cleared).toBe(false);
+    expect(calls).toBe(3);
+    expect(t.renders.length).toBe(0);
+    const topic = readJson(path.join(t.stateDir, "topics.json")).topics.find((x: any) => x.slug === SLUG);
+    expect(topic.status).toBe("queued");
+    expect(topic.failedAttempts).toBe(1);
+    expect(topic.lastFailure.date).toBe(DATE);
+    expect(topic.lastFailure.reason.startsWith("lint")).toBe(true);
+    expect(readJson(path.join(t.stateDir, "history.json")).records.length).toBe(0);
+  });
+
+  it("(h) offline together with record is a usage error (exit 2) and does no work", async () => {
+    const { runDryRun } = await import("../src/dryrun/run");
+    const t = setup();
+    const res = await runDryRun({ ...t.options, offline: true, record: true }, t.deps);
+    expect(res.exitCode).toBe(2);
+    expect(res.cleared).toBe(false);
+    expect(t.requests.length).toBe(0);
+    expect(readdirSync(t.outRoot)).toEqual([]);
+  });
+
+  it("(i) a failed QA report exits 12, is not cleared, and still writes metadata", async () => {
+    const { runDryRun } = await import("../src/dryrun/run");
+    const t = setup();
+    t.deps.qa = async () => ({ passed: false, checks: [{ id: "duration", passed: false, detail: "too long" }] });
+    const res = await runDryRun({ ...t.options, record: true }, t.deps);
+    expect(res.exitCode).toBe(12);
+    expect(res.cleared).toBe(false);
+    const outDir = path.join(t.outRoot, `${DATE}-${SLUG}`);
+    expect(existsSync(path.join(outDir, "metadata.json"))).toBe(true);
+    expect(readJson(path.join(outDir, "run.json")).qaPassed).toBe(false);
+    expect(readJson(path.join(t.stateDir, "history.json")).records.length).toBe(0);
+  });
+
+  it("(j) an offline run is never cleared even when everything passes", async () => {
+    const { runDryRun } = await import("../src/dryrun/run");
+    const t = setup();
+    const res = await runDryRun({ ...t.options, offline: true }, t.deps);
+    expect(res.exitCode).toBe(0);
+    expect(res.cleared).toBe(false);
+    const run = readJson(path.join(t.outRoot, `${DATE}-${SLUG}`, "run.json"));
+    expect(run.offline).toBe(true);
+    expect(run.cleared).toBe(false);
+    expect(run.qaPassed).toBe(true);
   });
 });
