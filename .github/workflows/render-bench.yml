@@ -1,6 +1,11 @@
 name: Render benchmark
 on:
   workflow_dispatch:
+    inputs:
+      run_fal:
+        description: "Also synthesize with paid fal/ElevenLabs (costs a little). Default off."
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -43,6 +48,7 @@ jobs:
             [ "$i" -lt 3 ] && sleep 20
           done
       - name: fal tts (primary)
+        if: ${{ inputs.run_fal }}
         continue-on-error: true
         env:
           FAL_KEY: ${{ secrets.FAL_KEY }}
