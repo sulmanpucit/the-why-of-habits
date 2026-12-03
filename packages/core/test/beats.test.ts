@@ -248,6 +248,6 @@ describe("splitBeats (D-02 unit rule)", () => {
   it("does not split when a side would have fewer than 4 words", () => {
     const s = "Yes, one two three four five six seven eight nine ten eleven twelve.";
     expect(splitBeats(s)).toEqual([s]);
-    expect(countWords(s)).toBe(14);
+    expect(countWords(s)).toBe(13);
   });
 });

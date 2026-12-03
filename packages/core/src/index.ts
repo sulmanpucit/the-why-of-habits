@@ -10,3 +10,5 @@ export * from "./text";
 export * from "./contrast";
 export * from "./palettes";
 export * from "./render3d";
+export * from "./beats";
+export * from "./neon";
