@@ -2,13 +2,37 @@
   "beats": [
     {
       "role": "hook",
-      "narration": "Nobody asked you to push your chair in. You did anyway. Why?",
+      "narration": "Why do people push their chair in when they leave? It's not just manners. Your brain is quietly closing a loop.",
       "visuals": [
         {
           "type": "object-action",
           "subject": "chair-table",
           "subject2": "none",
           "mode": "slide-in",
+          "label": "",
+          "label2": "",
+          "ticks": [],
+          "count": 0,
+          "value": 0,
+          "flag": false
+        },
+        {
+          "type": "crossed-out",
+          "subject": "Handshake",
+          "subject2": "none",
+          "mode": "none",
+          "label": "Not manners",
+          "label2": "",
+          "ticks": [],
+          "count": 0,
+          "value": 0,
+          "flag": false
+        },
+        {
+          "type": "closing-ring",
+          "subject": "Brain",
+          "subject2": "none",
+          "mode": "none",
           "label": "",
           "label2": "",
           "ticks": [],

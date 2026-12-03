@@ -1,12 +1,12 @@
 {
   "seed": "offline-chair",
-  "archetype": "scenario-mechanism-reframe",
+  "archetype": "because-reasons",
   "hookPattern": "contradiction",
   "layout": "center-hero",
   "accent": "#FF4FD8",
-  "pacing": {"beats": 5, "tailMs": 600},
-  "loop": false,
-  "beatShortlist": ["object-action","toggle-switch","icon-pulse","crossed-out","kinetic-word","grid-fill","notification-badge","chain-reaction","closing-ring","transform","copy-pair","counter","eye"],
+  "pacing": {"beats": 5, "tailMs": 0},
+  "loop": true,
+  "beatShortlist": ["object-action","toggle-switch","icon-pulse","crossed-out","kinetic-word","grid-fill","notification-badge","chain-reaction","closing-ring","transform","copy-pair","counter","eye","progress-bar"],
   "hookBeat": "object-action",
   "musicTrack": "generated"
 }
