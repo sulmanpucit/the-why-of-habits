@@ -13,12 +13,18 @@ One dry-run command takes the next backlog topic and produces a finished ~45s Yo
 <decisions>
 ## Implementation Decisions
 
-### Clay 3D scenes
-- **D-01: Every scene is a 3D clay set.** Scenes use @remotion/three, pinned to 4.0.548 like every other @remotion/* package, and are built only from primitives. Each scene has a slow camera move seeded by the video seed. Captions, label pills and count-ups from quick task 261202-miv sit on top as independent overlay layers. The flat icon scene style stays only as the code fallback. It is not a creative option.
-- **D-02: Scenes show everyday objects and simple figures.** Objects include chair, table, phone, cup, door and desk. Figures are faceless "pill people": a round head, a capsule body and simple limbs, posed to act out behaviours such as standing up or pushing a chair in. No faces or expressions.
-- **D-03: Launch with 12 scene types.** Each is a reusable set (for example "table and chair" or "phone on a desk") that scripts select by metaphor. Twelve is well above VAR-01's minimum of 6.
-- **D-04: The palette rotates per video.** There are 3–4 named palettes, at least one warm pastel and one dark moody, and the variation engine chooses one per video as part of VAR-01. Every palette must keep white captions, with their soft shadow, above the contrast threshold in the QA gate.
-- **D-05: Renders must still fit the runner.** The 75s worst case must stay within the Phase 1 runner limits at concurrency 2, so re-benchmark it once the 3D scenes are in. The determinism contract still applies: no unseeded randomness, and output is identical at equal concurrency.
+### Visual direction (REVISED 2026-12-03, supersedes the clay 3D decisions)
+- **D-01 (revised): Neon 2D motion-graphics "beats", 100% Remotion.** The owner rejected the clay 3D slice on 2026-12-02 ("hate it. everything... Feels like a short clip playing in loop with no scene changes"). They then said "Use remotion all the way. But make sure we are following the scene", and picked **neon** from spike 001 (`.planning/spikes/001-motion-beats/`; samples in `out/spike-motion/`).
+  - The style is "Midnight Glow": glowing cyan line art (#7FE7FF) with a magenta accent (#FF4FD8) and a lime secondary (#B8FF5C), on a navy radial gradient with a faint drifting grid. Strokes draw on, elements fade and zoom in, and the font is Space Grotesk.
+  - AI images, AI video and stock footage are all out.
+- **D-02 (revised): One visual beat per sentence.** The visual changes about every 2–4 s. The spike had 16 beats in 50 s. Every beat shows what that sentence says, and no beat may run longer than about 5 s.
+- **D-03 (revised): Visuals come from a library of parameterised beat types.**
+  - Spike examples: object action (chair slides in), crossed-out symbol, blink or eye, kinetic word, counter, chain reaction (dominoes), people group, copy (adult to child), grid fill, icon pulse, closing ring, progress bar, notification badge, A-to-B transform, timeline, toggle switch.
+  - The script LLM picks a beat type and its parameters for each sentence. Parameters cover the icon or object, the numbers and short labels.
+  - VAR-01 is met through beat-type mix, ordering and accent use, not through palettes.
+  - The clay 3D kit from 02-04 is not used. It is left in the code only as dead fallback until it is removed.
+- **D-04 (revised): The palette is fixed to neon.** Neon is the brand look, so the palette no longer rotates. Captions are white with a cyan glow, and inactive words are dim slate (#5D6894). The QA contrast check still applies.
+- **D-05: Renders must still fit the runner** (unchanged). The 50 s neon sample rendered in 245 s locally at concurrency 4, and the Phase 1 limits still apply. The determinism contract still holds. Avoid heavy SVG filters such as feTurbulence grain: the paper variant took 690 s.
 
 ### Voice
 - **D-06: The voice chain is Brian, then Ryan, with no Kokoro.**
