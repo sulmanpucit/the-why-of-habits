@@ -2,7 +2,8 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { DEFAULT_PLAN } from "@pe/core";
+import { DEFAULT_PLAN, VariationPlanSchema } from "@pe/core";
+import { scriptLlmToScript } from "@pe/content/mapScript";
 import { describe, expect, it } from "vitest";
 import { makeRunId, writeArtifact, writeSummary } from "../src/dryrun/artifacts";
 import { createContext } from "../src/dryrun/context";
@@ -86,12 +87,14 @@ describe("gate registry", () => {
     expect(gates.map((g) => g.exitCode)).toEqual([10, 11, 11, 10, 10]);
   });
 
-  it("each stub gate passes the fixture script", async () => {
+  it("every non-lint gate passes the fixture script under the fixture plan", async () => {
     const ctx = ctxFor(mkdtempSync(path.join(tmpdir(), "pe-g-")));
+    ctx.plan = VariationPlanSchema.parse(readJson(path.join(FX, "plan.json")));
     const llm = readJson(path.join(FX, "llm-script.json"));
+    const script = scriptLlmToScript(llm, ctx.topic, ctx.plan);
     const gates = buildGates(ctx).filter((g) => g.name !== "lint");
     for (const g of gates) {
-      const res = await g.check({ attempt: 1, llm, script: {} as any });
+      const res = await g.check({ attempt: 1, llm, script });
       expect(res.status, g.name).toBe("pass");
       expect(res.issues).toEqual([]);
     }

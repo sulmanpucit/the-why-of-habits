@@ -5,6 +5,7 @@ import type { HistoryRecord, RunRecord } from "@pe/core";
 import { makeRunId, writeArtifact, writeSummary } from "./artifacts";
 import type { DryRunContext } from "./context";
 import { createContext, log } from "./context";
+import { scriptBeatTypes } from "./gates/variation";
 import { audioStage, redactSecrets } from "./stages/audio";
 import { metadataStage } from "./stages/metadata";
 import { planStage } from "./stages/plan";
@@ -80,9 +81,8 @@ export function buildRunRecord(ctx: DryRunContext): RunRecord {
 }
 
 /**
- * History record for a cleared, recorded run. Reads plan fields generically so the 02-07 plan
- * reshape needs no change here. `palette`/`sceneTypes` are filled only for schema compatibility
- * (fixed neon palette, D-04); plan 02-11 sets `beatTypes` from the script visuals.
+ * History record for a cleared, recorded run: every variation axis the next plan rotates against
+ * (plan 02-11). No palette or sceneTypes: neon is fixed (D-04) and beats replaced scenes.
  */
 export function toHistoryRecord(ctx: DryRunContext): HistoryRecord {
   const a = ctx.audio!;
@@ -99,8 +99,8 @@ export function toHistoryRecord(ctx: DryRunContext): HistoryRecord {
     archetype: planField(ctx, "archetype"),
     hookPattern: planField(ctx, "hookPattern"),
     layout: planField(ctx, "layout"),
-    palette: "neon",
-    sceneTypes: [],
+    accent: ctx.plan.accent,
+    beatTypes: scriptBeatTypes(ctx.script),
     pacingBeats: ctx.plan.pacing.beats,
     loop: ctx.plan.loop,
     musicTrack: a.musicTrack,
