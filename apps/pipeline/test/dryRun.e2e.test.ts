@@ -215,7 +215,10 @@ describe("dry run end to end (OPS-08)", () => {
     const { runDryRun } = await import("../src/dryrun/run");
     const t = setup();
     const short = readJson(path.join(FX, "llm-script.json"));
-    for (const b of short.beats) b.narration = "Too short.";
+    for (const b of short.beats) {
+      b.narration = "Too short.";
+      b.visuals = b.visuals.slice(0, 1); // keep the 1-sentence/1-visual contract so lint is what fails
+    }
     let calls = 0;
     t.deps.llm = {
       async parse(req: any) {
