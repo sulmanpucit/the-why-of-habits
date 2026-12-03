@@ -53,11 +53,12 @@ The dry run now ends its script loop with an independent review by claude-sonnet
 - c73e4d0 test(02-12): add failing tests for verified-source metadata (FACT-06)
 - 6833358 feat(02-12): FACT-06 metadata from verified sources only
 - 6c0a636 feat(02-12): wire the checker gate with fail-closed alerting
+- 43bc165 fix(02-12): no doubled period after Crossref titles in the description
 
 ## Verification
-- `pnpm vitest run` (whole repo): **41 files, 420 tests pass**.
+- `pnpm vitest run` (whole repo): **41 files, 421 tests pass**.
   - `packages/content/test/checker.test.ts`: 21 cases (the plan asked for 12 or more).
-  - `packages/content/test/metadataSources.test.ts`: 8 cases (6 or more asked), and the 02-05 `metadata.test.ts` passes unchanged.
+  - `packages/content/test/metadataSources.test.ts`: 9 cases (6 or more asked), and the 02-05 `metadata.test.ts` passes unchanged.
   - `apps/pipeline/test/factLoop.test.ts`: all 6 cases (a) to (f) pass.
     - (a) The factcheck request used `claude-sonnet-5-5` and the script request used `claude-haiku-5-5`. The description contains the Cialdini DOI and not the DOI deliberately marked unverified in the test cache.
     - (b) Rewrite then pass gives exit 0 with 2 attempts, and the second script prompt carries `checker:` feedback.
@@ -74,7 +75,10 @@ The dry run now ends its script loop with an independent review by claude-sonnet
   - `default claude-sonnet-5-5` matches the FACT-01 line, and "adversarial Haiku call" is gone.
   - `claude-sonnet-5-5` appears twice in CLAUDE.md, and `~$0.03/day` matches the PROJECT.md Key Decisions row.
 - `grep -c STUB` over gates/ and stages/ totals 1 in this worktree. The one left is `stages/qa.ts`, which belongs to plan 02-10 (running in parallel), so the total reaches 0 once 02-10 merges. checker.ts and metadata.ts both count 0.
-- `pnpm run smoke:dry-run`: SMOKE_RESULT
+- `pnpm run smoke:dry-run`: **PASS: offline dry run** (exit 0, cleared false, 1 attempt).
+  - The log shows `checker (claude-sonnet-5-5) attempt 1: verdict pass -> pass`, from the canned `llm-factcheck-pass.json`.
+  - metadata.json lists the two verified cited sources, Cialdini et al. (1990) and Keizer et al. (2008), followed by the series line, the disclaimer and the AI line.
+  - stageMs: render 1 151 s. That includes a one-time Chrome Headless Shell download in this fresh worktree and parallel 02-10/02-16 load. audio 38 s, metadata 26 ms.
 
 ## Deviations from Plan
 1. **[Rule 1 - Bug] `authorPart` turned a single "Family, Given" author into "et al."** The backlog stores authors as `Family, Given; Family, Given`, so a lone author such as "Volker, Beate" became "Volker et al.". It now counts authors by `;` and treats a lone two-part comma string as one author. The comma-separated-surnames format from 02-05 ("Keizer, Lindenberg, Steg") still yields "et al.". Fixed in 6833358.
@@ -86,9 +90,10 @@ The dry run now ends its script loop with an independent review by claude-sonnet
    - An unusable checker reply (refusal or max_tokens) causes a rewrite instead of crashing with exit 1, so the loop fails closed with exit 10 and the alert.
 3. **[Rule 2 - Security] Delimiter neutralization.** Any `<untrusted_source>` or `</untrusted_source>` tag inside a title, venue or abstract is replaced, so fetched text cannot close its block (T-02-12-1). A test covers it.
 4. **[Rule 3 - Blocking] `apps/pipeline/test/gates.test.ts`** (not in the plan's file list). The case "every non-lint gate passes the fixture script" used a context whose LLM throws. The real checker now calls the LLM, so that one case answers with `llm-factcheck-pass.json`. The assertion itself is unchanged.
-5. **Year null.** `VerifiedSource.year` can be null, so the citation prints `(n.d.)` in that case. The old `sources` argument still works and maps to `cited`, which keeps `commands/script.ts` and the 02-05 tests unchanged.
-6. **Alert scope.** The alert is written for every final exit 10, including lint and citation failures, because all of them are fact-check fail-closed outcomes. It appears in stderr output of the existing 02-06/02-09 tests, which is expected.
-7. **gateData.checker shape.** It is a `CheckerAttempt[]` (`attempt, model, report, status, issues`), not a single `{ attempt, report }`. The array is what the plan asks factcheck.json to keep, and the metadata stage picks the entry for the final attempt.
+5. **[Rule 1 - Bug] Doubled period after a title.** The smoke metadata printed "...in public places.. Journal" because the Crossref title ends with a period. Trailing periods are now trimmed, and a test covers it (43bc165).
+6. **Year null.** `VerifiedSource.year` can be null, so the citation prints `(n.d.)` in that case. The old `sources` argument still works and maps to `cited`, which keeps `commands/script.ts` and the 02-05 tests unchanged.
+7. **Alert scope.** The alert is written for every final exit 10, including lint and citation failures, because all of them are fact-check fail-closed outcomes. It appears in stderr output of the existing 02-06/02-09 tests, which is expected.
+8. **gateData.checker shape.** It is a `CheckerAttempt[]` (`attempt, model, report, status, issues`), not a single `{ attempt, report }`. The array is what the plan asks factcheck.json to keep, and the metadata stage picks the entry for the final attempt.
 
 ## Known Stubs
 None in this plan's files. `stages/qa.ts` remains owned by 02-10.
@@ -107,4 +112,4 @@ No live Anthropic call was made, and no secret was read or printed.
 The RED commits 162244c and c73e4d0 come before the GREEN commits fa62125 and 6833358. Task 3 (type auto) has a single feat commit.
 
 ## Self-Check: PASSED
-All 5 task commits are present, every created file exists, and the full suite passes.
+All 6 code commits are present, every created file exists, and the full suite and the offline smoke pass.
