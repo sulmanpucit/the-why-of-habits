@@ -10,8 +10,8 @@ A fully automated pipeline that produces and publishes one English short-form vi
 
 ### Constraints
 
-- **Budget**: Near zero — Claude Haiku API (~$1–3/mo) + ElevenLabs via fal.ai TTS (~$2–3/mo, edge-tts free fallback); free GitHub Actions minutes
-- **Tech stack**: Remotion (React/TypeScript, Node) for rendering; Claude Haiku for script + fact-check; free TTS
+- **Budget**: Near zero — Claude API (~$1-3/mo Haiku scripts + ~$1/mo Sonnet fact-check, about $0.03/day) + ElevenLabs via fal.ai TTS (~$2–3/mo, edge-tts free fallback); free GitHub Actions minutes
+- **Tech stack**: Remotion (React/TypeScript, Node) for rendering; Claude Haiku (claude-haiku-5-5) for scripts; Claude Sonnet (claude-sonnet-5-5) as the independent adversarial fact-checker; free TTS
 - **Runtime**: GitHub Actions scheduled workflow — job must render + upload within free-tier limits and runner time caps
 - **Cadence**: 1 video/day (one ~45s cut) — avoids content-farm signals
 - **Platform APIs**: YouTube Data API v3 only. Google OAuth consent screen must be "In production" (homepage + privacy policy on GitHub Pages) before minting the refresh token
@@ -44,7 +44,8 @@ A fully automated pipeline that produces and publishes one English short-form vi
 | Technology | Version | Purpose | Why |
 |------------|---------|---------|-----|
 | @anthropic-ai/sdk | 1.15.0 | Claude API client | Official TS SDK (npm latest). Use structured output / tool-use with a JSON schema so scripts parse deterministically |
-| Model `claude-haiku-5-5` | n/a | Script drafting + claim extraction + fact-check | Current Haiku; 1M context, 128K out, adaptive thinking (default effort `medium`). Cost at 1 video/day is pennies. Set `effort` explicitly; do not assume thinking can be disabled on every model (check Models API `capabilities.thinking`) |
+| Model `claude-haiku-5-5` | n/a | Script drafting + claim extraction | Current Haiku; 1M context, 128K out, adaptive thinking (default effort `medium`). Cost at 1 video/day is pennies. Set `effort` explicitly; do not assume thinking can be disabled on every model (check Models API `capabilities.thinking`) |
+| Model `claude-sonnet-5-5` | n/a | Adversarial fact-check (FACT-01) | Stronger, non-circular reviewer; ~$0.03/day |
 | zod | pin to whatever Remotion's schema integration requires (npm latest is 4.6.7) | Validate LLM JSON and Remotion props | LOW: Remotion historically pinned zod 3.x for `calculateMetadata`/schema props; check Remotion docs before choosing 3 vs 4 |
 
 ### TTS with word timestamps

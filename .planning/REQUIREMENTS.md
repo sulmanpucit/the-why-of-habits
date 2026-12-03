@@ -21,7 +21,7 @@
 
 ### Fact-check
 
-- [ ] **FACT-01**: A separate adversarial Haiku call verifies every claim maps to a named concept/author/year and returns pass/rewrite/reject
+- [ ] **FACT-01**: A separate adversarial Claude call (default claude-sonnet-5-5, independent of the claude-haiku-5-5 writer; model is a config constant) verifies every claim against the verified sources and returns pass/rewrite/reject
 - [ ] **FACT-02**: Scripts invoking known debunked/contested findings (myth denylist: power posing, ego depletion, Stanford prison experiment, learning styles, 10% brain, etc.) are rejected or reframed
 - [ ] **FACT-03**: Named studies are verified to exist via Crossref or Semantic Scholar; unverifiable citations are removed or softened
 - [ ] **FACT-04**: Each claim carries an evidence-strength label (one study / replicated / debated) justified by the verifier and reflected in narration
@@ -146,4 +146,4 @@
 
 ---
 *Requirements defined: 2026-11-30*
-*Last updated: 2026-12-02 — AUDIO-02/03 reworded (silencedetect snap, edge Ryan fallback; Whisper/Kokoro dropped per R-2, D-06)*
+*Last updated: 2026-12-03 — FACT-01 reworded: independent Sonnet fact-checker (R-1, plan 02-12). Earlier (2026-12-02): AUDIO-02/03 reworded (silencedetect snap, edge Ryan fallback; Whisper/Kokoro dropped per R-2, D-06)*

@@ -54,8 +54,8 @@ Research completed 2026-11-30 (informal, pre-roadmap):
 
 ## Constraints
 
-- **Budget**: Near zero — only Claude Haiku API (~$1–3/mo); free TTS; free GitHub Actions minutes
-- **Tech stack**: Remotion (React/TypeScript, Node) for rendering; Claude Haiku for script + fact-check; free TTS
+- **Budget**: Near zero — Claude API (~$1-3/mo Haiku scripts + ~$1/mo Sonnet fact-check, about $0.03/day); free TTS; free GitHub Actions minutes
+- **Tech stack**: Remotion (React/TypeScript, Node) for rendering; Claude Haiku (claude-haiku-5-5) for scripts; Claude Sonnet (claude-sonnet-5-5) as the independent adversarial fact-checker; free TTS
 - **Runtime**: GitHub Actions scheduled workflow — job must render + upload within free-tier limits and runner time caps
 - **Cadence**: 1 video/day (one cut) — avoids content-farm signals
 - **Platform APIs**: YouTube Data API v3 only; Google OAuth consent screen must be "In production" before minting the refresh token
@@ -69,7 +69,7 @@ Research completed 2026-11-30 (informal, pre-roadmap):
 | Remotion for rendering | Code-driven React video, native word-level captions, free for ≤3 people incl. automation | — Pending |
 | Motion graphics visual style | Consistent brand, no licensing issues, fully generatable in code | — Pending |
 | Fully hands-off publishing (user choice, against recommended review gate) | User wants zero manual effort; mitigated with automated fact-check, variation engine, and an optional review switch | ⚠️ Revisit |
-| Claude Haiku for scripts + fact-check | ~$1–3/mo, reliable writing quality within near-zero budget | — Pending |
+| Claude Haiku for scripts, Claude Sonnet for adversarial fact-check | Writer and checker on different models avoids circular fact-checking (Pitfall 6); checker adds ~$0.03/day | Decided 2026-12-02 (R-1) |
 | Free TTS (edge-tts or similar) | Near-zero budget; provides word boundaries for captions | — Pending |
 | GitHub Actions as runtime | Free, scheduled, no machine needs to stay on | — Pending |
 | ~~Two cuts per topic (~45s + 61–75s)~~ One ~45s cut per topic | TikTok dropped, so the >1 min cut has no destination; Shorts perform best <60s | ✓ Decided 2026-12-01 |

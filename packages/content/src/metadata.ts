@@ -1,5 +1,5 @@
 import { toUsSpelling } from "@pe/core";
-import type { Script, Source, Topic } from "@pe/core";
+import type { Script, Topic } from "@pe/core";
 import { seriesHashtag } from "./series";
 
 export const DISCLAIMER_LINE = "General psychology, not medical advice.";
@@ -16,6 +16,12 @@ function firstSentence(text: string): string {
 }
 
 function authorPart(authors: string): string {
+  // Backlog format "Family, Given; Family, Given" (and a lone "Family, Given"): count by ";".
+  const parts = authors.split(";").map((a) => a.trim()).filter(Boolean);
+  if (parts.length > 1 || parts[0]?.split(",").length === 2) {
+    const surname = (parts[0] ?? authors).split(",")[0]!.trim();
+    return parts.length > 1 ? `${surname} et al.` : surname;
+  }
   const names = authors
     .split(/;|&|\band\b|,/)
     .map((n) => n.trim())
@@ -25,9 +31,22 @@ function authorPart(authors: string): string {
   return names.length > 1 ? `${surname} et al.` : surname;
 }
 
-function sourceLine(s: Source): string {
-  return `${authorPart(s.authors)} (${s.year}). ${s.title}. ${s.venue}. https://doi.org/${s.doi}`;
+/** What a description citation needs; both topic `Source` and Crossref `VerifiedSource` fit. */
+export interface CitableSource {
+  authors: string;
+  year: number | null;
+  title: string;
+  venue: string;
+  doi: string;
 }
+
+function sourceLine(s: CitableSource): string {
+  // Crossref titles sometimes end with a period; avoid "Title.." in the description.
+  const title = s.title.trim().replace(/\.+$/, "");
+  return `${authorPart(s.authors)} (${s.year ?? "n.d."}). ${title}. ${s.venue}. https://doi.org/${s.doi}`;
+}
+
+const FURTHER_READING = "Further reading:";
 
 function conceptTags(conceptKey: string): string[] {
   const words = conceptKey.split("-").filter((w) => /^[a-z]+$/.test(w));
@@ -39,13 +58,24 @@ function conceptTags(conceptKey: string): string[] {
   return tags.slice(0, 2);
 }
 
+/**
+ * YouTube metadata (META-01, R-9). FACT-06: `cited` are the sources verified in this run that a
+ * supported claim cites, in claim order; `background` are the other verified sources, listed as
+ * "Further reading" only when nothing is cited. Only what the caller passes is listed, so an
+ * unverified source never appears. The legacy `sources` argument maps to `cited`.
+ */
 export function buildMetadata(args: {
   topic: Topic;
   script: Script;
-  sources: Source[];
+  cited?: CitableSource[];
+  background?: CitableSource[];
+  /** @deprecated plan 02-05 signature; treated as `cited`. */
+  sources?: CitableSource[];
   voice: { provider: string; voice: string };
 }): { title: string; description: string; hashtags: string[] } {
-  const { topic, script, sources } = args;
+  const { topic, script } = args;
+  const cited = args.cited ?? args.sources ?? [];
+  const background = args.background ?? [];
   const title = strip(topic.title);
   if (title.length >= 100) throw new Error(`title too long (${title.length} chars, max 99)`);
 
@@ -62,7 +92,11 @@ export function buildMetadata(args: {
     takeaway,
     "",
     "Sources:",
-    ...(sources.length ? sources.map((s) => strip(sourceLine(s))) : [NO_SOURCES_LINE]),
+    ...(cited.length
+      ? cited.map((s) => strip(sourceLine(s)))
+      : background.length
+        ? [FURTHER_READING, ...background.map((s) => strip(sourceLine(s)))]
+        : [NO_SOURCES_LINE]),
     "",
     `Series: ${strip(topic.series)}`,
     DISCLAIMER_LINE,
