@@ -86,6 +86,12 @@ describe("buildMetadata with verified sources (FACT-06)", () => {
     expect(m.hashtags.length).toBeLessThanOrEqual(5);
   });
 
+  it("does not double the period after a title that ends with one", () => {
+    const m = buildMetadata({ topic, script, cited: [{ ...cialdini, title: "A focus theory of normative conduct." }], voice });
+    expect(m.description).toContain("A focus theory of normative conduct. Journal of Personality");
+    expect(m.description).not.toContain("..");
+  });
+
   it("strips angle brackets from a source title", () => {
     const m = buildMetadata({ topic, script, cited: [{ ...cialdini, title: "A <focus> theory" }], voice });
     expect(m.description).toContain("A focus theory");

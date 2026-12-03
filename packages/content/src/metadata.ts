@@ -41,7 +41,9 @@ export interface CitableSource {
 }
 
 function sourceLine(s: CitableSource): string {
-  return `${authorPart(s.authors)} (${s.year ?? "n.d."}). ${s.title}. ${s.venue}. https://doi.org/${s.doi}`;
+  // Crossref titles sometimes end with a period; avoid "Title.." in the description.
+  const title = s.title.trim().replace(/\.+$/, "");
+  return `${authorPart(s.authors)} (${s.year ?? "n.d."}). ${title}. ${s.venue}. https://doi.org/${s.doi}`;
 }
 
 const FURTHER_READING = "Further reading:";
