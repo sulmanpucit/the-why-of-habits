@@ -59,3 +59,38 @@ Evidence: edge-tts passed 9/9 synthesis attempts from GitHub-hosted runner IPs a
 - https://github.com/sulmanpucit/the-why-of-habits/actions/runs/46797009274 (3/3)
 
 Action: Kokoro and Whisper alignment remain in Phase 2 (AUDIO-02/03); the edge provider is used on runners. No Kokoro code, packages, or lockfile changes were added in Phase 1.
+
+## Phase 2: neon beats (swangle) runner benchmark
+
+Date: 2026-12-03. Plan 02-16. Run 1: https://github.com/sulmanpucit/the-why-of-habits/actions/runs/47117863800 (branch `bench/phase2-neon`, commit 4cc1a8f, `ACTIVE_NEON_QUALITY = "full"`). The matrix now renders short45, short75, neon45 and neon75 at concurrency 2 and 4, and the determinism job also checks neon45 at concurrency 2. neon45 is the spike reproduction (16 beats, one per type). neon75 is the worst case (27 beats, every type, grid-fill x20 twice, people-group x5 twice, chain-reaction x7) on the short75 narration, which is now 83.7 s and 2511 frames of Brian audio.
+
+The D-05 criteria: neon75 at concurrency 2 must render in 1200 s or less with peak memory at or below 75%, and neon45 must be frame-identical across two renders at concurrency 2.
+
+### Comparison
+
+- Performance fits easily. neon75 c2 rendered in 162 s at 22.5% peak memory, 7.4x under the wall limit. That is 1.2x the flat short75 in the same run (134 s), and below the spike's local 245 s for 50 s at concurrency 4. Phase 1 flat short75 c2 took 93-137 s on 71.9 s of audio.
+- neon75 c4 (229 s) was slower than c2. Concurrency 2 stays the setting.
+- Determinism failed with the glow on. One background pixel at (233, 1698) differed by 1 level in a scattered subset of frames 1-28 between two identical renders (render warm-up under swangle with the container `drop-shadow`). x264 lookahead spread that over the whole first GOP, so framemd5 differed for frames 0-191 and matched for 192-1495. This reproduced locally. With `ACTIVE_NEON_QUALITY = "lean"` (no drop-shadow), two raw-frame probes over frames 0-60 were identical, and a full local `verify-determinism.sh fixtures/neon45 2` printed framemd5Equal, audioMd5Equal and fileHashEqual all true (local macOS, not the runner). Audio md5 was equal in every run.
+
+### Run 1 output (`node scripts/bench-gate.mjs out/bench-p2 47117863800 full`, verbatim)
+
+| Cut | Conc | Wall s | fps | Peak sys mem MB | Peak mem % | Frames | Duration s |
+|-----|------|--------|-----|-----------------|------------|--------|------------|
+| neon45 | 2 | 103.53 | 14.45 | 3278 of 15701 | 20.9 | 1496 | 49.9 |
+| neon45 | 4 | 101.9 | 14.68 | 3823 of 15701 | 24.3 | 1496 | 49.9 |
+| neon75 | 2 | 162.19 | 15.48 | 3525 of 15701 | 22.5 | 2511 | 83.7 |
+| neon75 | 4 | 228.77 | 10.98 | 3589 of 15983 | 22.5 | 2511 | 83.7 |
+| short45 | 2 | 93.89 | 15.93 | 3114 of 15701 | 19.8 | 1496 | 49.9 |
+| short45 | 4 | 84.52 | 17.7 | 3443 of 15701 | 21.9 | 1496 | 49.9 |
+| short75 | 2 | 133.65 | 18.79 | 3506 of 15701 | 22.3 | 2511 | 83.7 |
+| short75 | 4 | 162.82 | 15.42 | 3480 of 15983 | 21.8 | 2511 | 83.7 |
+
+Determinism neon45: framemd5Equal=false audioMd5Equal=true fileHashEqual=false (concurrency 2/2)
+
+Gate inputs: neon75 c2 wall 162.19 s (max 1200), peak mem 22.5% (max 75%), neon45 framemd5Equal=false
+
+D-05 gate: FAIL (quality=full, run 47117863800; neon45 framemd5Equal=false)
+
+### Lean re-run
+
+Pending. Plan 02-16 step 4 switched `ACTIVE_NEON_QUALITY` to "lean" and asks for one more CI run. That run was not dispatched, because every render-bench dispatch also runs the `tts-smoke` job's fal (ElevenLabs) step, and this execution was told not to call fal. The verdict line for the lean run will be pasted here verbatim from `node scripts/bench-gate.mjs <dir> <runId> lean`.
