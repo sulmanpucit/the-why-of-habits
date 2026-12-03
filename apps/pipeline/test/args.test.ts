@@ -3,7 +3,6 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { FactcheckLlmSchema, ScriptLlmSchema } from "@pe/core";
 import { describe, expect, it } from "vitest";
-import { z } from "zod";
 import { parseArgs } from "../src/args";
 import { OfflineLlm, OFFLINE_PLAN_PATH, offlineFetch } from "../src/dryrun/offline";
 
@@ -11,7 +10,7 @@ const ROOT = path.resolve(fileURLToPath(new URL("../../..", import.meta.url)));
 const FX = path.join(ROOT, "fixtures/dry-run");
 const readJson = (p: string) => JSON.parse(readFileSync(p, "utf8"));
 
-const req = (purpose: "script" | "factcheck", schema: z.ZodType<any>) => ({
+const req = (purpose: "script" | "factcheck", schema: { parse(v: unknown): any }) => ({
   purpose,
   model: "m",
   system: "s",
@@ -46,7 +45,7 @@ describe("offline adapters", () => {
     expect(await llm.parse(req("factcheck", FactcheckLlmSchema))).toEqual(
       FactcheckLlmSchema.parse(readJson(path.join(FX, "llm-factcheck-pass.json"))),
     );
-    await expect(llm.parse(req("script", z.object({ nope: z.string() })))).rejects.toThrow();
+    await expect(llm.parse(req("script", { parse: () => { throw new Error("schema mismatch"); } }))).rejects.toThrow();
   });
 
   it("offlineFetch serves Crossref fixtures and 404s everything else", async () => {
