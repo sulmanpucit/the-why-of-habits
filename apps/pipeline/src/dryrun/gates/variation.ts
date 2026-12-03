@@ -77,27 +77,23 @@ export function variationIssues(ctx: Pick<DryRunContext, "plan">, script: Script
     }
   }
 
-  // Loopable ending (VAR-05).
+  // Loopable ending (VAR-05). Every video loops since D-17, whatever plan.loop says.
   const lastNarration = scenes[scenes.length - 1]?.narration.trim() ?? "";
   const last = vis[vis.length - 1];
-  if (plan.loop) {
-    if (TERMINAL.test(lastNarration)) {
-      issues.push("variation: loop ending: the last sentence must stay open (no . ? or ! at the end) so it flows back into the hook");
+  if (TERMINAL.test(lastNarration)) {
+    issues.push("variation: loop ending: the last sentence must stay open (no . ? or ! at the end) so it flows back into the title question");
+  }
+  if (first && last && last !== first) {
+    const fs = subjectOf(first.spec);
+    const ls = subjectOf(last.spec);
+    if (last.spec.type !== first.spec.type || fs !== ls) {
+      issues.push(
+        `variation: loop ending: the last visual (${at(last)}, ${last.spec.type}${ls ? ` ${ls}` : ""}) must repeat the first visual's type and subject (${first.spec.type}${fs ? ` ${fs}` : ""})`,
+      );
     }
-    if (first && last && last !== first) {
-      const fs = subjectOf(first.spec);
-      const ls = subjectOf(last.spec);
-      if (last.spec.type !== first.spec.type || fs !== ls) {
-        issues.push(
-          `variation: loop ending: the last visual (${at(last)}, ${last.spec.type}${ls ? ` ${ls}` : ""}) must repeat the first visual's type and subject (${first.spec.type}${fs ? ` ${fs}` : ""})`,
-        );
-      }
-    }
-  } else if (lastNarration && !TERMINAL.test(lastNarration)) {
-    issues.push("variation: the last sentence must end with . ? or ! (this video does not loop)");
   }
 
-  // Hook pattern (VAR-03).
+  // Hook pattern (VAR-03): the twist line, sentence 2 of beat 0 (D-17).
   const hook = hookMatchesPattern(scenes[0]?.narration ?? "", plan.hookPattern);
   if (!hook.ok) issues.push(`variation: beat 0 ${hook.reason}`);
 

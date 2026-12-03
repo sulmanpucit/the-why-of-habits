@@ -3,8 +3,8 @@
  * gives the same plan. No Node imports and no clock (bundled by Remotion).
  *
  * Choices run in a fixed order, each excluding recent history and relaxing its window only when
- * nothing else remains: archetype+layout, hook pattern, hook beat, accent, music, loop, pacing,
- * beat shortlist. There is no palette: neon is fixed (D-04).
+ * nothing else remains: archetype+layout, hook pattern, hook beat, accent, music, pacing, beat
+ * shortlist. There is no palette: neon is fixed (D-04). Loop is always on (D-17).
  */
 import { BEAT_TYPES } from "./beats";
 import type { BeatType } from "./beats";
@@ -25,8 +25,6 @@ export const VARIATION_WINDOWS = {
   accent: 1,
   /** Music track not in the last N (D-09). */
   music: 8,
-  /** Target share of loopable endings (VAR-05). */
-  loopShare: 0.3,
   /** Beat types offered to the writer per video (D-03). */
   shortlistSize: 10,
   /** Least-recent-use window for the shortlist fill. */
@@ -71,8 +69,8 @@ export interface PlanWithNotes {
   relaxed: string[];
 }
 
+/** Every video loops (D-17), so there is no silent tail after the last word. */
 const LOOP_TAIL_MS = 0;
-const DEFAULT_TAIL_MS = 600;
 
 /** Archetypes the topic's evidence can carry (Pattern 5). A myth-check topic is always a myth flip. */
 function eligibleArchetypes(topic: ChoosePlanInput["topic"]): Archetype[] {
@@ -106,21 +104,6 @@ function filterOrRelax<T>(
 function lastIndex<R>(records: readonly R[], match: (r: R) => boolean): number {
   for (let i = records.length - 1; i >= 0; i--) if (match(records[i]!)) return i;
   return -1;
-}
-
-function chooseLoop(rng: Rng, history: readonly VariationHistoryRecord[]): boolean {
-  const prev = history[history.length - 1];
-  if (prev?.loop) return false;
-  // Never two in a row: a loop chance of share/(1-share) after a non-loop video gives the target share.
-  const target = VARIATION_WINDOWS.loopShare;
-  let p = target / (1 - target);
-  const recent = history.slice(-10);
-  if (recent.length >= 5) {
-    const share = recent.filter((r) => r.loop).length / recent.length;
-    if (share < target - 0.1) p = 0.8;
-    else if (share > target + 0.1) p = 0.1;
-  }
-  return rng() < p;
 }
 
 export function choosePlanWithNotes(input: ChoosePlanInput): PlanWithNotes {
@@ -171,10 +154,11 @@ export function choosePlanWithNotes(input: ChoosePlanInput): PlanWithNotes {
     );
   }
 
-  // 6. loop (VAR-05) and 7. pacing
-  const loop = chooseLoop(rng, history);
+  // 6. loop (VAR-05): always on since D-17, the payoff flows back into the title question.
+  // 7. pacing
+  const loop = true;
   const beats = 5 + Math.floor(rng() * 3);
-  const pacing = { beats, tailMs: loop ? LOOP_TAIL_MS : DEFAULT_TAIL_MS };
+  const pacing = { beats, tailMs: LOOP_TAIL_MS };
 
   // 8. beat shortlist: hook beat + least recently used types, the previous video's heavy types left out
   const size = VARIATION_WINDOWS.shortlistSize;
