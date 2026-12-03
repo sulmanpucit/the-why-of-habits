@@ -72,6 +72,12 @@ describe("checkDenylist (FACT-02, D-15)", () => {
     expect(checkDenylist(llm, opposites, denylist)[0]?.action).toBe("reject");
   });
 
+  it("allows a debunk-stance hook that only asks the myth as a question", () => {
+    const llm = withBeat(0, "Do opposites really attract?", "debunks");
+    expect(checkDenylist(llm, opposites, denylist)[0]?.action).toBe("allow");
+    expect(checkDenylist(withBeat(0, "Do opposites really attract?", "none"), opposites, denylist)[0]?.action).toBe("reject");
+  });
+
   it("rejects a debunk on a topic not listed for the entry", () => {
     const llm = withBeat(0, "Opposites attract? Actually, the research says otherwise.", "debunks");
     expect(checkDenylist(llm, chair, denylist)[0]?.action).toBe("reject");
