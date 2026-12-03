@@ -54,6 +54,12 @@ One dry-run command takes the next backlog topic and produces a finished ~45s Yo
   - Each one is framed as normal human behaviour, never as pathology and never as advice.
   - Every video description includes the standard line "General psychology, not medical advice."
 - **D-15: Myth-busting topics stay, and the fact-checker allows debunk framing.** A topic on the myth denylist passes only when the script clearly debunks the myth. If the myth is stated or implied as true, the script is rejected.
+- **D-17 (2026-12-03): Every script uses one fixed retention structure.** The owner rejected the test script's opening and approved this format with "go with this format".
+  1. **0–2 s, the question.** The script opens with the video title as a question, spoken word for word. The first word starts within 0.5 s. There is no intro and no "in this video".
+  2. **2–5 s, the open loop.** A twist line creates a curiosity gap. The rotating hook patterns from VAR-02 (contradiction, number, scenario, confession, nobody-tells-you) vary this line only. The question always comes first.
+  3. **5–35 s, the body.** It gives 2–3 quick reasons, and each one pays off on its own. A re-hook comes midway, for example "But here's the strange part…".
+  4. **35–45 s, the payoff.** It closes the open loop, and the final line flows back into the opening question so the video loops seamlessly.
+  The lint and hook check enforce two rules. The first sentence must equal the title question, ignoring case and punctuation. The second sentence must not answer the question outright.
 - **D-16: On-screen text, titles and descriptions use US spelling and $ for currency.**
 - **D-12: Tone is honest, light hedging.**
   - Narration wording follows the evidence: "research shows" only for robust findings, and "one study found" or "psychologists think" for weaker ones.
