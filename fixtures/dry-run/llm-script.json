@@ -1,7 +1,8 @@
 {
   "beats": [
-    {"role":"hook","narration":"Nobody asked you to push your chair in. You did anyway. Why?","visuals":[
-      {"type":"object-action","subject":"chair-table","subject2":"none","mode":"slide-in","label":"","label2":"","ticks":[],"count":0,"value":0,"flag":false}
+    {"role":"hook","narration":"Nobody asked you to push your chair in. You did anyway, why?","visuals":[
+      {"type":"object-action","subject":"chair-table","subject2":"none","mode":"slide-in","label":"","label2":"","ticks":[],"count":0,"value":0,"flag":false},
+      {"type":"eye","subject":"none","subject2":"none","mode":"watch","label":"","label2":"","ticks":[],"count":0,"value":0,"flag":false}
     ]},
     {"role":"habit","narration":"Standing up from a table can trigger a tiny routine that runs on autopilot. Your hands often move before you decide anything.","visuals":[
       {"type":"toggle-switch","subject":"none","subject2":"none","mode":"on","label":"AUTOPILOT","label2":"","ticks":[],"count":0,"value":0,"flag":false},

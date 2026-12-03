@@ -37,7 +37,7 @@ export async function checkCaptions(input: { props: VideoProps; videoDurationMs?
       problems.push(`page ${i} has ${p.tokens.length} tokens (1-${T.maxTokensPerPage})`);
     }
   });
-  const lastEnd = Math.max(0, ...captions.map((c) => c.endMs));
+  const lastEnd = Math.round(Math.max(0, ...captions.map((c) => c.endMs)));
   const videoMs = input.videoDurationMs ?? props.audioDurationMs + props.tailMs;
   if (lastEnd > videoMs) problems.push(`last caption ends at ${lastEnd} ms, after the video (${Math.round(videoMs)} ms)`);
   return r("captions", problems, `${pages.length} pages, ${captions.length} tokens, last ends ${lastEnd} ms`);
