@@ -1,6 +1,6 @@
 import { copyFile, mkdir } from "node:fs/promises";
 import path from "node:path";
-import { buildVideoProps } from "@pe/core";
+import { buildVideoProps, CaptionMeasureSchema } from "@pe/core";
 import { renderShort } from "@pe/render";
 import { writeArtifact } from "../artifacts";
 import type { DryRunContext } from "../context";
@@ -22,7 +22,15 @@ export async function renderStage(ctx: DryRunContext): Promise<void> {
 
   const out = path.join(ctx.outDir, "video.mp4");
   const t0 = Date.now();
-  await (ctx.deps.render ?? renderShort)(props, { publicDir, out, concurrency: ctx.opts.concurrency });
+  const result = await (ctx.deps.render ?? renderShort)(props, { publicDir, out, concurrency: ctx.opts.concurrency });
   ctx.videoPath = out;
+  // Plan 02-10: keep the Chrome caption measurement so QA judges overflow on real font metrics.
+  // A fake render (tests) returns void, and captionMeasure then stays undefined.
+  const measured = result ? CaptionMeasureSchema.safeParse(result.captionMeasure) : null;
+  if (measured?.success) {
+    ctx.props = { ...props, captionMeasure: measured.data };
+    await writeArtifact(ctx, "props.json", ctx.props);
+    log(ctx, `caption measure: ${measured.data.method}, widest ${measured.data.maxWidthPx}px, overflow ${measured.data.overflowPages.length}`);
+  }
   log(ctx, `rendered ${out} in ${((Date.now() - t0) / 1000).toFixed(1)}s (concurrency ${ctx.opts.concurrency})`);
 }

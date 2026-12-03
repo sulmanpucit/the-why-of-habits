@@ -21,4 +21,6 @@ jobs:
       - run: node scripts/check-remotion-pins.mjs
       - run: /bin/bash scripts/check-no-unseeded-random.sh
       - run: /bin/bash scripts/secret-scan.sh
+      # ffmpeg/ffprobe for the audio and QA tests (plan 02-10); otherwise they skip.
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - run: pnpm vitest run

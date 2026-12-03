@@ -2,15 +2,21 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { bundle } from "@remotion/bundler";
 import { renderMedia, selectComposition } from "@remotion/renderer";
-import type { VideoProps } from "@pe/core";
+import type { CaptionMeasure, VideoProps } from "@pe/core";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const entryPoint = path.resolve(here, "..", "..", "video", "src", "index.ts");
 
+/**
+ * What a render reports back. captionMeasure comes from the Short composition's calculateMetadata,
+ * which measures caption pages with real font metrics in Chrome (plan 02-10).
+ */
+export type RenderResult = { compositionProps: VideoProps; captionMeasure?: CaptionMeasure };
+
 export async function renderShort(
   props: VideoProps,
   opts: { publicDir: string; out: string; concurrency: number },
-): Promise<{ compositionProps: VideoProps }> {
+): Promise<RenderResult> {
   const serveUrl = await bundle({ entryPoint, publicDir: opts.publicDir });
   // R-3: software GL everywhere so local pixels match CI.
   const composition = await selectComposition({
@@ -35,5 +41,6 @@ export async function renderShort(
     outputLocation: opts.out,
     inputProps: props,
   });
-  return { compositionProps: composition.props as VideoProps };
+  const compositionProps = composition.props as VideoProps;
+  return { compositionProps, captionMeasure: compositionProps.captionMeasure };
 }

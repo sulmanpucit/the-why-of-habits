@@ -88,8 +88,9 @@ describe("lintScriptBase", () => {
   });
 
   it("flags the same beat type twice in a row, across beat boundaries too", () => {
-    const issues = lintBeats(withVisual(1, 0, { type: "object-action", subject: "chair", mode: "drop", label: "" }));
-    expect(issues.some((i) => i.includes("beat 0 visual 0 and beat 1 visual 0 are both object-action"))).toBe(true);
+    // The fixture hook ends on an eye visual (plan 02-10 split the hook into two units).
+    const issues = lintBeats(withVisual(1, 0, { type: "eye", subject: "none", mode: "blink", label: "" }));
+    expect(issues.some((i) => i.includes("beat 0 visual 1 and beat 1 visual 0 are both eye"))).toBe(true);
     expect(lintBeats(withVisual(3, 1, { type: "grid-fill" })).some((i) => i.includes("both grid-fill"))).toBe(true);
   });
 
