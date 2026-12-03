@@ -40,4 +40,9 @@ export type NeonAccent = (typeof NEON_ACCENTS)[number];
 /** "lean" drops the CSS drop-shadow glow (runner-gate fallback, plan 02-16, mirroring R-3). */
 export const NEON_QUALITY = ["full", "lean"] as const;
 export type NeonQuality = (typeof NEON_QUALITY)[number];
-export const ACTIVE_NEON_QUALITY: NeonQuality = "full";
+/**
+ * "lean" since plan 02-16: with the container drop-shadow on, swangle renders of neon45 flipped one
+ * background pixel by 1 level in a few of the first ~30 frames (render warm-up), so framemd5 differed
+ * between identical renders (CI run 47117863800). Lean renders were frame-identical.
+ */
+export const ACTIVE_NEON_QUALITY: NeonQuality = "lean";

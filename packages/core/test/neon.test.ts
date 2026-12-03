@@ -12,9 +12,9 @@ describe("neon tokens (D-04)", () => {
   it("accents are the fixed pair", () => {
     expect(NEON_ACCENTS).toEqual([NEON.accent, NEON.accent2]);
   });
-  it("matches the spike Midnight Glow theme and defaults to full quality", () => {
+  it("matches the spike Midnight Glow theme and has a valid quality (lean since the 02-16 runner gate)", () => {
     expect(NEON).toMatchObject({ ink: "#7FE7FF", accent: "#FF4FD8", accent2: "#B8FF5C", captionDim: "#5D6894", sw: 7, drawFrames: 15 });
     expect(NEON_QUALITY).toEqual(["full", "lean"]);
-    expect(ACTIVE_NEON_QUALITY).toBe("full");
+    expect(NEON_QUALITY).toContain(ACTIVE_NEON_QUALITY);
   });
 });

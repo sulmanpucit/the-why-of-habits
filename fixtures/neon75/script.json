@@ -1,0 +1,262 @@
+{
+  "id": "phone-check-no-buzz",
+  "title": "Why do we check our phone when nothing buzzed?",
+  "voice": "en-GB-RyanNeural",
+  "rate": "+12%",
+  "seed": "neon75-v1",
+  "accent": "#B8FF5C",
+  "scenes": [
+    {
+      "id": "hook",
+      "icon": "Smartphone",
+      "narration": "You are sitting there, and your hand reaches for your phone. It did not buzz. It did not ring. So why did you check it anyway?",
+      "visuals": [
+        {
+          "type": "object-action",
+          "params": {
+            "subject": "Smartphone",
+            "action": "slide-in"
+          }
+        },
+        {
+          "type": "crossed-out",
+          "params": {
+            "subject": "Bell",
+            "label": "No buzz"
+          }
+        },
+        {
+          "type": "copy-pair",
+          "params": {
+            "subject": "Bell"
+          }
+        },
+        {
+          "type": "kinetic-word",
+          "params": {
+            "word": "WHY",
+            "tag": "anyway"
+          }
+        }
+      ]
+    },
+    {
+      "id": "unpredictable",
+      "icon": "Bell",
+      "narration": "One idea comes from research on reward. When a reward arrives unpredictably, like a notification now and then, people tend to keep checking more often than when it arrives on a fixed schedule. Your phone sometimes has something good, and sometimes nothing, and that uncertainty can keep you looking.",
+      "visuals": [
+        {
+          "type": "icon-pulse",
+          "params": {
+            "subject": "Gift",
+            "rays": true
+          }
+        },
+        {
+          "type": "notification-badge",
+          "params": {
+            "subject": "Bell",
+            "count": 1
+          }
+        },
+        {
+          "type": "grid-fill",
+          "params": {
+            "subject": "Smartphone",
+            "count": 20,
+            "filled": 14,
+            "caption": "more checks"
+          }
+        },
+        {
+          "type": "transform",
+          "params": {
+            "from": "Smartphone",
+            "to": "Star"
+          }
+        },
+        {
+          "type": "eye",
+          "params": {
+            "mode": "watch",
+            "label": "keep looking"
+          }
+        }
+      ]
+    },
+    {
+      "id": "habit",
+      "icon": "Repeat",
+      "narration": "Habit plays a part too. If you have grabbed your phone during every short pause for years, the pause itself becomes the cue. Waiting in line, a quiet moment, or a slow part of a conversation can start the reach before you decide anything.",
+      "visuals": [
+        {
+          "type": "kinetic-word",
+          "params": {
+            "word": "HABIT",
+            "tag": "REASON 2"
+          }
+        },
+        {
+          "type": "timeline",
+          "params": {
+            "ticks": [
+              "year 1",
+              "year 5",
+              "now"
+            ],
+            "marker": "every pause"
+          }
+        },
+        {
+          "type": "closing-ring",
+          "params": {
+            "subject": "Hourglass"
+          }
+        },
+        {
+          "type": "people-group",
+          "params": {
+            "count": 5,
+            "highlight": 2,
+            "links": false
+          }
+        },
+        {
+          "type": "chain-reaction",
+          "params": {
+            "count": 7,
+            "startLabel": "slow pause",
+            "endLabel": "reach"
+          }
+        }
+      ]
+    },
+    {
+      "id": "boredom",
+      "icon": "Clock",
+      "narration": "Then there is boredom. Many people find an empty moment surprisingly hard. In some lab studies, people even chose to give themselves small electric shocks rather than sit alone with their thoughts for about 15 minutes. A phone is an easy escape.",
+      "visuals": [
+        {
+          "type": "progress-bar",
+          "params": {
+            "percent": 40,
+            "stall": true,
+            "subject": "Clock"
+          }
+        },
+        {
+          "type": "grid-fill",
+          "params": {
+            "subject": "User",
+            "count": 20,
+            "filled": 20,
+            "caption": "find it hard"
+          }
+        },
+        {
+          "type": "object-action",
+          "params": {
+            "subject": "Book",
+            "action": "drop",
+            "label": "lab studies"
+          }
+        },
+        {
+          "type": "icon-pulse",
+          "params": {
+            "subject": "Zap",
+            "rays": true
+          }
+        },
+        {
+          "type": "object-action",
+          "params": {
+            "subject": "DoorOpen",
+            "action": "grow",
+            "label": "easy escape"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fomo",
+      "icon": "Users",
+      "narration": "Add a fear of missing out. We are social animals, and an unseen message can feel like a loose end.",
+      "visuals": [
+        {
+          "type": "kinetic-word",
+          "params": {
+            "word": "FOMO",
+            "tag": "REASON 4"
+          }
+        },
+        {
+          "type": "people-group",
+          "params": {
+            "count": 5,
+            "highlight": 0,
+            "links": true
+          }
+        },
+        {
+          "type": "notification-badge",
+          "params": {
+            "subject": "Mail",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "tip",
+      "icon": "Lightbulb",
+      "narration": "A small trick is to notice the urge, and wait ten seconds before you act. Naming it often weakens the autopilot a little.",
+      "visuals": [
+        {
+          "type": "eye",
+          "params": {
+            "mode": "watch",
+            "label": "the urge"
+          }
+        },
+        {
+          "type": "counter",
+          "params": {
+            "to": 10,
+            "unit": "seconds",
+            "badge": "WAIT"
+          }
+        },
+        {
+          "type": "toggle-switch",
+          "params": {
+            "label": "AUTOPILOT",
+            "to": "off"
+          }
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "icon": "Brain",
+      "narration": "So the phantom check is not weakness. It is a brain doing what brains do, chasing a maybe.",
+      "visuals": [
+        {
+          "type": "crossed-out",
+          "params": {
+            "subject": "Dumbbell",
+            "label": "weakness"
+          }
+        },
+        {
+          "type": "icon-pulse",
+          "params": {
+            "subject": "Brain",
+            "rays": true
+          }
+        }
+      ]
+    }
+  ],
+  "layout": "left-third"
+}
