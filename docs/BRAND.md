@@ -1,5 +1,7 @@
 # Brand: The Why Of Habits (@TheWhyOfHabits)
 
+> **Current look: "Neon motion beats (2026-12-03)" below.** The Palette, Fonts and Scenes sections that follow describe the Phase 1 flat path, which still renders scripts without beats (fixtures, smoke). The clay palettes are retired.
+
 YouTube Shorts only (D-13/D-16). Source of truth in code: `packages/core/src/tokens.ts`. Components never hold literal colors or pixel values; the accent is a per-video prop (D-03).
 
 ## Palette
@@ -71,3 +73,48 @@ Earlier Ava measurements (Plan 07, superseded): +5% 44.5/73.3, +8% 43.3/71.3, +1
 ## Icon whitelist
 
 Armchair, Brain, Users, Eye, Clock, Smartphone, Hand, Home, DoorOpen, Lightbulb, Heart, MessageCircle, Repeat, Shield, Sparkles, Footprints, Coffee, Bell, Target, Puzzle. Enforced by `ScriptSchema` (`z.enum(ICON_NAMES)`) and `Record<IconName, LucideIcon>` in `packages/video/src/icons.ts`.
+
+## Neon motion beats (2026-12-03)
+
+The brand look since D-01..D-04 were revised: neon "Midnight Glow" line art, 100% Remotion, one animated vector beat per sentence (spike 001, owner-approved). Tokens live in `packages/core/src/neon.ts` (`NEON`); the renderer is `packages/video/src/neon` plus `packages/video/src/beats`. The clay palettes are retired.
+
+**Palette (fixed, no rotation)**
+
+| Token | Value | Use |
+|-------|-------|-----|
+| ink | `#7FE7FF` | Line art (cyan) |
+| accent | `#FF4FD8` | Main highlight (magenta) |
+| accent2 | `#B8FF5C` | Secondary highlight (lime) |
+| label | `#E8F7FF` | In-beat text |
+| fill / card | cyan at 10% / 6% | Shape and cell fills |
+| bg | `#1A2456` center, `#0A0F24` mid, `#05081A` edge | Radial gradient at 50% 55% |
+| grid | `#7FE7FF`, 90 px, opacity 0.18 (0.08 in the caption band), drifts 0.6 px/frame | Background |
+
+The video's accent prop picks which of magenta and lime leads; a seeded 25% of beats swap the two.
+
+**Type.** Space Grotesk 500/700 (`@remotion/google-fonts/SpaceGrotesk`), used for captions and in-beat labels. In-beat text stays at or below about 165 viewBox units (about 150 px).
+
+**Captions.** Same upper-third band and paging as before (CAPTION_BOX centerY 420). Space Grotesk 700, active word `#FFFFFF`, inactive words `#5D6894`, glow `0 0 18px rgba(127,231,255,0.45)`. The caption band is shaded so it is never brighter than `#0F1532`.
+
+**Beat box.** `BEAT_BOX = {left: 60, top: 680, size: 900}` (x 60-960, y 680-1580), an SVG with viewBox 0 0 1000 1000. Strokes draw on over 15 frames (7 units wide), elements pop from 0.85 on a damping-18 spring, and the only glow is one `drop-shadow(0 0 10px rgba(127,231,255,0.65))` on the beat container (off when `ACTIVE_NEON_QUALITY` is "lean"). Beats cross-fade over 10 frames, beat 0 is pre-rolled 8 frames, and each beat gets a seeded Ken Burns push (1.03-1.07) and drift (12-22 px). The per-video layout picks the enter grammar: center-hero zooms in, left-third and right-third slide in, high-angle rises. There is no hook title or callout overlay on the neon path.
+
+**The 16 beat types** (params from `BeatSpecSchema` only):
+
+- object-action: a subject slides in or out, drops, shakes, spins or grows, with an optional label (chair-table slide-in is the spike push-in).
+- crossed-out: the subject in a speech bubble, then an accent circle and slash, with an optional label.
+- eye: blinks, closes with rising Z's, or watches with a moving pupil, with an optional label.
+- kinetic-word: a word pops in letter by letter with an accent underline and an optional tag pill.
+- counter: a number counts 1 to `to` inside a rotating accent ring, with the unit and an optional badge.
+- chain-reaction: `count` dominoes topple in sequence, the last in accent, with start and end labels.
+- people-group: `count` figures with one highlighted, and optional dotted links between neighbours.
+- copy-pair: a large figure acts with the subject, then a small accent figure repeats it.
+- grid-fill: `count` cells holding the subject, the first `filled` light up in sequence, with an optional caption.
+- icon-pulse: the subject pulses with ripples and optional rays (Heart is a filled accent heart).
+- closing-ring: a ring draws to 80%, pauses, closes, then the subject pops in accent.
+- progress-bar: a bar fills to `percent`, jittering when stalled, with an optional subject above.
+- notification-badge: the subject swings while an accent badge counts 1 to `count`.
+- transform: the `from` subject shrinks aside, an arrow draws, and the `to` subject appears.
+- timeline: 2-4 labelled ticks, with the marker travelling and growing along the axis.
+- toggle-switch: a big switch flips to on (accent) or off, with its label below.
+
+Owner gallery: `pnpm exec tsx scripts/beat-stills.ts` renders one still per type to `out/stills/neon/`.

@@ -20,6 +20,7 @@ import {
   S,
   Subject,
   subjectHeight,
+  tint,
   Txt,
   useAt,
   usePop,
@@ -323,6 +324,111 @@ export const Transform: React.FC<BeatProps<"transform">> = ({ spec, durationInFr
       <S d={`M${tx} 480 m-200 0 a200 200 0 1 0 400 0 a200 200 0 1 0 -400 0`} delay={toAt} stroke={accent2} sw={NEON.sw * 0.9} dash="2 24" />
       <Subject subject={to} x={tx} y={480} size={toSize} delay={toAt} color={accent} />
       <Rays cx={tx} cy={480} r1={222} r2={262} n={8} delay={toAt + 10} color={accent2} phase={-Math.PI / 2 + Math.PI / 8} />
+    </>
+  );
+};
+
+// ---------------------------------------------------------------- people-group
+
+export const PeopleGroup: React.FC<BeatProps<"people-group">> = ({ spec, durationInFrames: D, accent, accent2 }) => {
+  const { count, highlight, links } = spec.params;
+  const at = useAt(D);
+  const s = count <= 2 ? 1.6 : count === 3 ? 1.45 : count === 4 ? 1.2 : 1.02;
+  const spacing = Math.min(330, 800 / (count - 1));
+  const floorY = 800;
+  const xs = Array.from({ length: count }, (_, k) => 500 + (k - (count - 1) / 2) * spacing);
+  const feet = (k: number) => (k === highlight ? floorY - 30 : floorY);
+  const sc = (k: number) => (k === highlight ? s * 1.1 : s);
+  const top = (k: number) => feet(k) - 250 * sc(k);
+  const linkAt = at(0.3, 18);
+  const hx = xs[highlight]!;
+  return (
+    <>
+      {xs.map((x, k) => (
+        <ellipse key={`sh${k}`} cx={x} cy={feet(k) + 6} rx={95 * sc(k)} ry={18 * sc(k)} fill={k === highlight ? tint(accent, 0.25) : NEON.card} />
+      ))}
+      <S
+        d={`M${hx} ${feet(highlight) + 6} m-${115 * sc(highlight)} 0 a${115 * sc(highlight)} ${26 * sc(highlight)} 0 1 0 ${230 * sc(highlight)} 0 a${115 * sc(highlight)} ${26 * sc(highlight)} 0 1 0 -${230 * sc(highlight)} 0`}
+        delay={at(0.22, 14)}
+        stroke={accent}
+        sw={NEON.sw * 0.9}
+      />
+      {links
+        ? xs.slice(0, -1).map((x, k) => {
+            const x2 = xs[k + 1]!;
+            const peak = Math.min(top(k), top(k + 1)) - 150;
+            return (
+              <S
+                key={`l${k}`}
+                d={`M${x} ${top(k) - 30} Q${(x + x2) / 2} ${peak} ${x2} ${top(k + 1) - 30}`}
+                delay={linkAt + k * 5}
+                dash="2 22"
+                stroke={accent2}
+                sw={NEON.sw * 1.1}
+              />
+            );
+          })
+        : null}
+      {xs.map((x, k) => (
+        <Figure key={k} x={x} y={feet(k)} s={sc(k)} delay={k * 5} tone={k === highlight ? accent : undefined} />
+      ))}
+      {!links ? <Rays cx={hx} cy={top(highlight) + 55 * sc(highlight)} r1={95 * sc(highlight)} r2={140 * sc(highlight)} n={5} delay={linkAt} color={accent2} phase={-Math.PI * 0.9} /> : null}
+    </>
+  );
+};
+
+// ---------------------------------------------------------------- closing-ring
+
+export const ClosingRing: React.FC<BeatProps<"closing-ring">> = ({ spec, durationInFrames: D, accent, accent2 }) => {
+  const { subject } = spec.params;
+  const f = useCurrentFrame();
+  const at = useAt(D);
+  const cy = 480;
+  const R = 310;
+  const draw = interpolate(f, [0, 18], [0, 0.8], { ...CLAMP, easing: Easing.inOut(Easing.cubic) });
+  const c0 = at(0.32, 22);
+  const c1 = Math.max(c0 + 8, at(0.5, 32));
+  const close = interpolate(f, [c0, c1], [0, 0.2], { ...CLAMP, easing: Easing.inOut(Easing.cubic) });
+  const p = draw + close;
+  const closed = p > 0.995;
+  const doneAt = c1 + 2;
+  const done = usePop(doneAt);
+  const size = fitSubject(subject, 330, 330);
+  // The gap marker blinks while the ring waits to close.
+  const gapBlink = f > 18 && f < c0 ? 0.4 + 0.6 * Math.abs(Math.sin((f - 18) / 4)) : 0;
+  const gapA = -Math.PI / 2 + 0.8 * Math.PI * 2;
+  const gapB = -Math.PI / 2 + Math.PI * 2;
+  return (
+    <>
+      <circle cx={500} cy={cy} r={R} fill="none" stroke={NEON.card} strokeWidth={NEON.sw * 2.4} />
+      <path
+        d={`M500 ${cy} m0 -${R} a${R} ${R} 0 1 1 -0.1 0`}
+        pathLength={1}
+        strokeDasharray={`${p} 1`}
+        fill="none"
+        stroke={closed ? accent : NEON.ink}
+        strokeWidth={NEON.sw * 2}
+        strokeLinecap="round"
+      />
+      <g opacity={gapBlink}>
+        <path
+          d={`M${500 + Math.cos(gapA) * R} ${cy + Math.sin(gapA) * R} A${R} ${R} 0 0 1 ${500 + Math.cos(gapB) * R} ${cy + Math.sin(gapB) * R}`}
+          fill="none"
+          stroke={accent2}
+          strokeWidth={NEON.sw * 0.8}
+          strokeDasharray="6 16"
+          strokeLinecap="round"
+        />
+      </g>
+      {f >= doneAt ? (
+        <>
+          <g opacity={Math.min(1, done)} transform={`translate(500 ${cy}) scale(${0.6 + 0.4 * done}) translate(-500 ${-cy})`}>
+            <circle cx={500} cy={cy} r={R - 40} fill={tint(accent, 0.12)} />
+          </g>
+          <Subject subject={subject} x={500} y={cy} size={size} delay={doneAt} color={accent} />
+          <Rays cx={500} cy={cy} r1={R + 40} r2={R + 95} n={12} delay={doneAt} color={accent2} />
+        </>
+      ) : null}
     </>
   );
 };

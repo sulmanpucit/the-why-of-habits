@@ -369,10 +369,12 @@ export const Rays: React.FC<{
   color: string;
   phase?: number;
   sw?: number;
-}> = ({ cx, cy, r1, r2, n = 8, delay = 0, color, phase = -Math.PI / 2, sw = NEON.sw * 1.2 }) => (
+  /** Angular span; a partial fan (< 2*PI) puts the first and last ray on its ends. */
+  span?: number;
+}> = ({ cx, cy, r1, r2, n = 8, delay = 0, color, phase = -Math.PI / 2, sw = NEON.sw * 1.2, span = Math.PI * 2 }) => (
   <>
     {Array.from({ length: n }).map((_, k) => {
-      const a = phase + (k / n) * Math.PI * 2;
+      const a = phase + (span >= Math.PI * 2 ? (k / n) * span : (k / Math.max(1, n - 1)) * span);
       return (
         <S
           key={k}
