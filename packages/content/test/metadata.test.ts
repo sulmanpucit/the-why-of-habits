@@ -27,9 +27,10 @@ describe("buildMetadata", () => {
 
   it("description layout", () => {
     const lines = m.description.split("\n");
-    expect(lines[0]).toBe("Nobody asked you to push your chair in.");
+    // D-17: the opening sentence is the title question.
+    expect(lines[0]).toBe("Why do people push their chair in when they leave?");
     expect(lines[1]).toBe("");
-    expect(lines[2]).toBe("Pushing a chair in costs almost nothing, so the cue is easy to follow.");
+    expect(lines[2]).toBe("So that little push isn't really about the chair.");
     expect(lines[4]).toBe("Sources:");
     expect(lines[5]).toBe("Keizer et al. (2008). The spreading of disorder. Science. https://doi.org/10.1126/science.1161405");
     expect(m.description).toContain("Series: Everyday Autopilot");

@@ -12,7 +12,6 @@ import { NEON, NEON_ACCENTS } from "./neon";
 import { ARCHETYPES, HOOK_PATTERNS, LAYOUTS, VariationPlanSchema } from "./plan";
 import type { Archetype, Layout, VariationPlan } from "./plan";
 import { hashSeed, mulberry32, pick } from "./rng";
-import type { Rng } from "./rng";
 
 export const VARIATION_WINDOWS = {
   /** No archetype+layout pair repeats within the last N videos (VAR-02). */

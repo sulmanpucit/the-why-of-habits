@@ -59,33 +59,29 @@ const NOUN2 = ["plan", "move", "reaction", "decision", "greeting", "glance", "pr
 const PREP = ["at", "near", "during", "after", "before", "around", "beside", "through"];
 const PLACE = ["home", "work", "lunch", "dinner", "school", "parties", "meetings", "breakfast", "sunrise", "bedtime", "weekends", "holidays", "concerts", "markets", "airports", "libraries"];
 
-const HOOK_PHRASE: Record<string, string> = {
-  "talk-to-pets-like-people": "talking to our pets",
-  "pushing-your-chair-in": "pushing the chair back in",
-  "hate-asking-for-help": "dodging a simple ask",
-  "why-people-ghost": "going quiet on people",
-  "never-post-photos": "skipping the photo post",
-};
-
-function hookSentence(pattern: string, phrase: string): string {
+/** D-17 twist lines (sentence 2), one per rotating hook pattern; none answers the question. */
+function twistSentence(pattern: string): string {
   switch (pattern) {
-    case "question":
-      return `Why do we keep ${phrase} without a second thought?`;
     case "number":
-      return `There are three quiet reasons behind ${phrase} daily.`;
+      return "There are three quiet reasons behind it.";
     case "nobody-tells-you":
-      return `Nobody tells you why ${phrase} feels so natural.`;
+      return "Nobody tells you what your brain gets out of it.";
     case "contradiction":
-      return `It changes nothing yet we keep ${phrase} anyway.`;
+      return "It looks pointless, yet almost everyone does it.";
     case "scenario":
-      return `You are halfway through your day and ${phrase} again.`;
+      return "You are halfway through your day when it happens again.";
     default:
-      return `We all catch ourselves ${phrase} more than we admit.`;
+      return "Admit it, you have done this without wondering why.";
   }
 }
 
+/** The D-17 mid-video re-hook, placed in beat 3 (inside the middle third for 5-7 beats). */
+const REHOOK = "But here's the strange part.";
+const REHOOK_BEAT = 3;
+
 interface Ask {
   slug: string;
+  opening: string;
   beats: number;
   shortlist: string[];
   hookBeat: string;
@@ -101,6 +97,7 @@ function parsePrompt(user: string): Ask {
   const shortlist = [...user.matchAll(/^- ([a-z-]+): /gm)].map((m) => m[1]!).filter((t) => (BEAT_TYPES as readonly string[]).includes(t));
   return {
     slug: topic.slug,
+    opening: /^Opening sentence, word for word: "(.*)"$/m.exec(user)![1]!,
     beats: Number(/Write exactly (\d+) beats/.exec(user)![1]),
     shortlist,
     hookBeat: /The first visual of beat 0 must be ([a-z-]+)\./.exec(user)![1]!,
@@ -126,10 +123,10 @@ const ROLES = (n: number): string[] => {
   return ["hook", "habit", "concept", ...mid, "payoff"];
 };
 
-/** Sentences per beat: the hook gets one, the rest share `total - 1` round robin. */
+/** Sentences per beat: the hook gets two (title question + twist), the rest share `total - 2` round robin. */
 function sentenceCounts(beats: number, total: number): number[] {
-  const counts = Array.from({ length: beats }, (_, i) => (i === 0 ? 1 : 0));
-  for (let k = 0; k < total - 1; k++) counts[1 + (k % (beats - 1))]!++;
+  const counts = Array.from({ length: beats }, (_, i) => (i === 0 ? 2 : 0));
+  for (let k = 0; k < total - 2; k++) counts[1 + (k % (beats - 1))]!++;
   return counts;
 }
 
@@ -140,12 +137,14 @@ function narrations(ask: Ask, counts: number[], salt: string): string[] {
     const used = new Set<string>();
     const evidenceBeat = 2;
     const out = counts.map((n, i) => {
-      if (i === 0) return hookSentence(ask.hookPattern, HOOK_PHRASE[ask.slug] ?? "doing this small thing");
+      // D-17: the spoken title question, then the twist for the planned hook pattern.
+      if (i === 0) return `${ask.opening} ${twistSentence(ask.hookPattern)}`;
       const s = Array.from({ length: n }, () => `${bodySentence(rng, used)}.`);
       if (i === evidenceBeat) s[0] = `One study found that ${s[0]![0]!.toLowerCase()}${s[0]!.slice(1)}`;
+      if (i === REHOOK_BEAT) s[0] = REHOOK;
       return s.join(" ");
     });
-    if (ask.loop) out[out.length - 1] = out[out.length - 1]!.replace(/\.$/, "");
+    out[out.length - 1] = out[out.length - 1]!.replace(/\.$/, ""); // every video loops (D-17)
     const len = out.join(" ").length;
     if (len >= 620 && len <= 740) return out;
     if (attempt > 500) throw new Error("generator could not hit the length window");
@@ -153,13 +152,13 @@ function narrations(ask: Ask, counts: number[], salt: string): string[] {
 }
 
 function writeScript(ask: Ask, salt: string, countsOverride?: number[]) {
-  const counts = countsOverride ?? sentenceCounts(ask.beats, 13);
+  const counts = countsOverride ?? sentenceCounts(ask.beats, 14);
   const text = narrations(ask, counts, salt);
   const rest = ask.shortlist.filter((t) => t !== ask.hookBeat);
   const units = counts.reduce((a, b) => a + b, 0);
   const types = [ask.hookBeat];
   for (let k = 1; k < units; k++) types.push(rest[(k - 1) % rest.length]!);
-  if (ask.loop) types[units - 1] = ask.hookBeat;
+  types[units - 1] = ask.hookBeat; // the last visual repeats the first (loop)
   let u = 0;
   const roles = ROLES(ask.beats);
   return {
@@ -273,6 +272,15 @@ describe("consecutive dry runs differ (VAR-01..05)", () => {
       expect(typesOf(props[i])).not.toEqual(typesOf(props[i - 1]));
     }
     for (let i = 0; i < 3; i++) expect(typesOf(props[i])[0]).toBe(plans[i].hookBeat);
+    // D-17: every run opens with its title question, rotates only the twist, and loops.
+    for (let i = 0; i < 3; i++) {
+      const title = TOPICS.find((t) => results[i]!.runId.endsWith(t.slug))!.title;
+      const llmScript = readJson(path.join(results[i]!.outDir, "script.llm.json"));
+      expect(llmScript.beats[0].narration.startsWith(`${title} `)).toBe(true);
+      expect(plans[i].hookPattern).not.toBe("question");
+      expect(plans[i].loop).toBe(true);
+      expect(llmScript.beats.at(-1).narration).not.toMatch(/[.?!]$/);
+    }
 
     const history = readJson(path.join(h.stateDir, "history.json")).records;
     expect(history.length).toBe(3);
@@ -288,7 +296,13 @@ describe("consecutive dry runs differ (VAR-01..05)", () => {
     const run1Plan = { ...plans[0] };
     delete run1Plan.relaxed;
     const run1Script = readJson(path.join(results[0]!.outDir, "script.llm.json"));
-    h.setWriter(() => run1Script);
+    // Only the D-17 opener follows this run's topic title, so the format lint passes and the
+    // similarity gate is what sends it back.
+    h.setWriter((ask) => {
+      const copy = structuredClone(run1Script);
+      copy.beats[0].narration = copy.beats[0].narration.replace(/^.*?\? /, `${ask.opening} `);
+      return copy;
+    });
     const r4 = await h.run("2026-12-06", { record: false, planOverride: run1Plan });
     expect(r4.exitCode).toBe(11);
     expect(h.calls()).toBe(3);
