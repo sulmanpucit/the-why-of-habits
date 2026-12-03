@@ -87,8 +87,8 @@ Plans:
 
 **Wave 4** *(blocked on Wave 3 completion)*
 
-- [ ] 02-09-PLAN.md — Deterministic fact gates: myth denylist with debunk mode, hedging/banned/citation/care lint, Crossref + OpenAlex + S2 with seeded cache
-- [ ] 02-11-PLAN.md — Seeded variation engine with history windows, hook library + hook beat, beat-type shortlist, loop endings, similarity gate (narration + beat sequence), consecutive-run proof
+- [x] 02-09-PLAN.md — Deterministic fact gates: myth denylist with debunk mode, hedging/banned/citation/care lint, Crossref + OpenAlex + S2 with seeded cache
+- [x] 02-11-PLAN.md — Seeded variation engine with history windows, hook library + hook beat, beat-type shortlist, loop endings, similarity gate (narration + beat sequence), consecutive-run proof
 - [ ] 02-14-PLAN.md — ANTHROPIC_API_KEY checkpoint (R-7) + one live Haiku `script` smoke (incl. neon beat visuals), prompt-only tuning
 - [ ] 02-15-PLAN.md — Neon beat library 2/3: Remotion renderer (ported spike prims, 16 beat components, BeatFrame, neon background, Space Grotesk captions), Short routes beats, clay path retired, gallery stills
 
@@ -138,6 +138,6 @@ Plans:
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation, Render Feasibility & Platform Unblocking | 7/7 | Complete   | 2026-12-02 |
-| 2. Content Engine & Audio (Local Dry Run) | 7/16 | In Progress|  |
+| 2. Content Engine & Audio (Local Dry Run) | 9/16 | In Progress|  |
 | 3. Orchestration & YouTube Publishing | 0/TBD | Not started | - |
 | 4. Hardening & Growth | 0/TBD | Not started | - |
