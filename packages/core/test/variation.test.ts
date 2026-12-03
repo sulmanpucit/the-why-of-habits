@@ -116,10 +116,28 @@ describe("choosePlan", () => {
     }
   });
 
-  it("VAR-03: no hook pattern repeats within 3 runs and all 6 appear in 40", () => {
-    const plans = simulate(40);
-    for (const w of windows(plans, 3)) expect(new Set(w.map((p) => p.hookPattern)).size).toBe(w.length);
-    expect(new Set(plans.map((p) => p.hookPattern))).toEqual(new Set(HOOK_PATTERNS));
+  it("VAR-03: no hook pattern repeats within 3 runs and all 5 appear in 40 (no question pattern, D-17)", () => {
+    for (const prefix of ["sim", "other", "third"]) {
+      const plans = simulate(40, TRACKS, prefix);
+      for (const w of windows(plans, 3)) expect(new Set(w.map((p) => p.hookPattern)).size).toBe(w.length);
+      expect(new Set(plans.map((p) => p.hookPattern))).toEqual(new Set(HOOK_PATTERNS));
+      expect(plans.some((p) => (p.hookPattern as string) === "question")).toBe(false);
+    }
+  });
+
+  it("a legacy question hook in history does not break rotation", () => {
+    const legacy: Rec = {
+      archetype: "countdown",
+      layout: "left-third",
+      hookPattern: "question",
+      accent: NEON.accent,
+      musicTrack: "generated",
+      loop: false,
+      beatTypes: ["eye", "counter", "timeline"],
+      pacingBeats: 5,
+    };
+    const p = choosePlan({ seed: "legacy-q", topic: topicAt(0), history: [legacy], musicTrackIds: [] });
+    expect(HOOK_PATTERNS).toContain(p.hookPattern);
   });
 
   it("accent alternates and the first run uses NEON.accent", () => {
@@ -171,10 +189,10 @@ describe("choosePlan", () => {
     const prev: Rec = {
       archetype: "countdown",
       layout: "left-third",
-      hookPattern: "question",
+      hookPattern: "number",
       accent: NEON.accent,
       musicTrack: "generated",
-      loop: false,
+      loop: true,
       beatTypes: ["counter", "eye", "counter", "timeline", "counter", "eye", "grid-fill"],
       pacingBeats: 5,
     };
@@ -185,18 +203,17 @@ describe("choosePlan", () => {
     }
   });
 
-  it("VAR-05: loop in 20-40% of 40 runs, never twice in a row, tailMs follows loop", () => {
+  it("VAR-05 under D-17: every video loops with no tail, and pacing stays 5-7 beats", () => {
+    expect(VARIATION_WINDOWS).not.toHaveProperty("loopShare");
     for (const prefix of ["sim", "other", "third"]) {
       const plans = simulate(40, TRACKS, prefix);
-      const loops = plans.filter((p) => p.loop).length;
-      expect(loops, prefix).toBeGreaterThanOrEqual(8);
-      expect(loops, prefix).toBeLessThanOrEqual(16);
-      for (let i = 1; i < plans.length; i++) expect(plans[i - 1]!.loop && plans[i]!.loop).toBe(false);
       for (const p of plans) {
-        expect(p.pacing.tailMs).toBe(p.loop ? 0 : 600);
+        expect(p.loop).toBe(true);
+        expect(p.pacing.tailMs).toBe(0);
         expect(p.pacing.beats).toBeGreaterThanOrEqual(5);
         expect(p.pacing.beats).toBeLessThanOrEqual(7);
       }
+      expect(new Set(plans.map((p) => p.pacing.beats)).size).toBe(3);
     }
   });
 
@@ -239,7 +256,7 @@ describe("choosePlan", () => {
       history.push({
         archetype: "myth-flip",
         layout: ["center-hero", "left-third", "right-third", "high-angle"][i % 4]!,
-        hookPattern: HOOK_PATTERNS[i]!,
+        hookPattern: HOOK_PATTERNS[i % HOOK_PATTERNS.length]!,
         accent: NEON.accent,
         musicTrack: "generated",
         loop: false,

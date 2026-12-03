@@ -20,10 +20,13 @@ describe("Phase 2 contracts", () => {
     expect(() => VariationPlanSchema.parse(DEFAULT_PLAN)).not.toThrow();
     expect(new Set(SCENE_TYPES).size).toBe(12);
     expect(ARCHETYPES.length).toBe(5);
-    expect(HOOK_PATTERNS.length).toBe(6);
-    for (const h of ["contradiction", "question", "scenario", "nobody-tells-you", "number"]) {
+    // D-17: the title question always opens, so "question" is no longer a rotating hook pattern.
+    expect(HOOK_PATTERNS.length).toBe(5);
+    for (const h of ["contradiction", "scenario", "nobody-tells-you", "number", "confession"]) {
       expect(HOOK_PATTERNS).toContain(h);
     }
+    expect(HOOK_PATTERNS).not.toContain("question");
+    expect(DEFAULT_PLAN.hookPattern).not.toBe("question");
   });
   it("keeps Phase 1 fixtures parsing with unchanged props shape", () => {
     for (const f of ["short45", "short75", "smoke"]) {
