@@ -68,7 +68,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        cut: [short45, short75]
+        cut: [short45, short75, neon45, neon75]
         conc: [2, 4]
     steps:
       - uses: actions/checkout@v7
@@ -125,3 +125,14 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: /bin/bash scripts/verify-determinism.sh fixtures/short45 2
+      - name: Determinism neon45
+        run: |
+          mkdir -p bench
+          set -o pipefail
+          /bin/bash scripts/verify-determinism.sh fixtures/neon45 2 | tail -n 1 | tee bench/determinism-neon45.json
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: determinism-neon45
+          path: bench/determinism-neon45.json
+          retention-days: 7
