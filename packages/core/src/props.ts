@@ -1,5 +1,6 @@
 import { buildCaptionPages, restoreDisplayWords } from "./captionPages";
-import type { Script, VideoProps, WordTiming } from "./schemas";
+import type { PropBeat, Script, VideoProps, WordTiming } from "./schemas";
+import { countWords, splitBeats } from "./text";
 
 const countTokens = (s: string): number => s.split(/\s+/).filter(Boolean).length;
 
@@ -32,6 +33,8 @@ export function buildVideoProps(script: Script, words: WordTiming[], audioDurati
     };
   });
 
+  const beats = script.scenes.some((sc) => sc.visuals) ? buildBeats(script, words, audioDurationMs) : undefined;
+
   return {
     seed: script.seed,
     accent: script.accent,
@@ -46,5 +49,34 @@ export function buildVideoProps(script: Script, words: WordTiming[], audioDurati
     scenes,
     captions,
     captionPages: buildCaptionPages(captions),
+    ...(beats ? { beats } : {}),
   };
+}
+
+/** One beat per splitBeats unit; a word cursor walks the TTS timings (same logic as scenes). */
+function buildBeats(script: Script, words: WordTiming[], audioDurationMs: number): PropBeat[] {
+  const lastIdx = words.length - 1;
+  let cursor = 0;
+  const out: PropBeat[] = [];
+  for (const scene of script.scenes) {
+    const units = splitBeats(scene.narration);
+    units.forEach((text, k) => {
+      const n = Math.max(1, countWords(text));
+      const first = Math.min(cursor, lastIdx);
+      const last = Math.min(cursor + n - 1, lastIdx);
+      const visual = scene.visuals?.[k];
+      if (visual) {
+        out.push({
+          id: `${scene.id}-u${k}`,
+          sceneId: scene.id,
+          text,
+          startMs: out.length === 0 ? 0 : (words[first]?.startMs ?? 0),
+          endMs: words[last]?.endMs ?? audioDurationMs,
+          visual,
+        });
+      }
+      cursor += n;
+    });
+  }
+  return out;
 }

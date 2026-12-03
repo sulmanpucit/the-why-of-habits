@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { BEAT_ROLES, EVIDENCE_LABELS, SCENE_TYPES } from "./plan";
-import { ICON_NAMES } from "./tokens";
+import { BEAT_ROLES, EVIDENCE_LABELS } from "./plan";
+import { LlmVisualSchema } from "./beats";
 
 // LLM-facing schemas: flat, every field required, enums for choices, sentinels instead of optional.
 
@@ -9,13 +9,8 @@ export const ScriptLlmSchema = z.object({
     z.object({
       role: z.enum(BEAT_ROLES),
       narration: z.string(),
-      scene_type: z.enum(SCENE_TYPES),
-      icon: z.enum(ICON_NAMES),
-      callout_kind: z.enum(["none", "count", "pill"]),
-      callout_value: z.number(),
-      callout_prefix: z.string(),
-      callout_label: z.string(),
-      callout_text: z.string(),
+      /** One flat visual per splitBeats(narration) unit, in order (D-02, D-03). */
+      visuals: z.array(LlmVisualSchema),
     }),
   ),
   claims: z.array(

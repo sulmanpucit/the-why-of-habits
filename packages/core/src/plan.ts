@@ -1,6 +1,8 @@
 import { z } from "zod";
-import { BRAND } from "./tokens";
+import { BEAT_TYPES } from "./beats";
+import { NEON, NEON_ACCENTS } from "./neon";
 
+/** @deprecated clay, superseded by neon beats (D-01 revised) */
 export const SCENE_TYPES = [
   "table-chair",
   "phone-desk",
@@ -23,8 +25,11 @@ export const ARCHETYPES = [
   "countdown",
 ] as const;
 export const HOOK_PATTERNS = ["contradiction", "question", "scenario", "nobody-tells-you", "number", "confession"] as const;
+/** Neon transition grammar (plan 02-15): center-hero zoom-in, left-third slide from left, right-third slide from right, high-angle rise from below. */
 export const LAYOUTS = ["center-hero", "left-third", "right-third", "high-angle"] as const;
+/** @deprecated clay, superseded by neon beats (D-01 revised) */
 export const CAMERA_RIGS = ["orbit", "dolly-in", "dolly-out", "crane-down", "truck-left", "truck-right"] as const;
+/** @deprecated clay, superseded by neon beats (D-01 revised) */
 export const PALETTE_IDS = ["warm-pastel", "dark-moody", "sage-cream", "dusk-blue"] as const;
 export const EVIDENCE_LABELS = ["robust", "mixed", "single", "speculative"] as const;
 export const BEAT_ROLES = ["hook", "habit", "concept", "evidence", "payoff"] as const;
@@ -38,22 +43,34 @@ export type PaletteId = (typeof PALETTE_IDS)[number];
 export type EvidenceLabel = (typeof EVIDENCE_LABELS)[number];
 export type BeatRole = (typeof BEAT_ROLES)[number];
 
-export const VariationPlanSchema = z.object({
-  seed: z.string(),
-  archetype: z.enum(ARCHETYPES),
-  hookPattern: z.enum(HOOK_PATTERNS),
-  layout: z.enum(LAYOUTS),
-  palette: z.enum(PALETTE_IDS),
-  accent: z.string().regex(/^#[0-9a-fA-F]{6}$/),
-  pacing: z.object({
-    beats: z.number().int().min(5).max(7),
-    tailMs: z.number().int().min(0).max(1200),
-  }),
-  loop: z.boolean(),
-  sceneShortlist: z.array(z.enum(SCENE_TYPES)).length(6),
-  /** A music track id or the sentinel "generated". */
-  musicTrack: z.string(),
-});
+export const VariationPlanSchema = z
+  .object({
+    seed: z.string(),
+    archetype: z.enum(ARCHETYPES),
+    hookPattern: z.enum(HOOK_PATTERNS),
+    layout: z.enum(LAYOUTS),
+    /** One of the fixed neon accents (D-04); the neon colours themselves never rotate. */
+    accent: z.enum(NEON_ACCENTS),
+    pacing: z.object({
+      beats: z.number().int().min(5).max(7),
+      tailMs: z.number().int().min(0).max(1200),
+    }),
+    loop: z.boolean(),
+    /** Beat types the writer may use this video (D-03). */
+    beatShortlist: z.array(z.enum(BEAT_TYPES)).min(8).max(16),
+    /** Type of the first visual of beat 0. */
+    hookBeat: z.enum(BEAT_TYPES),
+    /** A music track id or the sentinel "generated". */
+    musicTrack: z.string(),
+  })
+  .superRefine((p, ctx) => {
+    if (new Set(p.beatShortlist).size !== p.beatShortlist.length) {
+      ctx.addIssue({ code: "custom", path: ["beatShortlist"], message: "beatShortlist must not repeat a beat type" });
+    }
+    if (!p.beatShortlist.includes(p.hookBeat)) {
+      ctx.addIssue({ code: "custom", path: ["hookBeat"], message: "hookBeat must be one of beatShortlist" });
+    }
+  });
 export type VariationPlan = z.infer<typeof VariationPlanSchema>;
 
 export const DEFAULT_PLAN: VariationPlan = {
@@ -61,10 +78,10 @@ export const DEFAULT_PLAN: VariationPlan = {
   archetype: "scenario-mechanism-reframe",
   hookPattern: "question",
   layout: "center-hero",
-  palette: "dark-moody",
-  accent: BRAND.accent,
+  accent: NEON.accent,
   pacing: { beats: 6, tailMs: 600 },
   loop: false,
-  sceneShortlist: SCENE_TYPES.slice(0, 6) as unknown as VariationPlan["sceneShortlist"],
+  beatShortlist: [...BEAT_TYPES],
+  hookBeat: "object-action",
   musicTrack: "generated",
 };

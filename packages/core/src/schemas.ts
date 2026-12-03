@@ -1,6 +1,8 @@
 import { z } from "zod";
 import { ICON_NAMES } from "./tokens";
 import { BEAT_ROLES, CAMERA_RIGS, LAYOUTS, PALETTE_IDS, SCENE_TYPES } from "./plan";
+import { BeatSpecSchema } from "./beats";
+import { splitBeats } from "./text";
 
 export const WordTimingSchema = z.object({
   text: z.string(),
@@ -51,6 +53,8 @@ export const SceneSchema = z.object({
   callout: CalloutSchema.optional(),
   sceneType: z.enum(SCENE_TYPES).optional(),
   role: z.enum(BEAT_ROLES).optional(),
+  /** Neon beats (D-02): one visual per splitBeats(narration) unit, in order. */
+  visuals: z.array(BeatSpecSchema).optional(),
 });
 
 export const ScriptSchema = z
@@ -81,6 +85,28 @@ export const ScriptSchema = z
         message: "scene 0 cannot have a callout: hook title occupies the callout band",
       });
     }
+    const withVisuals = script.scenes.filter((sc) => sc.visuals !== undefined).length;
+    if (withVisuals === 0) return;
+    script.scenes.forEach((sc, i) => {
+      if (sc.visuals === undefined) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["scenes", i, "visuals"],
+          message: "every scene needs visuals once any scene has them",
+        });
+        return;
+      }
+      const units = splitBeats(sc.narration);
+      if (sc.visuals.length !== units.length) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["scenes", i, "visuals"],
+          message: `expected ${units.length} visuals (one per unit), got ${sc.visuals.length}; units: ${units
+            .map((u, k) => `${k + 1}) ${u}`)
+            .join(" ")}`,
+        });
+      }
+    });
   });
 
 export const CaptionSchema = z.object({
@@ -97,6 +123,16 @@ export const CaptionPageSchema = z.object({
   durationMs: z.number(),
   fontSize: z.number(),
   tokens: z.array(z.object({ text: z.string(), fromMs: z.number(), toMs: z.number() })),
+});
+
+/** One on-screen beat with word-timed bounds (D-02). id = "<sceneId>-u<k>". */
+export const PropBeatSchema = z.object({
+  id: z.string(),
+  sceneId: z.string(),
+  text: z.string(),
+  startMs: z.number(),
+  endMs: z.number(),
+  visual: BeatSpecSchema,
 });
 
 export const VideoPropsSchema = z.object({
@@ -123,6 +159,8 @@ export const VideoPropsSchema = z.object({
   loop: z.boolean().optional(),
   captions: z.array(CaptionSchema),
   captionPages: z.array(CaptionPageSchema),
+  /** Present only when the script carries visuals (neon path). */
+  beats: z.array(PropBeatSchema).optional(),
 });
 
 export type Callout = z.infer<typeof CalloutSchema>;
@@ -131,3 +169,4 @@ export type TtsConfig = z.infer<typeof TtsConfigSchema>;
 export type WordTiming = z.infer<typeof WordTimingSchema>;
 export type Caption = z.infer<typeof CaptionSchema>;
 export type VideoProps = z.infer<typeof VideoPropsSchema>;
+export type PropBeat = z.infer<typeof PropBeatSchema>;
