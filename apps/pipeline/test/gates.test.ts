@@ -68,6 +68,7 @@ describe("dry-run artifacts", () => {
       loudness: { integratedLufs: -14.1, truePeakDb: -1.8 },
       sync: { ok: true, snapped: 3, issues: [] },
     };
+    ctx.props = { scenes: [] } as any;
     await writeSummary(ctx);
     const md = readFileSync(path.join(outDir, "summary.md"), "utf8");
     expect(md).toContain("Voice fallback: elevenlabs-fal -> edge (fal 503)");

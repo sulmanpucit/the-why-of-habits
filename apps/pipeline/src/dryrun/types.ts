@@ -47,6 +47,8 @@ export interface AudioStageResult {
   musicTrack: string;
   loudness: { integratedLufs: number; truePeakDb: number } | null;
   sync: { ok: boolean; snapped: number; issues: string[] };
+  /** Leading silence removed before timing snap (SCRIPT-03); optional for injected test stages. */
+  trimmedMs?: number;
 }
 
 /** An audio stage that cannot produce any voice throws an Error whose `name` is "TtsUnavailableError". */
