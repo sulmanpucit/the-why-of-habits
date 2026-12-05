@@ -33,13 +33,15 @@ describe("runScriptLoop", () => {
     expect(r.ok && r.attempts).toBe(2);
     expect(generate.mock.calls[0][0]).toEqual([]);
     expect(generate.mock.calls[1][0]).toEqual(["[lint] too long"]);
+    expect(generate.mock.calls[0][2]).toBeUndefined();
+    expect(generate.mock.calls[1][2]).toBe(llm);
     expect(r.gateLog).toEqual([
       { attempt: 1, gate: "lint", status: "rewrite", issues: ["too long"] },
       { attempt: 2, gate: "lint", status: "pass", issues: [] },
     ]);
   });
 
-  it("exhausts after 3 attempts with last failing gate exit code", async () => {
+  it("exhausts after 5 attempts with last failing gate exit code", async () => {
     const generate = vi.fn().mockResolvedValue(llm);
     const g1 = gate("lint", 10, [pass]);
     const g2 = gate("fact", 11, [{ status: "rewrite", issues: ["x"] }]);
@@ -48,10 +50,10 @@ describe("runScriptLoop", () => {
     if (!r.ok) {
       expect(r.reason).toBe("exhausted");
       expect(r.exitCode).toBe(11);
-      expect(r.attempts).toBe(3);
+      expect(r.attempts).toBe(5);
       expect(r.gate).toBe("fact");
     }
-    expect(generate).toHaveBeenCalledTimes(3);
+    expect(generate).toHaveBeenCalledTimes(5);
   });
 
   it("reject ends immediately", async () => {

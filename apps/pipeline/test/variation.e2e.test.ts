@@ -305,10 +305,10 @@ describe("consecutive dry runs differ (VAR-01..05)", () => {
     });
     const r4 = await h.run("2026-12-06", { record: false, planOverride: run1Plan });
     expect(r4.exitCode).toBe(11);
-    expect(h.calls()).toBe(3);
+    expect(h.calls()).toBe(5);
     const log4 = readJson(path.join(r4.outDir, "run.json")).gateLog;
     const sim4 = log4.filter((g: any) => g.gate === "similarity");
-    expect(sim4.length).toBe(3);
+    expect(sim4.length).toBe(5);
     expect(sim4.every((g: any) => g.status === "rewrite")).toBe(true);
     expect(sim4[0].issues.some((i: string) => i.startsWith("similarity: trigram"))).toBe(true);
 

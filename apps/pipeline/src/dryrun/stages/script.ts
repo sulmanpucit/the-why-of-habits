@@ -23,7 +23,7 @@ async function loadReused(ctx: DryRunContext, reuse: string): Promise<ScriptLlm>
 /** Script generation + gate loop. Gates run before any TTS or render spend (T-02-06-5). */
 export async function scriptStage(ctx: DryRunContext): Promise<void> {
   const { topic, plan, opts, deps } = ctx;
-  const generate = async (feedback: string[], attempt: number): Promise<ScriptLlm> => {
+  const generate = async (feedback: string[], attempt: number, previous?: ScriptLlm): Promise<ScriptLlm> => {
     if (attempt === 1 && opts.reuse) {
       log(ctx, `reusing script.llm.json from ${opts.reuse}`);
       return loadReused(ctx, opts.reuse);
@@ -32,7 +32,7 @@ export async function scriptStage(ctx: DryRunContext): Promise<void> {
       purpose: "script",
       model: SCRIPT_MODEL,
       system: SCRIPT_SYSTEM,
-      user: buildScriptPrompt(topic, plan, feedback),
+      user: buildScriptPrompt(topic, plan, feedback, previous),
       schema: ScriptLlmSchema as never,
       effort: SCRIPT_EFFORT,
       maxTokens: SCRIPT_MAX_TOKENS,

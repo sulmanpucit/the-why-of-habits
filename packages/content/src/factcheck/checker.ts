@@ -35,6 +35,7 @@ const neutralize = (s: string): string => s.replace(/<\s*\/?\s*untrusted_source[
 function sourceBlock(s: VerifiedSource): string {
   return [
     `<untrusted_source index="${s.index}">`,
+    `Authors: ${neutralize(s.authors)}`,
     `Title: ${neutralize(s.title)}`,
     `Year: ${s.year ?? "unknown"}`,
     `Venue: ${neutralize(s.venue)}`,

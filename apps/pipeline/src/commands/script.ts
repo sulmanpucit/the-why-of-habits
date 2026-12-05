@@ -31,12 +31,12 @@ export async function run(args: string[]): Promise<void> {
 
   const client = new AnthropicLlmClient();
   const result = await runScriptLoop({
-    generate: (feedback) =>
+    generate: (feedback, _attempt, previous) =>
       client.parse<ScriptLlm>({
         purpose: "script",
         model: SCRIPT_MODEL,
         system: SCRIPT_SYSTEM,
-        user: buildScriptPrompt(topic, plan, feedback),
+        user: buildScriptPrompt(topic, plan, feedback, previous),
         schema: ScriptLlmSchema,
         effort: SCRIPT_EFFORT,
         maxTokens: SCRIPT_MAX_TOKENS,

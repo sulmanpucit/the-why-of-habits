@@ -1,5 +1,6 @@
 import type { Script, ScriptLlm } from "@pe/core";
 import { LlmUnusableError } from "./llm";
+import { SCRIPT_MAX_ATTEMPTS } from "./models";
 
 export interface GateResult {
   status: "pass" | "rewrite" | "reject";
@@ -46,13 +47,13 @@ export type ScriptLoopResult =
 const LLM_EXIT_CODE = 14;
 
 export async function runScriptLoop(opts: {
-  generate: (feedback: string[], attempt: number) => Promise<ScriptLlm>;
+  generate: (feedback: string[], attempt: number, previous?: ScriptLlm) => Promise<ScriptLlm>;
   toScript: (llm: ScriptLlm) => Script;
   gates: ScriptGate[];
   maxAttempts?: number;
   log?: (m: string) => void;
 }): Promise<ScriptLoopResult> {
-  const maxAttempts = opts.maxAttempts ?? 3;
+  const maxAttempts = opts.maxAttempts ?? SCRIPT_MAX_ATTEMPTS;
   const log = opts.log ?? (() => {});
   const gateLog: GateLogEntry[] = [];
   let feedback: string[] = [];
@@ -63,7 +64,8 @@ export async function runScriptLoop(opts: {
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     let llm: ScriptLlm;
     try {
-      llm = await opts.generate(feedback, attempt);
+      // The draft that drew this feedback, so a rewrite revises it instead of starting over.
+      llm = await opts.generate(feedback, attempt, lastLlm);
     } catch (err) {
       if (!(err instanceof LlmUnusableError)) throw err;
       const issues = [err.message];

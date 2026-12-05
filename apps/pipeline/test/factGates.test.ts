@@ -116,13 +116,13 @@ describe("fact gates in the dry run (FACT-02, FACT-03, FACT-04, SCRIPT-04)", () 
     expect(run.gateLog.some((g: any) => g.gate === "lint" && g.status === "reject")).toBe(true);
   });
 
-  it("(c) a medical script is rewritten with care feedback and exhausts after 3 attempts", async () => {
+  it("(c) a medical script is rewritten with care feedback and exhausts after 5 attempts", async () => {
     const t = setup("llm-script-medical.json");
     const res = await runDryRun(t.options, t.deps);
     expect(res.exitCode).toBe(10);
-    expect(t.generateCalls()).toBe(3);
+    expect(t.generateCalls()).toBe(5);
     const run = readJson(path.join(t.outDir, "run.json"));
-    expect(run.attempts).toBe(3);
+    expect(run.attempts).toBe(5);
     expect(readFileSync(path.join(t.outDir, "summary.md"), "utf8")).toContain("exhausted");
     for (const p of t.prompts.slice(1)) {
       expect(p).toContain("Fix these issues");

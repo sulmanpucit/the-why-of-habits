@@ -79,6 +79,19 @@ describe("AnthropicLlmClient", () => {
   });
 });
 
+describe("buildScriptPrompt rewrites", () => {
+  it("includes the previous draft and revise-only instructions when feedback is given", () => {
+    const p = buildScriptPrompt(topic, plan, ["[lint] too long"], { beats: [{ narration: "OLD DRAFT LINE" }] });
+    expect(p).toContain("<previous_draft>");
+    expect(p).toContain("OLD DRAFT LINE");
+    expect(p).toContain("Revise it; do not start over.");
+  });
+
+  it("omits the draft block on the first attempt", () => {
+    expect(buildScriptPrompt(topic, plan)).not.toContain("<previous_draft>");
+  });
+});
+
 describe("models", () => {
   it("default IDs", () => {
     if (!process.env.SCRIPT_MODEL) expect(SCRIPT_MODEL).toBe("claude-haiku-5-5");

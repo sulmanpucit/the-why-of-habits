@@ -128,19 +128,19 @@ describe("adversarial checker loop (FACT-01, FACT-05, FACT-06)", () => {
     expect(prompts[1]).toContain("payoff does not answer the hook");
   });
 
-  it("(c) always rewrite: exhausts after 3 attempts, fails closed with an alert and no TTS spend", async () => {
+  it("(c) always rewrite: exhausts after 5 attempts, fails closed with an alert and no TTS spend", async () => {
     const err = stderrSpy();
     const t = setup({ checker: fx("llm-factcheck-rewrite.json") });
     const res = await t.run();
     expect(res.exitCode).toBe(10);
     expect(res.cleared).toBe(false);
     const run = readJson(path.join(t.outDir, "run.json"));
-    expect(run.attempts).toBe(3);
+    expect(run.attempts).toBe(5);
     expect(run.cleared).toBe(false);
     const stderr = err.mock.calls.map((c) => String(c[0])).join("");
-    expect(stderr).toContain("FACT-CHECK FAILED CLOSED: exhausted after 3 attempt(s) (checker): checker: claim 1 unsupported");
+    expect(stderr).toContain("FACT-CHECK FAILED CLOSED: exhausted after 5 attempt(s) (checker): checker: claim 1 unsupported");
     const md = readFileSync(path.join(t.outDir, "summary.md"), "utf8");
-    expect(md.startsWith("## Fact-check failed closed\n\nFACT-CHECK FAILED CLOSED: exhausted after 3 attempt(s) (checker)")).toBe(true);
+    expect(md.startsWith("## Fact-check failed closed\n\nFACT-CHECK FAILED CLOSED: exhausted after 5 attempt(s) (checker)")).toBe(true);
     expect(t.audioCalls()).toBe(0);
     expect(existsSync(path.join(t.outDir, "narration.mp3"))).toBe(false);
     expect(existsSync(path.join(t.outDir, "metadata.json"))).toBe(false);

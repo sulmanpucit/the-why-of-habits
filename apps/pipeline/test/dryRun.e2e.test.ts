@@ -233,7 +233,7 @@ describe("dry run end to end (OPS-08)", { timeout: 20_000 }, () => {
     const res = await runDryRun({ ...t.options, record: true }, t.deps);
     expect(res.exitCode).toBe(10);
     expect(res.cleared).toBe(false);
-    expect(calls).toBe(3);
+    expect(calls).toBe(5);
     expect(t.renders.length).toBe(0);
     const topic = readJson(path.join(t.stateDir, "topics.json")).topics.find((x: any) => x.slug === SLUG);
     expect(topic.status).toBe("queued");
