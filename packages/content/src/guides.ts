@@ -40,10 +40,10 @@ export const REHOOK_PHRASES = [
 ] as const;
 
 export const HEDGING_RUBRIC =
-  'Hedging: say "research shows" only for robust claims. For single, mixed or speculative claims use "one study found" or "psychologists think". Never write "science proves" or "studies prove". Do not put evidence labels on screen.';
+  'Hedging: say "research shows" only for robust claims. For single, mixed or speculative claims use "one study found" or "psychologists think". Match each hedge to the strength you give that claim: robust -> "research shows"; single -> "one study found"; mixed or speculative -> "psychologists think" or "can". Put the hedge in the same beat as the claim. If unsure, mark the claim single and write "one study found". Never write "science proves" or "studies prove". Do not put evidence labels on screen.';
 
 export const CARE_RULES =
-  'Care rules: frame the behavior as normal. No pathology or clinical labels, no diagnosis, no medical claims, and no advice or "you should".';
+  'Care rules: frame the behavior as normal. No pathology or clinical labels, no diagnosis, no medical claims, and no advice or "you should". Never write the word "disorder", even for a messy place: say "mess", "clutter" or "rule breaking" instead.';
 
 /** One line per neon beat type: when to use it and which flat visual fields matter (D-03). */
 export const BEAT_GUIDES: Record<BeatType, string> = {

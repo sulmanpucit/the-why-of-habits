@@ -1,3 +1,4 @@
+import Anthropic from "@anthropic-ai/sdk";
 import { describe, expect, it, vi } from "vitest";
 import { z } from "zod";
 import type { VariationPlan } from "@pe/core";
@@ -30,9 +31,9 @@ const req = {
 };
 
 describe("AnthropicLlmClient", () => {
-  it("calls messages.parse with output_config and returns parsed_output", async () => {
-    const parse = vi.fn().mockResolvedValue({ stop_reason: "end_turn", parsed_output: { a: "x" } });
-    const c = new AnthropicLlmClient({ messages: { parse } });
+  it("calls messages.stream with output_config and returns parsed_output", async () => {
+    const parse = vi.fn().mockReturnValue({ finalMessage: () => Promise.resolve({ stop_reason: "end_turn", parsed_output: { a: "x" } }) });
+    const c = new AnthropicLlmClient({ messages: { stream: parse } });
     expect(await c.parse(req)).toEqual({ a: "x" });
     const arg = parse.mock.calls[0][0];
     expect(arg.model).toBe("claude-haiku-5-5");
@@ -45,24 +46,30 @@ describe("AnthropicLlmClient", () => {
   });
 
   it.each(["refusal", "max_tokens"])("throws LlmUnusableError on %s", async (stop) => {
-    const parse = vi.fn().mockResolvedValue({ stop_reason: stop, parsed_output: { a: "x" } });
-    const c = new AnthropicLlmClient({ messages: { parse } });
+    const parse = vi.fn().mockReturnValue({ finalMessage: () => Promise.resolve({ stop_reason: stop, parsed_output: { a: "x" } }) });
+    const c = new AnthropicLlmClient({ messages: { stream: parse } });
     const err = await c.parse(req).catch((e) => e);
     expect(err).toBeInstanceOf(LlmUnusableError);
     expect(err.stopReason).toBe(stop);
   });
 
   it("throws on null parsed_output", async () => {
-    const parse = vi.fn().mockResolvedValue({ stop_reason: "end_turn", parsed_output: null });
-    await expect(new AnthropicLlmClient({ messages: { parse } }).parse(req)).rejects.toBeInstanceOf(LlmUnusableError);
+    const parse = vi.fn().mockReturnValue({ finalMessage: () => Promise.resolve({ stop_reason: "end_turn", parsed_output: null }) });
+    await expect(new AnthropicLlmClient({ messages: { stream: parse } }).parse(req)).rejects.toBeInstanceOf(LlmUnusableError);
+  });
+
+  it("treats an unparseable (truncated) structured reply as LlmUnusableError", async () => {
+    const parse = vi.fn().mockReturnValue({ finalMessage: () => Promise.reject(new Anthropic.AnthropicError("Failed to parse structured output as JSON: Unterminated string")) });
+    const err = await new AnthropicLlmClient({ messages: { stream: parse } }).parse(req).catch((e) => e);
+    expect(err).toBeInstanceOf(LlmUnusableError);
   });
 
   it("redacts the API key in errors", async () => {
     const prev = process.env.ANTHROPIC_API_KEY;
     process.env.ANTHROPIC_API_KEY = "sk-test-secret-123";
     try {
-      const parse = vi.fn().mockRejectedValue(new Error("bad key sk-test-secret-123 here"));
-      const err = await new AnthropicLlmClient({ messages: { parse } }).parse(req).catch((e) => e);
+      const parse = vi.fn().mockReturnValue({ finalMessage: () => Promise.reject(new Error("bad key sk-test-secret-123 here")) });
+      const err = await new AnthropicLlmClient({ messages: { stream: parse } }).parse(req).catch((e) => e);
       expect(err.message).toContain("***");
       expect(err.message).not.toContain("sk-test-secret-123");
     } finally {
@@ -92,7 +99,8 @@ describe("buildScriptPrompt", () => {
     expect(p).toContain("- toggle-switch:");
     expect(p).not.toContain("- object-action:");
     expect(p).toContain("The first visual of beat 0 must be counter.");
-    expect(p).toContain("Never use the same type twice in a row.");
+    expect(p).toContain("Never use the same type twice in a row");
+    expect(p).toContain("at most 3 times in the whole script");
     expect(p).toContain("one visual per sentence");
     expect(p).toContain("sentences of 4-12 words");
     expect(p).toContain("do not join clauses with commas");
