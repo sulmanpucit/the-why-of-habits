@@ -26,8 +26,14 @@ const track = (id: string, over: Partial<MusicTrack> = {}): MusicTrack => ({
 const manifest = (...tracks: MusicTrack[]): MusicManifest => ({ version: 1, tracks });
 
 describe("loadMusicManifest", () => {
-  it("loads the committed empty manifest", async () => {
-    expect((await loadMusicManifest(path.join(root, "assets/music"))).tracks).toHaveLength(0);
+  it("loads the committed CC0 pack and every file matches its sha256", async () => {
+    const dir = path.join(root, "assets/music");
+    const m = await loadMusicManifest(dir);
+    expect(m.tracks.length).toBeGreaterThanOrEqual(12);
+    for (const t of m.tracks) {
+      expect(t.license).toBe("CC0-1.0");
+      expect(await verifyTrackFile(t, dir)).toBe(true);
+    }
   });
 });
 

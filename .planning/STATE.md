@@ -66,6 +66,7 @@ Decisions are logged in PROJECT.md Key Decisions table.
 - [Phase 1]: YouTube unverified-project privacy conflict between research files; resolve with live public test upload.
 - [Phase 1]: Open decisions: public vs private repo, one job vs two for render/publish, re-confirm Remotion license.
 - [Phase 2]: edge-tts may be blocked from runner IPs (Kokoro becomes primary if so).
+- [Phase 3] Check YouTube Studio Checks for Content ID claims on the first uploads; block claimed tracks in assets/music/licenses.json
 
 ### Quick Tasks Completed
 
