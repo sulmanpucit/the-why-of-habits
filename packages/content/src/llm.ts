@@ -25,7 +25,7 @@ export class AnthropicLlmClient implements LlmClient {
   private readonly client: ParseCapable;
 
   constructor(client?: ParseCapable) {
-    this.client = client ?? (new Anthropic({ maxRetries: 3, timeout: 60_000 }) as unknown as ParseCapable);
+    this.client = client ?? (new Anthropic({ maxRetries: 3, timeout: 180_000 }) as unknown as ParseCapable);
   }
 
   async parse<T>(req: Parameters<LlmClient["parse"]>[0]): Promise<T> {
