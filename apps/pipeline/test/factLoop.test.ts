@@ -102,7 +102,7 @@ const stderrSpy = () => vi.spyOn(process.stderr, "write").mockImplementation(() 
 afterEach(() => vi.restoreAllMocks());
 
 describe("adversarial checker loop (FACT-01, FACT-05, FACT-06)", () => {
-  it("(a) a pass clears, cites only verified sources, and uses Sonnet for the check and Haiku for the script", async () => {
+  it("(a) a pass clears, cites only verified sources, and uses Sonnet for the check and for the script", async () => {
     const t = setup({});
     const res = await t.run();
     expect(res.exitCode).toBe(0);
@@ -110,7 +110,7 @@ describe("adversarial checker loop (FACT-01, FACT-05, FACT-06)", () => {
     expect(meta.description).toContain("https://doi.org/10.1037/0022-3514.58.6.1015");
     expect(meta.description).not.toContain(UNVERIFIED_DOI);
     expect(t.requests.find((r) => r.purpose === "factcheck").model).toBe("claude-sonnet-5-5");
-    expect(t.requests.find((r) => r.purpose === "script").model).toBe("claude-haiku-5-5");
+    expect(t.requests.find((r) => r.purpose === "script").model).toBe("claude-sonnet-5-5");
     const fc = readJson(path.join(t.outDir, "factcheck.json"));
     expect(fc.checker).toHaveLength(1);
     expect(fc.checker[0]).toMatchObject({ attempt: 1, model: "claude-sonnet-5-5", status: "pass" });

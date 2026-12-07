@@ -112,7 +112,7 @@ describe("dry run end to end (OPS-08)", { timeout: 20_000 }, () => {
     expect(run.voice).toBe("Brian");
     expect(run.provider).toBe("elevenlabs-fal");
     expect(t.requests[0].purpose).toBe("script");
-    expect(t.requests[0].model).toBe("claude-haiku-5-5");
+    expect(t.requests[0].model).toBe("claude-sonnet-5-5");
     const after = ["topics.json", "history.json"].map((f) => readFileSync(path.join(t.stateDir, f)));
     expect(after[0].equals(before[0])).toBe(true);
     expect(after[1].equals(before[1])).toBe(true);

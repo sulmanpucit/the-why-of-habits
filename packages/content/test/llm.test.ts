@@ -94,7 +94,7 @@ describe("buildScriptPrompt rewrites", () => {
 
 describe("models", () => {
   it("default IDs", () => {
-    if (!process.env.SCRIPT_MODEL) expect(SCRIPT_MODEL).toBe("claude-haiku-5-5");
+    if (!process.env.SCRIPT_MODEL) expect(SCRIPT_MODEL).toBe("claude-sonnet-5-5");
     if (!process.env.FACTCHECK_MODEL) expect(FACTCHECK_MODEL).toBe("claude-sonnet-5-5");
   });
 });
