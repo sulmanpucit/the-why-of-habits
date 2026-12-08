@@ -17,6 +17,7 @@ export const CHECKER_SYSTEM = [
   "Your job is to find why this script is wrong: myths, failed replications, overclaims, causal leaps, invented or mismatched sources, medical or advice content, pathologizing language, an unpaid hook.",
   "Judge claims only against the provided source records. Do not use outside memory to rescue a claim; if the records do not support it, it is unsupported.",
   "Distinguish descriptive, correlational and causal claims. A correlation or a single study never supports causal or universal wording.",
+  "Hedged links are allowed: the records rarely test the everyday habit itself, so a sentence that links a finding to the habit is acceptable when it is clearly marked as an inference (\"psychologists think\", \"may\", \"might\", \"could\", \"a likely reason\") and does not misstate the finding. Do not flag such a sentence as a causal_leap, overclaim or unsupported claim. Flag the link only when it is stated as fact, as proven, or as what a study found.",
   "Label each claim robust/mixed/single/speculative and justify the label in one sentence.",
   "robust = replicated or meta-analytic support in the records; mixed = support with failed or smaller replications; single = one study; speculative = adjacent research or theory only.",
   'myth_stance: "asserts" if any beat states or implies a popular myth as true, "debunks" if the script clearly presents a myth as not supported, otherwise "none".',
@@ -105,6 +106,13 @@ export async function runChecker(
 }
 
 const HONORED_REJECT = new Set(["myth", "fabricated_source", "medical"]);
+/**
+ * Wording-level issues (owner decision 2026-12-07, "block serious only"): they drive rewrites on
+ * every attempt, but on the final attempt they no longer block when nothing serious remains.
+ * Serious = unsupported claims, source mismatch, overclaim, causal leap, myth, fabricated source,
+ * medical or advice wording. Those always block.
+ */
+const MINOR_TYPES = new Set(["hedging", "payoff", "spelling"]);
 const CARE_TYPES = new Set(["medical", "advice"]);
 
 /**
@@ -118,9 +126,11 @@ export function decideCheck(
   report: FactcheckLlm,
   topic: Topic,
   denyHits: DenylistHit[],
-): Pick<GateResult, "status" | "issues"> {
+  opts: { final?: boolean } = {},
+): Pick<GateResult, "status" | "issues"> & { accepted?: string[] } {
   const rejects: string[] = [];
   const rewrites: string[] = [];
+  const minor: string[] = [];
   const debunkConfirmed = report.myth_stance === "debunks";
 
   if (report.myth_stance === "asserts") rejects.push("checker: myth asserted as true by the script");
@@ -149,9 +159,9 @@ export function decideCheck(
     const r = byIndex.get(k);
     if (!r) rewrites.push(`checker: claim ${k} was not reviewed against the sources`);
     else if (!r.supported) rewrites.push(`checker: claim ${k} unsupported: ${r.justification}`);
-    else if (STRENGTH[c.evidence] > STRENGTH[r.label]) rewrites.push(`checker: claim ${k} is ${r.label}; hedge accordingly`);
+    else if (STRENGTH[c.evidence] > STRENGTH[r.label]) minor.push(`checker: claim ${k} is ${r.label}; hedge accordingly`);
   });
-  if (!report.hook_paid_off) rewrites.push("checker: payoff does not answer the hook");
+  if (!report.hook_paid_off) minor.push("checker: payoff does not answer the hook");
   for (const i of report.issues) {
     if (CARE_TYPES.has(i.type)) rewrites.push(`care: beat ${i.beat_index}: ${i.detail} ${i.fix}`.trim());
   }
@@ -159,13 +169,18 @@ export function decideCheck(
     for (const i of report.issues) {
       if (CARE_TYPES.has(i.type) || i.type === "fabricated_source") continue;
       if (report.verdict === "reject" && HONORED_REJECT.has(i.type)) continue;
-      rewrites.push(`checker: ${i.type} at beat ${i.beat_index}: ${i.fix}`);
+      (MINOR_TYPES.has(i.type) ? minor : rewrites).push(`checker: ${i.type} at beat ${i.beat_index}: ${i.fix}`);
     }
   }
 
   const dedupe = (xs: string[]) => [...new Set(xs)];
-  if (rejects.length) return { status: "reject", issues: dedupe([...rejects, ...rewrites]) };
-  if (rewrites.length) return { status: "rewrite", issues: dedupe(rewrites) };
+  if (rejects.length) return { status: "reject", issues: dedupe([...rejects, ...rewrites, ...minor]) };
+  if (rewrites.length) return { status: "rewrite", issues: dedupe([...rewrites, ...minor]) };
+  if (minor.length) {
+    // Final attempt with only wording notes left: pass, and record the notes for owner review.
+    if (opts.final) return { status: "pass", issues: [], accepted: dedupe(minor) };
+    return { status: "rewrite", issues: dedupe(minor) };
+  }
   // A rewrite or downgraded reject verdict with no actionable issue still rewrites (never fail open).
   if (report.verdict !== "pass") return { status: "rewrite", issues: [`checker: verdict ${report.verdict} without detail; tighten claims and hedging`] };
   return { status: "pass", issues: [] };

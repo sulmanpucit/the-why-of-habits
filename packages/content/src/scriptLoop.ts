@@ -80,6 +80,20 @@ export async function runScriptLoop(opts: {
     let script: Script;
     try {
       script = opts.toScript(llm);
+    } catch (first) {
+      // One in-attempt repair for a mapping slip (e.g. one visual short): it does not use up an attempt.
+      const repairIssues = [`[map] mapping: ${first instanceof Error ? first.message : String(first)}`];
+      gateLog.push({ attempt, gate: "map-repair", status: "rewrite", issues: repairIssues.map((i) => i.slice(6)) });
+      log(`attempt ${attempt}: mapping slip, one repair call`);
+      try {
+        llm = await opts.generate(repairIssues, attempt, llm);
+        lastLlm = llm;
+      } catch (err) {
+        if (!(err instanceof LlmUnusableError)) throw err;
+      }
+    }
+    try {
+      script = opts.toScript(llm);
     } catch (err) {
       const issues = [`mapping: ${err instanceof Error ? err.message : String(err)}`];
       gateLog.push({ attempt, gate: "map", status: "rewrite", issues });

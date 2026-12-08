@@ -13,6 +13,8 @@ const usLabels = (v: LlmVisual): LlmVisual => ({
 /** Flat LLM visuals -> typed BeatSpecs, one per splitBeats unit. Errors become `[map]` rewrite feedback. */
 function mapVisuals(b: Beat, i: number): BeatSpec[] {
   const units = splitBeats(b.narration);
+  // Extra visuals beyond the sentence units are dropped (auto-fix); too few still asks for a repair.
+  if (b.visuals.length > units.length) b = { ...b, visuals: b.visuals.slice(0, units.length) };
   if (b.visuals.length !== units.length) {
     throw new Error(
       `beat ${i} has ${b.visuals.length} visuals but its narration has ${units.length} units; give exactly ${units.length} visuals, one per unit: ${units

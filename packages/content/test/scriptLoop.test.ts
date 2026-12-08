@@ -19,6 +19,23 @@ function gate(name: string, exitCode: number, results: GateResult[]): ScriptGate
 const pass: GateResult = { status: "pass", issues: [] };
 
 describe("runScriptLoop", () => {
+  it("drops surplus visuals automatically", () => {
+    const extra = structuredClone(llm);
+    extra.beats[0].visuals.push(structuredClone(extra.beats[0].visuals[0]!));
+    expect(() => toScript(extra)).not.toThrow();
+  });
+
+  it("repairs a visual shortfall in the same attempt without using one up", async () => {
+    const short = structuredClone(llm);
+    short.beats[0].visuals = [];
+    const generate = vi.fn().mockResolvedValueOnce(short).mockResolvedValueOnce(llm);
+    const r = await runScriptLoop({ generate, toScript, gates: [gate("a", 10, [pass])] });
+    expect(r.ok && r.attempts).toBe(1);
+    expect(generate).toHaveBeenCalledTimes(2);
+    expect(generate.mock.calls[1][2]).toBe(short);
+    expect(generate.mock.calls[1][0][0]).toMatch(/^\[map\] mapping: beat 0 has 0 visuals/);
+  });
+
   it("passes on attempt 1", async () => {
     const generate = vi.fn().mockResolvedValue(llm);
     const r = await runScriptLoop({ generate, toScript, gates: [gate("a", 10, [pass])] });

@@ -93,6 +93,7 @@ describe("buildCheckerPrompt", () => {
   it("the system prompt is a hostile reviewer bound to the provided records", () => {
     expect(CHECKER_SYSTEM).toContain("find why this script is wrong");
     expect(CHECKER_SYSTEM).toContain("only against the provided source records");
+    expect(CHECKER_SYSTEM).toContain("Hedged links are allowed");
   });
 });
 
@@ -147,6 +148,23 @@ describe("decideCheck", () => {
       "checker: claim 1 unsupported: The cited record is about littering norms in public places, not this clean versus messy comparison.",
     );
     expect(r.issues).toContain("checker: payoff does not answer the hook");
+  });
+
+  it("final attempt: wording-only notes pass and are recorded; serious issues still block", () => {
+    const wording = withReport({ verdict: "rewrite", hook_paid_off: false });
+    wording.issues = [{ type: "hedging", beat_index: 2, detail: "d", fix: "Say one study found." }];
+    expect(decideCheck(script, wording, chair, []).status).toBe("rewrite");
+    const fin = decideCheck(script, wording, chair, [], { final: true });
+    expect(fin.status).toBe("pass");
+    expect(fin.accepted).toEqual(["checker: payoff does not answer the hook", "checker: hedging at beat 2: Say one study found."]);
+
+    const serious = withReport({ verdict: "rewrite" });
+    serious.issues = [
+      { type: "hedging", beat_index: 2, detail: "d", fix: "f" },
+      { type: "causal_leap", beat_index: 3, detail: "d", fix: "Say may." },
+    ];
+    expect(decideCheck(script, serious, chair, [], { final: true }).status).toBe("rewrite");
+    expect(decideCheck(script, report("llm-factcheck-rewrite.json"), chair, [], { final: true }).status).toBe("rewrite");
   });
 
   it("rewrites when the script's evidence is stronger than the checker label (FACT-04)", () => {
