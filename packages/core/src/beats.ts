@@ -79,7 +79,7 @@ export const VISUAL_SUBJECTS = [...PRIM_SUBJECTS, ...BEAT_ICONS] as const;
 
 /**
  * label/word/tag/tick: on-screen text caps. splitWords/minUnitWords: the splitBeats rule.
- * maxUnitWords: lint cap (about 5 s with Brian). maxBeatMs: the "about 5 s" of D-02 with 10%
+ * maxUnitWords: lint cap (12 words is about 4.8 s with Brian; 14 words measured 5.6 s live on 2026-12-08). maxBeatMs: the "about 5 s" of D-02 with 10%
  * tolerance for TTS speed (plan 02-10 QA reads it from here).
  */
 export const BEAT_LIMITS = {
@@ -89,7 +89,7 @@ export const BEAT_LIMITS = {
   tick: 8,
   splitWords: 12,
   minUnitWords: 4,
-  maxUnitWords: 14,
+  maxUnitWords: 12,
   maxBeatMs: 5500,
 } as const;
 

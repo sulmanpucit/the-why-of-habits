@@ -74,7 +74,7 @@ describe("beat library contract (D-03)", () => {
   });
 
   it("BEAT_LIMITS matches the D-02 unit rule", () => {
-    expect(BEAT_LIMITS).toMatchObject({ label: 14, word: 10, tag: 12, tick: 8, splitWords: 12, minUnitWords: 4, maxUnitWords: 14, maxBeatMs: 5500 });
+    expect(BEAT_LIMITS).toMatchObject({ label: 14, word: 10, tag: 12, tick: 8, splitWords: 12, minUnitWords: 4, maxUnitWords: 12, maxBeatMs: 5500 });
   });
 
   it.each(BEAT_TYPES.map((t) => [t]))("parses a valid %s", (t) => {
