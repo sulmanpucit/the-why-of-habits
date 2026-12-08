@@ -151,3 +151,15 @@ Gate inputs: neon75 c2 wall 214.48 s (max 1200), peak mem 20.1% (max 75%), neon4
 
 D-05 final: PASS (quality=full, run 48177083630)
 ```
+
+## Phase 2 alignment re-check (grid through the content centre)
+
+Date: 2026-12-08. Run 48180779390 on the temporary branch bench/align-check (commit 0f777a3), after the owner-review fix that phases the grid columns through x 510 and removes the sideways beat drift. The branch was deleted afterwards.
+
+bench-gate.mjs summary lines, verbatim:
+
+```
+Gate inputs: neon75 c2 wall 143.21 s (max 1200), peak mem 19.6% (max 75%), neon45 framemd5Equal=true
+
+D-05 final: PASS (quality=full, run 48180779390)
+```

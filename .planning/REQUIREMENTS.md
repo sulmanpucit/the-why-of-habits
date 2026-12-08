@@ -14,14 +14,14 @@
 
 ### Script
 
-- [ ] **SCRIPT-01**: Pipeline generates a structured JSON script (hook, habit, concept, payoff; per-scene narration) via `claude-haiku-5-5`
+- [ ] **SCRIPT-01**: Pipeline generates a structured JSON script (hook, habit, concept, payoff; per-scene narration) via the writer model constant (`claude-sonnet-5-5` since owner decision 2026-12-07; was `claude-haiku-5-5`)
 - [ ] **SCRIPT-02**: Each topic yields one ~45s Shorts script (hard cap 60s) that delivers the full hook → habit → concept → payoff arc
 - [ ] **SCRIPT-03**: The hook delivers text and voice at frame 0 and its promise is paid off in the script
 - [ ] **SCRIPT-04**: Scripts contain no medical/diagnostic claims or therapy advice (guardrail + check)
 
 ### Fact-check
 
-- [ ] **FACT-01**: A separate adversarial Claude call (default claude-sonnet-5-5, independent of the claude-haiku-5-5 writer; model is a config constant) verifies every claim against the verified sources and returns pass/rewrite/reject
+- [ ] **FACT-01**: A separate adversarial Claude call (default claude-sonnet-5-5, a separate call from the writer, with its own hostile prompt and only the verified source records; model is a config constant) verifies every claim against the verified sources and returns pass/rewrite/reject
 - [ ] **FACT-02**: Scripts invoking known debunked/contested findings (myth denylist: power posing, ego depletion, Stanford prison experiment, learning styles, 10% brain, etc.) are rejected or reframed
 - [ ] **FACT-03**: Named studies are verified to exist via Crossref or Semantic Scholar; unverifiable citations are removed or softened
 - [ ] **FACT-04**: Each claim carries an evidence-strength label (one study / replicated / debated) justified by the verifier and reflected in narration
@@ -32,9 +32,9 @@
 
 - [ ] **VAR-01**: A seeded variation engine selects narrative archetype (≥4), visual components (≥6 neon beat types, one beat per sentence), layout, accent, and pacing per video, frozen into render props
 - [ ] **VAR-02**: No archetype + layout combination repeats within the last N videos (history constraint)
-- [ ] **VAR-03**: Hook pattern is chosen from a rotating library (contradiction, question, scenario, "nobody tells you", number) and logged per video
+- [ ] **VAR-03**: Hook pattern is chosen from a rotating library (contradiction, scenario, "nobody tells you", number, confession; "question" dropped because D-17 always opens with the title question) and logged per video
 - [ ] **VAR-04**: A similarity gate rejects scripts too similar to the last 20–30 scripts
-- [ ] **VAR-05**: Some videos (not all) use a loopable ending whose last line flows into the first
+- [ ] **VAR-05**: Every video uses a loopable ending whose last line flows into the opening question (D-17, owner decision 2026-12-03)
 
 ### Audio
 
@@ -146,4 +146,4 @@
 
 ---
 *Requirements defined: 2026-11-30*
-*Last updated: 2026-12-03 — FACT-01 reworded: independent Sonnet fact-checker (R-1, plan 02-12). Earlier (2026-12-02): AUDIO-02/03 reworded (silencedetect snap, edge Ryan fallback; Whisper/Kokoro dropped per R-2, D-06)*
+*Last updated: 2026-12-08 — SCRIPT-01/FACT-01 (Sonnet writer), VAR-03 (hook list), VAR-05 (always loop) aligned with owner decisions (02-13 verification). Earlier 2026-12-03 — FACT-01 reworded: independent Sonnet fact-checker (R-1, plan 02-12). Earlier (2026-12-02): AUDIO-02/03 reworded (silencedetect snap, edge Ryan fallback; Whisper/Kokoro dropped per R-2, D-06)*

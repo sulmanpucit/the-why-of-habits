@@ -1,6 +1,6 @@
 /**
- * Independent adversarial fact-check (FACT-01, R-1). The writer is Haiku; the reviewer is the
- * stronger Sonnet (FACTCHECK_MODEL), judging only against the closed, Crossref-verified source
+ * Independent adversarial fact-check (FACT-01, R-1). The writer is also Sonnet (owner decision
+ * 2026-12-07); the reviewer is a separate call (FACTCHECK_MODEL) with its own hostile prompt, judging only against the closed, Crossref-verified source
  * records. Deterministic rules in decideCheck override the model where policy demands (FACT-02,
  * FACT-04, SCRIPT-03, SCRIPT-04, D-15): the LLM can make a verdict stricter, never looser.
  */

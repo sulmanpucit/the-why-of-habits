@@ -6,6 +6,10 @@ export const CONCEPT_JACCARD_MAX = 0.6;
 export const FAMILY_SPACING_DAYS = 21;
 export const SERIES_AVOID_LAST = 2;
 const LAUNCH_ORDER_MAX = 10;
+/** A topic that failed closed is skipped by automatic selection for this many days. */
+export const FAILURE_COOLDOWN_DAYS = 3;
+/** After this many failed runs a topic is parked: never auto-picked until the owner resets it. */
+export const MAX_FAILED_ATTEMPTS = 3;
 const DAY_MS = 86_400_000;
 
 export type UnavailableReason = "unknown" | "used" | "rejected" | "duplicate-concept" | "exhausted";
@@ -46,6 +50,15 @@ function check(t: Topic, history: HistoryRecord[]): UnavailableReason | null {
   return null;
 }
 
+/**
+ * Automatic selection only (explicit --topic bypasses this): skip parked topics and topics still in
+ * their failure cool-down, so one hard topic can never block the daily run (Phase 2 verification).
+ */
+function autoSkip(t: Topic, date: string): boolean {
+  if ((t.failedAttempts ?? 0) >= MAX_FAILED_ATTEMPTS) return true;
+  return t.lastFailure !== undefined && daysBetween(t.lastFailure.date, date) < FAILURE_COOLDOWN_DAYS;
+}
+
 export function selectNextTopic(topics: Topic[], history: HistoryRecord[], opts: SelectOpts): Topic {
   if (opts.slug !== undefined) {
     const t = topics.find((x) => x.slug === opts.slug);
@@ -55,7 +68,7 @@ export function selectNextTopic(topics: Topic[], history: HistoryRecord[], opts:
     return t;
   }
 
-  const eligible = topics.filter((t) => check(t, history) === null);
+  const eligible = topics.filter((t) => check(t, history) === null && !autoSkip(t, opts.date));
   const byOrder = (a: Topic, b: Topic) => a.order - b.order;
 
   // Launch phase: the top ten run in fixed order.

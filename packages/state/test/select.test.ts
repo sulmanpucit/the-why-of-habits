@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { TopicsFileSchema } from "@pe/core";
 import type { HistoryRecord, Topic } from "@pe/core";
-import { TopicUnavailableError, selectNextTopic } from "../src/select";
+import { MAX_FAILED_ATTEMPTS, TopicUnavailableError, selectNextTopic } from "../src/select";
 
 function topic(over: Partial<Topic> & { slug: string; order: number }): Topic {
   return {
@@ -122,5 +122,25 @@ describe("selectNextTopic", () => {
     const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
     const real = TopicsFileSchema.parse(JSON.parse(readFileSync(path.join(root, "data/topics.json"), "utf8"))).topics;
     expect(selectNextTopic(real, [], opts).slug).toBe("talk-to-pets-like-people");
+  });
+});
+
+describe("failed topics never block the daily run", () => {
+  it("skips a topic in its failure cool-down, then retries it after the cool-down", () => {
+    const ts = [
+      topic({ slug: "hard", order: 1, failedAttempts: 1, lastFailure: { date: "2026-12-02", reason: "exhausted" } }),
+      topic({ slug: "next", order: 2 }),
+    ];
+    expect(selectNextTopic(ts, [], { date: "2026-12-03", seed: "s" }).slug).toBe("next");
+    expect(selectNextTopic(ts, [], { date: "2026-12-06", seed: "s" }).slug).toBe("hard");
+  });
+
+  it("parks a topic after MAX_FAILED_ATTEMPTS failures, but --topic can still force it", () => {
+    const ts = [
+      topic({ slug: "hard", order: 1, failedAttempts: MAX_FAILED_ATTEMPTS, lastFailure: { date: "2026-11-01", reason: "exhausted" } }),
+      topic({ slug: "next", order: 2 }),
+    ];
+    expect(selectNextTopic(ts, [], { date: "2026-12-03", seed: "s" }).slug).toBe("next");
+    expect(selectNextTopic(ts, [], { date: "2026-12-03", seed: "s", slug: "hard" }).slug).toBe("hard");
   });
 });

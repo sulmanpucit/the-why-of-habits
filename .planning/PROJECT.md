@@ -17,7 +17,7 @@ Every day, without human involvement, a scientifically accurate, non-templated p
 ### Active
 
 - [ ] Topic engine: maintains a backlog of everyday-habit topics, picks the next one, and never repeats a topic
-- [ ] Script generation (Claude Haiku): hook → observed habit → psychological explanation naming the real concept/study → payoff, as one ~45s Shorts cut
+- [ ] Script generation (Claude Sonnet since 2026-12-07; originally Haiku): hook → observed habit → psychological explanation naming the real concept/study → payoff, as one ~45s Shorts cut
 - [ ] Automatic fact-check pass: script claims are checked against named research; weak or myth-based claims are rejected or rewritten before render
 - [ ] Anti-template variation: hooks, layouts, color accents, pacing, and scene compositions vary per video so the channel doesn't read as mass-produced
 - [ ] Free TTS voiceover (edge-tts or equivalent) with word-level timings

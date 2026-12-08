@@ -10,8 +10,8 @@ A fully automated pipeline that produces and publishes one English short-form vi
 
 ### Constraints
 
-- **Budget**: Near zero — Claude API (~$1-3/mo Haiku scripts + ~$1/mo Sonnet fact-check, about $0.03/day) + ElevenLabs via fal.ai TTS (~$2–3/mo, edge-tts free fallback); free GitHub Actions minutes
-- **Tech stack**: Remotion (React/TypeScript, Node) for rendering; Claude Haiku (claude-haiku-5-5) for scripts; Claude Sonnet (claude-sonnet-5-5) as the independent adversarial fact-checker; free TTS
+- **Budget**: Near zero — Claude API (~$3-6/mo Sonnet scripts + ~$1-2/mo Sonnet fact-check; Haiku was replaced as writer on 2026-12-07) + ElevenLabs via fal.ai TTS (~$2–3/mo, edge-tts free fallback); free GitHub Actions minutes
+- **Tech stack**: Remotion (React/TypeScript, Node) for rendering; Claude Sonnet (claude-sonnet-5-5) for scripts (owner decision 2026-12-07); a separate Claude Sonnet call as the adversarial fact-checker; free TTS
 - **Runtime**: GitHub Actions scheduled workflow — job must render + upload within free-tier limits and runner time caps
 - **Cadence**: 1 video/day (one ~45s cut) — avoids content-farm signals
 - **Platform APIs**: YouTube Data API v3 only. Google OAuth consent screen must be "In production" (homepage + privacy policy on GitHub Pages) before minting the refresh token
