@@ -1,7 +1,7 @@
 import React from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
 import { FRAME, NEON } from "@pe/core";
-import { BEAT_BOX } from "./layout";
+import { BEAT_BOX, CONTENT_CX } from "./layout";
 
 const { width: W, height: H } = FRAME;
 /** Grid fades from caption-band opacity to full opacity across this y range (above the beat box). */
@@ -38,8 +38,10 @@ export function gridStrokes(frame: number): GridStroke[] {
   spans.push([FADE[1], H]);
 
   const strokes: GridStroke[] = [];
-  for (let i = 0; i <= Math.ceil(W / step); i++) {
-    for (const [y0, y1] of spans) strokes.push({ kind: "v", x: i * step + 0.5, y0, y1, alpha: fade((y0 + y1) / 2) * opacity });
+  // Columns are phased so one line runs through CONTENT_CX (whole-pixel offset keeps determinism).
+  const x0 = CONTENT_CX % step;
+  for (let x = x0; x < W; x += step) {
+    for (const [y0, y1] of spans) strokes.push({ kind: "v", x: x + 0.5, y0, y1, alpha: fade((y0 + y1) / 2) * opacity });
   }
   for (let i = 0; i < Math.ceil(H / step) + 2; i++) {
     const y = i * step - drift + 0.5;
@@ -68,7 +70,7 @@ export const Background: React.FC = () => {
   return (
     <AbsoluteFill
       style={{
-        background: `radial-gradient(ellipse at 50% 55%, ${NEON.bg.center} 0%, ${NEON.bg.mid} 65%, ${NEON.bg.edge} 100%)`,
+        background: `radial-gradient(ellipse at ${CONTENT_CX}px 55%, ${NEON.bg.center} 0%, ${NEON.bg.mid} 65%, ${NEON.bg.edge} 100%)`,
       }}
     >
       <svg width={W} height={H} shapeRendering="crispEdges" style={{ position: "absolute" }}>

@@ -5,6 +5,13 @@
  */
 export const BEAT_BOX = { left: 60, top: 680, size: 900 } as const;
 
+/**
+ * Horizontal centre of all neon content (beats and captions): x 510, not 540, so content stays
+ * clear of the YouTube Shorts action buttons on the right. The background grid puts a vertical
+ * line exactly here so content reads as centred on the grid (owner review 2026-12-08).
+ */
+export const CONTENT_CX = BEAT_BOX.left + BEAT_BOX.size / 2;
+
 /** Beat viewBox edge length (all beat geometry is authored in these units). */
 export const VB = 1000;
 

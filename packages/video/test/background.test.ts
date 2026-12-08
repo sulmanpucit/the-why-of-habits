@@ -1,3 +1,4 @@
+import { CONTENT_CX } from "../src/neon/layout";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -27,8 +28,13 @@ describe("neon background grid is render-deterministic by construction", () => {
     expect((firstH(10) as { y: number }).y).toBe(0.5 - Math.round(10 * NEON.grid.driftPerFrame));
   });
 
+  it("a vertical grid line runs through the content centre (x 510)", () => {
+    expect(CONTENT_CX).toBe(510);
+    expect(gridStrokes(0).some((g) => g.kind === "v" && g.x === 510.5)).toBe(true);
+  });
+
   it("vertical spans tile 0..H with no gap and fade from band to full opacity", () => {
-    const col = gridStrokes(0).filter((s) => s.kind === "v" && s.x === 0.5) as { y0: number; y1: number; alpha: number }[];
+    const col = gridStrokes(0).filter((s) => s.kind === "v" && s.x === CONTENT_CX + 0.5) as { y0: number; y1: number; alpha: number }[];
     expect(col[0]!.y0).toBe(0);
     expect(col.at(-1)!.y1).toBe(FRAME.height);
     for (let i = 1; i < col.length; i++) expect(col[i]!.y0).toBe(col[i - 1]!.y1);
