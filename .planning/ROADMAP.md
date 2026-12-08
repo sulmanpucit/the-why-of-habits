@@ -7,7 +7,7 @@ Build a hands-off daily pipeline that turns an everyday-habit topic into an accu
 ## Phases
 
 - [x] **Phase 1: Foundation, Render Feasibility & Platform Unblocking** - A real voiced, captioned short renders on a free GitHub runner; platform approvals are in flight (completed 2026-12-02)
-- [ ] **Phase 2: Content Engine & Audio (Local Dry Run)** - Topic to fact-checked, varied, QA-passed pair of videos end to end locally without publishing
+- [x] **Phase 2: Content Engine & Audio (Local Dry Run)** - Topic to fact-checked, varied, QA-passed pair of videos end to end locally without publishing (completed 2026-12-08)
 - [ ] **Phase 3: Orchestration & YouTube Publishing** - Daily scheduled, idempotent, alerting run that publishes to YouTube Shorts for real
 - [ ] **Phase 4: Hardening & Growth** - Backlog self-replenishes, performance is logged
 
@@ -100,7 +100,7 @@ Plans:
 
 **Wave 6** *(blocked on Wave 5 completion)*
 
-- [ ] 02-13-PLAN.md — 3 consecutive live dry runs, final neon75 runner re-benchmark, runbook, owner review pack
+- [x] 02-13-PLAN.md — 3 consecutive live dry runs, final neon75 runner re-benchmark, runbook, owner review pack
 
 **UI hint**: yes
 
@@ -138,6 +138,6 @@ Plans:
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation, Render Feasibility & Platform Unblocking | 7/7 | Complete   | 2026-12-02 |
-| 2. Content Engine & Audio (Local Dry Run) | 15/16 | In Progress|  |
+| 2. Content Engine & Audio (Local Dry Run) | 16/16 | Complete   | 2026-12-08 |
 | 3. Orchestration & YouTube Publishing | 0/TBD | Not started | - |
 | 4. Hardening & Growth | 0/TBD | Not started | - |

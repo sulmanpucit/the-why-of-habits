@@ -116,3 +116,38 @@ Gate inputs: neon75 c2 wall 159.77 s (max 1200), peak mem 23% (max 75%), neon45 
 D-05 gate: PASS (quality=full, run 47167148599)
 
 Run: https://github.com/sulmanpucit/the-why-of-habits/actions/runs/47167148599
+
+## Phase 2 final: neon beats worst case (neon75)
+
+Date: 2026-12-08. Run 48177083630 on branch bench/phase2-final (commit 5c1d1d5), at full quality.
+
+**Comparison to the plan 02-16 gate (run 47167148599):**
+
+| Run | Commit | neon75 c2 wall | Peak memory |
+|---|---|---|---|
+| 02-16 gate (47167148599) | | 159.77 s | 23% |
+| Phase 2 final (48177083630) | 5c1d1d5 | 214.48 s | 20.1% |
+
+- Render code is unchanged between the two runs; the difference is variance between runner hosts. Both are far inside the 1200 s cap.
+- Determinism still holds: framemd5, audio and file hash are all equal.
+
+bench-gate.mjs stdout, verbatim:
+
+```
+| Cut | Conc | Wall s | fps | Peak sys mem MB | Peak mem % | Frames | Duration s |
+|-----|------|--------|-----|-----------------|------------|--------|------------|
+| neon45 | 2 | 103.77000000000001 | 14.42 | 3424 of 15701 | 21.8 | 1496 | 49.9 |
+| neon45 | 4 | 96.59 | 15.49 | 3401 of 15701 | 21.7 | 1496 | 49.9 |
+| neon75 | 2 | 214.48 | 11.71 | 3208 of 15983 | 20.1 | 2511 | 83.7 |
+| neon75 | 4 | 152.45 | 16.47 | 3677 of 15701 | 23.4 | 2511 | 83.7 |
+| short45 | 2 | 113.21000000000001 | 13.21 | 3217 of 15983 | 20.1 | 1496 | 49.9 |
+| short45 | 4 | 78.91 | 18.96 | 3333 of 15701 | 21.2 | 1496 | 49.9 |
+| short75 | 2 | 135.04 | 18.59 | 3307 of 15701 | 21.1 | 2511 | 83.7 |
+| short75 | 4 | 116.55 | 21.54 | 3571 of 15701 | 22.7 | 2511 | 83.7 |
+
+Determinism neon45: framemd5Equal=true audioMd5Equal=true fileHashEqual=true (concurrency 2/2)
+
+Gate inputs: neon75 c2 wall 214.48 s (max 1200), peak mem 20.1% (max 75%), neon45 framemd5Equal=true
+
+D-05 final: PASS (quality=full, run 48177083630)
+```
