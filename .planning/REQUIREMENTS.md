@@ -7,52 +7,52 @@
 
 ### Topics
 
-- [ ] **TOPIC-01**: Pipeline selects the next topic from a seeded backlog (60+ everyday-habit topics) stored in the repo, with status queued/used/rejected
-- [ ] **TOPIC-02**: Pipeline rejects a topic whose slug or underlying psychological concept was already used (exact + semantic dedupe)
-- [ ] **TOPIC-03**: Topics carry a series tag (e.g. "Habits at work", "Body language") that appears in metadata
+- [x] **TOPIC-01**: Pipeline selects the next topic from a seeded backlog (60+ everyday-habit topics) stored in the repo, with status queued/used/rejected
+- [x] **TOPIC-02**: Pipeline rejects a topic whose slug or underlying psychological concept was already used (exact + semantic dedupe)
+- [x] **TOPIC-03**: Topics carry a series tag (e.g. "Habits at work", "Body language") that appears in metadata
 - [ ] **TOPIC-04**: A weekly job proposes new habit topics via Claude Haiku, deduped against history, and adds them to the backlog
 
 ### Script
 
-- [ ] **SCRIPT-01**: Pipeline generates a structured JSON script (hook, habit, concept, payoff; per-scene narration) via the writer model constant (`claude-sonnet-5-5` since owner decision 2026-12-07; was `claude-haiku-5-5`)
-- [ ] **SCRIPT-02**: Each topic yields one ~45s Shorts script (hard cap 60s) that delivers the full hook → habit → concept → payoff arc
-- [ ] **SCRIPT-03**: The hook delivers text and voice at frame 0 and its promise is paid off in the script
-- [ ] **SCRIPT-04**: Scripts contain no medical/diagnostic claims or therapy advice (guardrail + check)
+- [x] **SCRIPT-01**: Pipeline generates a structured JSON script (hook, habit, concept, payoff; per-scene narration) via the writer model constant (`claude-sonnet-5-5` since owner decision 2026-12-07; was `claude-haiku-5-5`)
+- [x] **SCRIPT-02**: Each topic yields one ~45s Shorts script (hard cap 60s) that delivers the full hook → habit → concept → payoff arc
+- [x] **SCRIPT-03**: The hook delivers text and voice at frame 0 and its promise is paid off in the script
+- [x] **SCRIPT-04**: Scripts contain no medical/diagnostic claims or therapy advice (guardrail + check)
 
 ### Fact-check
 
-- [ ] **FACT-01**: A separate adversarial Claude call (default claude-sonnet-5-5, a separate call from the writer, with its own hostile prompt and only the verified source records; model is a config constant) verifies every claim against the verified sources and returns pass/rewrite/reject
-- [ ] **FACT-02**: Scripts invoking known debunked/contested findings (myth denylist: power posing, ego depletion, Stanford prison experiment, learning styles, 10% brain, etc.) are rejected or reframed
-- [ ] **FACT-03**: Named studies are verified to exist via Crossref or Semantic Scholar; unverifiable citations are removed or softened
-- [ ] **FACT-04**: Each claim carries an evidence-strength label (one study / replicated / debated) justified by the verifier and reflected in narration
-- [ ] **FACT-05**: Rewrite loop is capped; on exhaustion the run fails closed (no publish) and alerts
-- [ ] **FACT-06**: Verified sources are written into each video's description
+- [x] **FACT-01**: A separate adversarial Claude call (default claude-sonnet-5-5, a separate call from the writer, with its own hostile prompt and only the verified source records; model is a config constant) verifies every claim against the verified sources and returns pass/rewrite/reject
+- [x] **FACT-02**: Scripts invoking known debunked/contested findings (myth denylist: power posing, ego depletion, Stanford prison experiment, learning styles, 10% brain, etc.) are rejected or reframed
+- [x] **FACT-03**: Named studies are verified to exist via Crossref or Semantic Scholar; unverifiable citations are removed or softened
+- [x] **FACT-04**: Each claim carries an evidence-strength label (one study / replicated / debated) justified by the verifier and reflected in narration
+- [x] **FACT-05**: Rewrite loop is capped; on exhaustion the run fails closed (no publish) and alerts
+- [x] **FACT-06**: Verified sources are written into each video's description
 
 ### Variation
 
-- [ ] **VAR-01**: A seeded variation engine selects narrative archetype (≥4), visual components (≥6 neon beat types, one beat per sentence), layout, accent, and pacing per video, frozen into render props
-- [ ] **VAR-02**: No archetype + layout combination repeats within the last N videos (history constraint)
-- [ ] **VAR-03**: Hook pattern is chosen from a rotating library (contradiction, scenario, "nobody tells you", number, confession; "question" dropped because D-17 always opens with the title question) and logged per video
-- [ ] **VAR-04**: A similarity gate rejects scripts too similar to the last 20–30 scripts
-- [ ] **VAR-05**: Every video uses a loopable ending whose last line flows into the opening question (D-17, owner decision 2026-12-03)
+- [x] **VAR-01**: A seeded variation engine selects narrative archetype (≥4), visual components (≥6 neon beat types, one beat per sentence), layout, accent, and pacing per video, frozen into render props
+- [x] **VAR-02**: No archetype + layout combination repeats within the last N videos (history constraint)
+- [x] **VAR-03**: Hook pattern is chosen from a rotating library (contradiction, scenario, "nobody tells you", number, confession; "question" dropped because D-17 always opens with the title question) and logged per video
+- [x] **VAR-04**: A similarity gate rejects scripts too similar to the last 20–30 scripts
+- [x] **VAR-05**: Every video uses a loopable ending whose last line flows into the opening question (D-17, owner decision 2026-12-03)
 
 ### Audio
 
 - [x] **AUDIO-01**: Voiceover is generated with edge-tts using explicit WordBoundary timings behind a swappable TTS provider interface
-- [ ] **AUDIO-02**: Word timings are validated and snapped to the audio (ffmpeg silencedetect) so captions stay in sync
-- [ ] **AUDIO-03**: edge-tts Ryan (en-GB-RyanNeural +12%) is the automatic fallback voice when fal/ElevenLabs Brian fails (Kokoro dropped, D-06)
-- [ ] **AUDIO-04**: A CC0 music/SFX bed from a committed, license-manifested pack plays under narration with ducking
+- [x] **AUDIO-02**: Word timings are validated and snapped to the audio (ffmpeg silencedetect) so captions stay in sync
+- [x] **AUDIO-03**: edge-tts Ryan (en-GB-RyanNeural +12%) is the automatic fallback voice when fal/ElevenLabs Brian fails (Kokoro dropped, D-06)
+- [x] **AUDIO-04**: A CC0 music/SFX bed from a committed, license-manifested pack plays under narration with ducking
 
 ### Render
 
 - [x] **RENDER-01**: Remotion renders 1080×1920 H.264 motion-graphics videos from JSON props, deterministically (no unseeded randomness)
 - [x] **RENDER-02**: Word-by-word highlighted captions render within platform safe zones
 - [x] **RENDER-03**: The Shorts cut (benchmarked at the 75s worst case) renders successfully on a free GitHub Actions runner within time/memory limits
-- [ ] **RENDER-04**: A QA gate checks duration, resolution, audio present, caption count, caption overflow, contrast, and loudness (~-14 LUFS) and blocks publish on failure
+- [x] **RENDER-04**: A QA gate checks duration, resolution, audio present, caption count, caption overflow, contrast, and loudness (~-14 LUFS) and blocks publish on failure
 
 ### Metadata
 
-- [ ] **META-01**: Pipeline generates a YouTube title (<100 chars), description (with sources), and 3–5 hashtags
+- [x] **META-01**: Pipeline generates a YouTube title (<100 chars), description (with sources), and 3–5 hashtags
 
 ### Publishing
 
@@ -68,7 +68,7 @@
 - [ ] **OPS-05**: Token health is checked each run and alerts fire before the Google OAuth refresh token is revoked or expires
 - [ ] **OPS-06**: An external dead-man's switch alerts if the daily run stops happening (incl. 60-day schedule auto-disable)
 - [ ] **OPS-07**: A review-gate switch (off by default) pauses publishing and requires approval
-- [ ] **OPS-08**: A dry-run mode produces and renders without publishing
+- [x] **OPS-08**: A dry-run mode produces and renders without publishing
 - [ ] **OPS-09**: A performance log pulls views per video and per hook pattern into a CSV in the repo
 
 ## v2 Requirements
@@ -103,30 +103,30 @@
 | RENDER-03 | Phase 1 | Complete |
 | AUDIO-01 | Phase 1 | Complete |
 | PUB-05 | Phase 1 | Complete |
-| TOPIC-01 | Phase 2 | Pending |
-| TOPIC-02 | Phase 2 | Pending |
-| TOPIC-03 | Phase 2 | Pending |
-| SCRIPT-01 | Phase 2 | Pending |
-| SCRIPT-02 | Phase 2 | Pending |
-| SCRIPT-03 | Phase 2 | Pending |
-| SCRIPT-04 | Phase 2 | Pending |
-| FACT-01 | Phase 2 | Pending |
-| FACT-02 | Phase 2 | Pending |
-| FACT-03 | Phase 2 | Pending |
-| FACT-04 | Phase 2 | Pending |
-| FACT-05 | Phase 2 | Pending |
-| FACT-06 | Phase 2 | Pending |
-| VAR-01 | Phase 2 | Pending |
-| VAR-02 | Phase 2 | Pending |
-| VAR-03 | Phase 2 | Pending |
-| VAR-04 | Phase 2 | Pending |
-| VAR-05 | Phase 2 | Pending |
-| AUDIO-02 | Phase 2 | Pending |
-| AUDIO-03 | Phase 2 | Pending |
-| AUDIO-04 | Phase 2 | Pending |
-| RENDER-04 | Phase 2 | Pending |
-| META-01 | Phase 2 | Pending |
-| OPS-08 | Phase 2 | Pending |
+| TOPIC-01 | Phase 2 | Complete |
+| TOPIC-02 | Phase 2 | Complete |
+| TOPIC-03 | Phase 2 | Complete |
+| SCRIPT-01 | Phase 2 | Complete |
+| SCRIPT-02 | Phase 2 | Complete |
+| SCRIPT-03 | Phase 2 | Complete |
+| SCRIPT-04 | Phase 2 | Complete |
+| FACT-01 | Phase 2 | Complete |
+| FACT-02 | Phase 2 | Complete |
+| FACT-03 | Phase 2 | Complete |
+| FACT-04 | Phase 2 | Complete |
+| FACT-05 | Phase 2 | Complete |
+| FACT-06 | Phase 2 | Complete |
+| VAR-01 | Phase 2 | Complete |
+| VAR-02 | Phase 2 | Complete |
+| VAR-03 | Phase 2 | Complete |
+| VAR-04 | Phase 2 | Complete |
+| VAR-05 | Phase 2 | Complete |
+| AUDIO-02 | Phase 2 | Complete |
+| AUDIO-03 | Phase 2 | Complete |
+| AUDIO-04 | Phase 2 | Complete |
+| RENDER-04 | Phase 2 | Complete |
+| META-01 | Phase 2 | Complete |
+| OPS-08 | Phase 2 | Complete |
 | PUB-01 | Phase 3 | Pending |
 | OPS-01 | Phase 3 | Pending |
 | OPS-02 | Phase 3 | Pending |
