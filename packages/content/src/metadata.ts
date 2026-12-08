@@ -48,14 +48,19 @@ function sourceLine(s: CitableSource): string {
 
 const FURTHER_READING = "Further reading:";
 
+const TAG_STOPWORDS = new Set(["a", "an", "and", "as", "at", "for", "in", "of", "on", "or", "the", "to", "with"]);
+const TAG_MAX_BODY = 28;
+
+/** One readable concept tag built from whole words (never cut mid-word), filler words dropped. */
 function conceptTags(conceptKey: string): string[] {
-  const words = conceptKey.split("-").filter((w) => /^[a-z]+$/.test(w));
-  const tags: string[] = [];
-  const camel = words.map((w) => w[0].toUpperCase() + w.slice(1)).join("");
-  if (camel) tags.push(`#${camel}`.slice(0, 30));
-  const longest = [...words].sort((a, b) => b.length - a.length)[0];
-  if (longest && longest.length >= 4) tags.push(`#${longest[0].toUpperCase()}${longest.slice(1)}`);
-  return tags.slice(0, 2);
+  const words = conceptKey.split("-").filter((w) => /^[a-z]+$/.test(w) && !TAG_STOPWORDS.has(w));
+  let body = "";
+  for (const w of words) {
+    const next = body + w[0].toUpperCase() + w.slice(1);
+    if (next.length > TAG_MAX_BODY) break;
+    body = next;
+  }
+  return body ? [`#${body}`] : [];
 }
 
 /**

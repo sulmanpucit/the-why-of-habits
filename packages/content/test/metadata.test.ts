@@ -25,6 +25,14 @@ describe("buildMetadata", () => {
     expect(new Set(m.hashtags).size).toBe(m.hashtags.length);
   });
 
+  it("concept tags use whole words only, without filler words", () => {
+    const t = (conceptKey: string) => buildMetadata({ topic: { ...topic, conceptKey }, script, sources: topic.sources, voice }).hashtags;
+    expect(t("underestimating-others-willingness-to-help")).toContain("#UnderestimatingOthers");
+    expect(t("ghosting-as-avoidant-relationship-dissolution")).toContain("#GhostingAvoidantRelationship");
+    expect(t("pet-directed-speech")).toContain("#PetDirectedSpeech");
+    expect(t("pet-directed-speech")).not.toContain("#Directed");
+  });
+
   it("description layout", () => {
     const lines = m.description.split("\n");
     // D-17: the opening sentence is the title question.
