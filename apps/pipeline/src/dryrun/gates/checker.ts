@@ -29,6 +29,7 @@ export function checkerGate(ctx: DryRunContext): ScriptGate {
   return {
     name: "checker",
     exitCode: 10,
+    expensive: true,
     async check({ attempt, llm }) {
       denylist ??= loadDenylist();
       const denyHits = checkDenylist(llm, ctx.topic, denylist);

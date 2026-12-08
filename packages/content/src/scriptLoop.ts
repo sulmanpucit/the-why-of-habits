@@ -11,6 +11,8 @@ export interface GateResult {
 export interface ScriptGate {
   name: string;
   exitCode: number;
+  /** Costly gates (the LLM checker) are skipped once a cheaper gate has already failed. */
+  expensive?: boolean;
   check(input: { attempt: number; llm: ScriptLlmLike; script: Script }): Promise<GateResult>;
 }
 
@@ -106,6 +108,9 @@ export async function runScriptLoop(opts: {
     const gateData: Record<string, unknown> = {};
     let failed = false;
     for (const gate of opts.gates) {
+      // After a failure, keep running the cheap deterministic gates so one rewrite can fix every
+      // mechanical issue at once; expensive gates (the LLM checker) only run on a clean script.
+      if (failed && gate.expensive) break;
       const res = await gate.check({ attempt, llm, script });
       gateLog.push({ attempt, gate: gate.name, status: res.status, issues: res.issues });
       if (res.data !== undefined) gateData[gate.name] = res.data;
@@ -114,11 +119,13 @@ export async function runScriptLoop(opts: {
       if (res.status === "reject") {
         return { ok: false, exitCode: gate.exitCode, reason: "reject", gate: gate.name, attempts: attempt, gateLog, lastLlm: llm };
       }
-      feedback = res.issues.map((i) => `[${gate.name}] ${i}`);
-      lastGate = gate.name;
-      lastExit = gate.exitCode;
+      const issues = res.issues.map((i) => `[${gate.name}] ${i}`);
+      feedback = failed ? [...feedback, ...issues] : issues;
+      if (!failed) {
+        lastGate = gate.name;
+        lastExit = gate.exitCode;
+      }
       failed = true;
-      break;
     }
     if (!failed) return { ok: true, llm, script, attempts: attempt, gateLog, gateData };
   }

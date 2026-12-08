@@ -85,11 +85,20 @@ describe("runScriptLoop", () => {
     expect(generate).toHaveBeenCalledTimes(1);
   });
 
-  it("first non-pass stops the attempt (later gates not run)", async () => {
+  it("after a failure, cheap gates still run and their issues are combined; expensive gates are skipped", async () => {
     const generate = vi.fn().mockResolvedValue(llm);
-    const second = { name: "b", exitCode: 11, check: vi.fn().mockResolvedValue(pass) } as ScriptGate;
-    await runScriptLoop({ generate, toScript, gates: [gate("a", 10, [{ status: "rewrite", issues: ["i"] }, pass]), second], maxAttempts: 1 });
-    expect(second.check).not.toHaveBeenCalled();
+    const second = { name: "b", exitCode: 11, check: vi.fn().mockResolvedValue({ status: "rewrite", issues: ["j"] }) } as ScriptGate;
+    const costly = { name: "c", exitCode: 10, expensive: true, check: vi.fn().mockResolvedValue(pass) } as ScriptGate;
+    const r = await runScriptLoop({
+      generate,
+      toScript,
+      gates: [gate("a", 10, [{ status: "rewrite", issues: ["i"] }, pass]), second, costly],
+      maxAttempts: 2,
+    });
+    expect(second.check).toHaveBeenCalled();
+    expect(costly.check).not.toHaveBeenCalled();
+    expect(generate.mock.calls[1][0]).toEqual(["[a] i", "[b] j"]);
+    expect(!r.ok && r.gate).toBe("b");
   });
 
   it("LlmUnusableError counts as a failed attempt", async () => {
