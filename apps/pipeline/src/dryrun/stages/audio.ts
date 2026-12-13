@@ -29,7 +29,7 @@ export const EDGE_FALLBACK = { voice: "en-GB-RyanNeural", rate: "+12%" } as cons
 /** Strip secret values from an error message before it reaches logs or artifacts (T-02-06-3). */
 export function redactSecrets(msg: string, env: NodeJS.ProcessEnv = process.env): string {
   let out = msg;
-  for (const k of ["FAL_KEY", "ANTHROPIC_API_KEY"]) {
+  for (const k of ["FAL_KEY", "ANTHROPIC_API_KEY", "YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN", "HC_PING_URL"]) {
     const v = env[k];
     if (v && v.length >= 4) out = out.replaceAll(v, "***");
   }

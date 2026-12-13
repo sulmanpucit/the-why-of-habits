@@ -7,7 +7,9 @@ import { EXIT_CODES } from "../types";
 export async function topicStage(ctx: DryRunContext): Promise<void> {
   const { opts } = ctx;
   ctx.store = new FileStateStore(opts.stateDir);
-  const topics = await ctx.store.loadTopics();
+  const all = await ctx.store.loadTopics();
+  const excluded = new Set(opts.excludeSlugs ?? []);
+  const topics = opts.topic === undefined && excluded.size > 0 ? all.filter((t) => !excluded.has(t.slug)) : all;
   ctx.history = await ctx.store.loadHistory();
   try {
     ctx.topic = selectNextTopic(topics, ctx.history, {
