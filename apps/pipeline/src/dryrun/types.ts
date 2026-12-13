@@ -1,4 +1,4 @@
-import type { LlmClient, QaReport, RunRecord, VariationPlan, VideoProps, WordTiming } from "@pe/core";
+import type { LlmClient, QaReport, RecordIntent, RunRecord, VariationPlan, VideoProps, WordTiming } from "@pe/core";
 
 export const EXIT_CODES = {
   ok: 0,
@@ -8,7 +8,18 @@ export const EXIT_CODES = {
   voices: 13,
   config: 14,
   noTopic: 15,
+  tokenDead: 16,
+  publishFailed: 17,
+  verifyFailed: 18,
+  statePush: 19,
 } as const;
+
+/** Exit code -> name (alerts, manifests, ops results). */
+export const EXIT_NAMES: Record<number, string> = {
+  ...Object.fromEntries(Object.entries(EXIT_CODES).map(([k, v]) => [v, k])),
+  1: "error",
+  2: "usage",
+};
 
 export interface DryRunOptions {
   topic?: string;
@@ -24,6 +35,10 @@ export interface DryRunOptions {
   reuse?: string;
   /** Committed citation cache (default data/citation-cache.json); overlaid by <stateDir>/citation-cache.json. */
   citationCachePath?: string;
+  /** "defer": never touch state; return a RecordIntent (and write success-record.json when cleared). Default "apply". */
+  recordMode?: "apply" | "defer";
+  /** Slugs auto-selection must skip (explicit --topic bypasses). */
+  excludeSlugs?: string[];
 }
 
 export interface AudioStageInput {
@@ -82,4 +97,5 @@ export interface DryRunResult {
   runId: string;
   outDir: string;
   cleared: boolean;
+  recordIntent?: RecordIntent;
 }

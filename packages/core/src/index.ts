@@ -14,3 +14,4 @@ export * from "./beats";
 export * from "./neon";
 export * from "./rng";
 export * from "./variation";
+export * from "./ops";

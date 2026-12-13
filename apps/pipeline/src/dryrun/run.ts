@@ -1,7 +1,7 @@
 import { mkdir } from "node:fs/promises";
 import path from "node:path";
 import { DEFAULT_PLAN, HistoryRecordSchema, RunRecordSchema } from "@pe/core";
-import type { HistoryRecord, RunRecord } from "@pe/core";
+import type { HistoryRecord, RecordIntent, RunRecord } from "@pe/core";
 import { makeRunId, writeArtifact, writeSummary } from "./artifacts";
 import type { DryRunContext } from "./context";
 import { createContext, log } from "./context";
@@ -28,6 +28,7 @@ export function validateOptions(opts: DryRunOptions): string | null {
   if (!Number.isInteger(opts.concurrency) || opts.concurrency < 1) return `invalid --concurrency: ${opts.concurrency}`;
   if (opts.reuse !== undefined && !SLUG_RE.test(opts.reuse)) return `invalid --reuse: ${opts.reuse}`;
   if (opts.offline && opts.record) return "--offline cannot be combined with --record (offline runs never touch state)";
+  if (opts.recordMode === "defer" && opts.record) return "--record-mode defer cannot be combined with --record";
   if (!opts.stateDir || !opts.outRoot) return "--state-dir and --out-root are required";
   return null;
 }
@@ -128,6 +129,27 @@ async function applyRecord(ctx: DryRunContext): Promise<void> {
   }
 }
 
+/** Defer mode: describe what --record would have done, without touching state (D-10). */
+function buildIntent(ctx: DryRunContext): RecordIntent {
+  if (!ctx.topic) return { kind: "none" };
+  const slug = ctx.topic.slug;
+  if (ctx.cleared) {
+    return { kind: "success", slug, date: ctx.opts.date, historyRecord: toHistoryRecord(ctx) };
+  }
+  if (ctx.failure?.reason === "reject") {
+    return { kind: "rejected", slug, reason: redactSecrets(`factcheck-reject: ${ctx.failure.issue}`) };
+  }
+  if (ctx.failure?.reason === "exhausted") {
+    return {
+      kind: "failure",
+      slug,
+      date: ctx.opts.date,
+      reason: redactSecrets(`${ctx.failure.gate}: ${ctx.failure.issue}`),
+    };
+  }
+  return { kind: "none" };
+}
+
 async function allocateOutDir(ctx: DryRunContext): Promise<void> {
   if (ctx.outDir) return;
   const slug = ctx.topic?.slug ?? ctx.opts.topic ?? "no-topic";
@@ -169,7 +191,17 @@ export async function runDryRun(opts: DryRunOptions, deps: DryRunDeps): Promise<
   // T-02-06-4: cleared only for exit 0 and never offline.
   ctx.cleared = ctx.exitCode === 0 && !opts.offline;
 
-  if (ctx.exitCode !== 1) {
+  let recordIntent: RecordIntent | undefined;
+  if (opts.recordMode === "defer") {
+    try {
+      recordIntent = buildIntent(ctx);
+    } catch (err) {
+      ctx.exitCode = 1;
+      ctx.cleared = false;
+      ctx.error = `record intent failed: ${redactSecrets(err instanceof Error ? err.message : String(err))}`;
+      log(ctx, ctx.error);
+    }
+  } else if (ctx.exitCode !== 1) {
     try {
       await applyRecord(ctx);
     } catch (err) {
@@ -189,6 +221,7 @@ export async function runDryRun(opts: DryRunOptions, deps: DryRunDeps): Promise<
       record = { runId: ctx.runId, exitCode: ctx.exitCode, cleared: ctx.cleared, error: ctx.error ?? String(err) };
     }
     await writeArtifact(ctx, "run.json", record);
+    if (recordIntent?.kind === "success" && ctx.cleared) await writeArtifact(ctx, "success-record.json", recordIntent);
     await writeSummary(ctx);
   } catch (err) {
     ctx.exitCode = ctx.exitCode === 0 ? 1 : ctx.exitCode;
@@ -198,5 +231,11 @@ export async function runDryRun(opts: DryRunOptions, deps: DryRunDeps): Promise<
   }
 
   log(ctx, `${ctx.runId} exit=${ctx.exitCode} cleared=${ctx.cleared}`);
-  return { exitCode: ctx.exitCode, runId: ctx.runId, outDir: ctx.outDir, cleared: ctx.cleared };
+  return {
+    exitCode: ctx.exitCode,
+    runId: ctx.runId,
+    outDir: ctx.outDir,
+    cleared: ctx.cleared,
+    ...(recordIntent ? { recordIntent: ctx.cleared || recordIntent.kind !== "success" ? recordIntent : { kind: "none" as const } } : {}),
+  };
 }
