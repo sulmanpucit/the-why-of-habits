@@ -371,14 +371,17 @@ curl -fsS -m 10 --retry 3 "${HC_PING_URL}/start?rid=${RID}" >/dev/null || true
 | A8 | `GITHUB_TOKEN` pushes don't trigger workflows; gh errors may include auth headers | Pattern 2, Pitfall 7 | Extra CI runs / possible leak; redact anyway |
 | A9 | Google refresh-token revocation causes list (6-month unused, password change w/ Gmail scopes, 100-token cap) | Pattern 7 | Reminder date choice only |
 
-## Open Questions
+## Open Questions (RESOLVED)
 
 1. **Does `queue: max` suffice instead of splitting groups?**
    - Known: documented, FIFO up to 100 pending, can't combine with `cancel-in-progress: true`.
    - Unclear: interaction with environment waiting jobs.
    - Recommendation: use job-level groups plus ledger idempotency (works without it); evaluate `queue: max` as an optional hardening in plan.
+   - RESOLVED: `queue: max` is not used. Plans 03-04/03-07 use job-level groups (`pipeline-render`, `yt-publish`, cancel-in-progress false) plus ledger idempotency (03-05). A pending publish that the `yt-publish` group cancels is reset to `expired` (topic back to queue) by the 03-07 sweeper.
 2. **Does a private+`publishAt` upload from this unverified-in-practice project release publicly at the slot?** Phase 1 only proved a direct public upload. The first live video (gate ON) answers this; verify workflow alerts if not. Plan one manual early scheduled test before ramp stage 2 (reuse an old artifact, short-delay `publishAt`, delete after).
+   - RESOLVED: answered by the first gated real video in plan 03-10 Task 3 (no throwaway test upload); verify.yml (03-08) alerts through the failure issue + HC `/fail` path if it is not public after the slot.
 3. **Where does the `daily.yml` dry/live decision live for backup `publish-only`?** Recommend manifest `status` drives it (rendered | awaiting-approval | scheduled | done).
+   - RESOLVED: implemented as the pure `decideAction` in plan 03-04 (skip | full) and extended in 03-07 (publish-only, ledger + mode + approval inputs); manifest status plus ledger state drive it, including `approval-rejected` and `expired` as skip states.
 
 ## Environment Availability
 
