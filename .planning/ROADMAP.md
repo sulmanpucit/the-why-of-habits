@@ -122,7 +122,7 @@ Plans:
 Plans:
 **Wave 1**
 
-- [ ] 03-01-PLAN.md — Daily rollover loop (local): Phase 3 contracts, deferred success recording, run manifest, up to 3 topics (D-05), usable-backlog count
+- [x] 03-01-PLAN.md — Daily rollover loop (local): Phase 3 contracts, deferred success recording, run manifest, up to 3 topics (D-05), usable-backlog count
 - [ ] 03-02-PLAN.md — Owner setup: healthchecks.io account, daily check (1 day + 2 h grace), HC_PING_URL secret (one step at a time)
 
 **Wave 2** *(blocked on Wave 1 completion)*
@@ -170,5 +170,5 @@ Plans:
 |-------|----------------|--------|-----------|
 | 1. Foundation, Render Feasibility & Platform Unblocking | 7/7 | Complete   | 2026-12-02 |
 | 2. Content Engine & Audio (Local Dry Run) | 16/16 | Complete    | 2026-12-08 |
-| 3. Orchestration & YouTube Publishing | 0/10 | Planned | - |
+| 3. Orchestration & YouTube Publishing | 1/10 | In Progress|  |
 | 4. Hardening & Growth | 0/TBD | Not started | - |
