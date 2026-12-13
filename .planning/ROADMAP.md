@@ -118,7 +118,38 @@ Plans:
   4. Token health is checked each run with alerts before expiry, and an external dead-man's switch alerts if the daily run stops happening.
   5. Turning on the review-gate switch pauses publishing until approval; several consecutive dry runs precede the go-live.
 
-**Plans**: TBD
+**Plans**: 10 plans
+Plans:
+**Wave 1**
+
+- [ ] 03-01-PLAN.md — Daily rollover loop (local): Phase 3 contracts, deferred success recording, run manifest, up to 3 topics (D-05), usable-backlog count
+- [ ] 03-02-PLAN.md — Owner setup: healthchecks.io account, daily check (1 day + 2 h grace), HC_PING_URL secret (one step at a time)
+
+**Wave 2** *(blocked on Wave 1 completion)*
+
+- [ ] 03-03-PLAN.md — `state` branch: CAS writer (no force-push, media/secret guard), seed with D-08 parking pushed to origin, daily --state-push
+
+**Wave 3** *(blocked on Wave 2 completion)*
+
+- [ ] 03-04-PLAN.md — daily.yml on schedule (06:17 + 10:43 backup) in dry mode: token preflight first (exit 16), backup-cron decision, render job + 5-day artifact
+- [ ] 03-05-PLAN.md — Idempotent `publish`: private + publishAt 23:00 UTC slot, synthetic-media disclosure, acceptance assert, ledger + attempting marker + reconcile
+
+**Wave 4** *(blocked on Wave 3 completion)*
+
+- [ ] 03-06-PLAN.md — Alerts: single labelled issue + HC /fail, HC success ping, token-dead / 150-day reminder / low-backlog issues, silent healthy runs
+
+**Wave 5** *(blocked on Wave 4 completion)*
+
+- [ ] 03-07-PLAN.md — Gated publish job (REVIEW_GATE -> youtube-review / youtube-auto), backup publish-only from artifact, 3-day approval sweeper
+- [ ] 03-08-PLAN.md — 23:31 UTC verify workflow: API privacyStatus + oEmbed, ledger verified-public, verify-failed alert
+
+**Wave 6** *(blocked on Wave 5 completion)*
+
+- [ ] 03-09-PLAN.md — Go-live wiring: push, environments + ramp variables via gh, owner runbook, first dispatched dry run on Actions
+
+**Wave 7** *(blocked on Wave 6 completion)*
+
+- [ ] 03-10-PLAN.md — Ramp: 3 consecutive scheduled dry days, switch live with gate on, first approved Short verified public
 
 ### Phase 4: Hardening & Growth
 
@@ -139,5 +170,5 @@ Plans:
 |-------|----------------|--------|-----------|
 | 1. Foundation, Render Feasibility & Platform Unblocking | 7/7 | Complete   | 2026-12-02 |
 | 2. Content Engine & Audio (Local Dry Run) | 16/16 | Complete    | 2026-12-08 |
-| 3. Orchestration & YouTube Publishing | 0/TBD | Not started | - |
+| 3. Orchestration & YouTube Publishing | 0/10 | Planned | - |
 | 4. Hardening & Growth | 0/TBD | Not started | - |
