@@ -1,0 +1,114 @@
+name: Daily short
+on:
+  schedule:
+    - cron: "17 6 * * *" # primary (D-01)
+    - cron: "43 10 * * *" # backup; preflight skips when the day is already complete
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Slot date YYYY-MM-DD (default: today UTC)"
+        type: string
+        required: false
+permissions: {}
+env:
+  APT_LIBS: ffmpeg libnss3 libdbus-1-3 libatk1.0-0 libasound2t64 libxrandr2 libxkbcommon-dev libxfixes3 libxcomposite1 libxdamage1 libgbm-dev libcups2 libcairo2 libpango-1.0-0 libatk-bridge2.0-0
+jobs:
+  preflight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      action: ${{ steps.pre.outputs.action }}
+      date: ${{ steps.pre.outputs.date }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          ref: state
+          path: state
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Resolve date
+        id: date
+        env:
+          IN_DATE: ${{ inputs.date }}
+        run: |
+          if [[ "$IN_DATE" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
+            echo "date=$IN_DATE" >> "$GITHUB_OUTPUT"
+          else
+            echo "date=$(date -u +%F)" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Token health and slot decision
+        id: pre
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          DATE: ${{ steps.date.outputs.date }}
+        run: pnpm run pipeline ops-preflight --state-dir state --date "$DATE" --result out/ops/preflight.json
+  render:
+    needs: preflight
+    if: needs.preflight.outputs.action == 'full'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    concurrency:
+      group: pipeline-render
+      cancel-in-progress: false
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          ref: state
+          path: state
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -r packages/audio/python/requirements.txt
+      - run: |
+          # shellcheck disable=SC2086
+          sudo apt-get update && sudo apt-get install -y $APT_LIBS
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/cache@v6
+        with:
+          path: node_modules/.remotion
+          key: remotion-browser-${{ hashFiles('pnpm-lock.yaml') }}
+      - name: Render daily short
+        id: daily
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          FAL_KEY: ${{ secrets.FAL_KEY }}
+          MODE: ${{ vars.PUBLISH_MODE == 'live' && 'live' || 'dry' }}
+          DATE: ${{ needs.preflight.outputs.date }}
+          RENDER_CONCURRENCY: 2
+        run: pnpm run pipeline daily --state-dir state --state-push --date "$DATE" --mode "$MODE" --render-run-id "$GITHUB_RUN_ID" --out-root out/daily --result out/ops/render.json
+      - name: Scan state tree for secrets and media
+        if: always()
+        run: bash scripts/secret-scan.sh --tree state
+      - uses: actions/upload-artifact@v7
+        if: steps.daily.outputs.cleared == 'true'
+        with:
+          name: daily-${{ needs.preflight.outputs.date }}
+          path: |
+            ${{ steps.daily.outputs.cleared_dir }}/video.mp4
+            ${{ steps.daily.outputs.cleared_dir }}/metadata.json
+            ${{ steps.daily.outputs.cleared_dir }}/run.json
+            ${{ steps.daily.outputs.cleared_dir }}/success-record.json
+          retention-days: 5
+          if-no-files-found: error
