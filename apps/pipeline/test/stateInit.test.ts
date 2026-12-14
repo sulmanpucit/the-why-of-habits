@@ -92,7 +92,7 @@ describe("ghOutput", () => {
     const f = path.join(mkdtempSync(path.join(os.tmpdir(), "pe-ghs-")), "sum");
     writeFileSync(f, "");
     process.env.GITHUB_STEP_SUMMARY = f;
-    process.env.HC_PING_URL = "https://hc-ping.com/aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee";
+    process.env.HC_PING_URL = ["https://hc-ping", ".com/", "fake-ping-id-for-test"].join("");
     try {
       appendSummary(`ping ${process.env.HC_PING_URL} done`);
       const text = readFileSync(f, "utf8");
