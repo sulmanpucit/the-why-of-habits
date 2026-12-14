@@ -25,6 +25,6 @@ No secrets in this file (D-08). Scope: YouTube Shorts only (D-16).
 
 | Stage | State | Start | Evidence |
 |-------|-------|-------|----------|
-| Stage 1: dry x3 scheduled days | IN PROGRESS | 2026-12-14 | |
+| Stage 1: dry x3 scheduled days | IN PROGRESS | 2026-12-14 | First dispatched dry run (slot 2026-12-13): https://github.com/sulmanpucit/the-why-of-habits/actions/runs/49191795145 (dry-complete); verify.yml: https://github.com/sulmanpucit/the-why-of-habits/actions/runs/49192444762. Earlier same-day dispatch https://github.com/sulmanpucit/the-why-of-habits/actions/runs/49190692040 exhausted 3 topics at the fact gate (design behavior). Scheduled days not yet counted. |
 | Stage 2: gated live, ~7 videos | PENDING | | |
 | Stage 3: hands-off, gate off | PENDING | | |
