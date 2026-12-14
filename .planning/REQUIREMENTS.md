@@ -66,7 +66,7 @@
 - [ ] **OPS-03**: A re-run never double-posts: per-platform receipts, "attempting" markers, and reconcile-before-retry
 - [ ] **OPS-04**: Failures open (or update) a single GitHub issue with a log link; retries are bounded
 - [ ] **OPS-05**: Token health is checked each run and alerts fire before the Google OAuth refresh token is revoked or expires
-- [ ] **OPS-06**: An external dead-man's switch alerts if the daily run stops happening (incl. 60-day schedule auto-disable)
+- [x] **OPS-06**: An external dead-man's switch alerts if the daily run stops happening (incl. 60-day schedule auto-disable)
 - [ ] **OPS-07**: A review-gate switch (off by default) pauses publishing and requires approval
 - [x] **OPS-08**: A dry-run mode produces and renders without publishing
 - [ ] **OPS-09**: A performance log pulls views per video and per hook pattern into a CSV in the repo
@@ -133,7 +133,7 @@
 | OPS-03 | Phase 3 | Pending |
 | OPS-04 | Phase 3 | Pending |
 | OPS-05 | Phase 3 | Pending |
-| OPS-06 | Phase 3 | Pending |
+| OPS-06 | Phase 3 | Complete |
 | OPS-07 | Phase 3 | Pending |
 | TOPIC-04 | Phase 4 | Pending |
 | OPS-09 | Phase 4 | Pending |
