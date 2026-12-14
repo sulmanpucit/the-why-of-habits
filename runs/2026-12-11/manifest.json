@@ -2,9 +2,34 @@
   "version": 1,
   "date": "2026-12-11",
   "mode": "dry",
-  "status": "rendering",
+  "status": "dry-complete",
   "renderRunId": "49309865287",
-  "topicAttempts": [],
-  "cleared": false,
-  "updatedAt": "2026-12-14T14:33:28.845Z"
+  "artifactName": "daily-2026-12-11",
+  "topicAttempts": [
+    {
+      "slug": "hate-asking-for-help",
+      "runId": "2026-12-11-hate-asking-for-help",
+      "exitCode": 10,
+      "exitName": "factcheck"
+    },
+    {
+      "slug": "why-people-ghost",
+      "runId": "2026-12-11-why-people-ghost",
+      "exitCode": 10,
+      "exitName": "factcheck"
+    },
+    {
+      "slug": "love-doing-things-alone",
+      "runId": "2026-12-11-love-doing-things-alone",
+      "exitCode": 0,
+      "exitName": "ok"
+    }
+  ],
+  "cleared": true,
+  "clearedRunId": "2026-12-11-love-doing-things-alone",
+  "slug": "love-doing-things-alone",
+  "voice": "Brian",
+  "provider": "elevenlabs-fal",
+  "usableTopics": 73,
+  "updatedAt": "2026-12-14T14:41:19.352Z"
 }
