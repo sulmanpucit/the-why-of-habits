@@ -38,7 +38,7 @@ export function lintBeats(llm: ScriptLlm): string[] {
     const lastN = lastUnit ? countWords(lastUnit) : 0;
     if (lastUnit && lastN > LINT_LIMITS.maxLastUnitWords && lastN <= BEAT_LIMITS.maxUnitWords) {
       issues.push(
-        `beats: the last sentence of beat ${i} "${lastUnit}" has ${lastN} words (max ${LINT_LIMITS.maxLastUnitWords}, the pause before the next beat counts toward its time); shorten it or move a shorter sentence last`,
+        `beats: the last sentence of beat ${i} "${lastUnit}" has ${lastN} words (max ${LINT_LIMITS.maxLastUnitWords}, the pause before the next beat counts toward its time); split it into two sentences so the last one has at most ${LINT_LIMITS.maxLastUnitWords} words, or cut words from it`,
       );
     }
     b.visuals.forEach((v, k) => {
