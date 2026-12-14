@@ -28,7 +28,7 @@ See: .planning/PROJECT.md (updated 2026-11-30)
 Phase: 03 (orchestration-youtube-publishing) — EXECUTING
 Plan: 1 of 10
 Status: Executing Phase 03
-Last activity: 2026-12-14 - Completed quick task 261214-iin: writer sees source abstracts
+Last activity: 2026-12-14 - Completed quick task 261214-k0h: lint/checker length fix
 
 Progress: [██████████] 100% (Phase 1)
 
@@ -77,6 +77,7 @@ Decisions are logged in PROJECT.md Key Decisions table.
 | 261202-lxl | ElevenLabs Brian (fal eleven-v3) primary TTS, edge Ryan fallback | 2026-12-02 | 714fd9c |
 | 261202-miv | Upper-third dim/bright captions + gold count-up / label-pill callouts | 2026-12-02 | f4d9589 |
 | 261214-iin | Writer sees the same verified source abstracts as the fact-checker | 2026-12-14 | bb10023 |
+| 261214-k0h | Lint/checker length fix: code-counted sentence feedback, short checker suggestions, length-only notes pass on final attempt | 2026-12-14 | 08337d8 |
 
 ## Deferred Items
 
