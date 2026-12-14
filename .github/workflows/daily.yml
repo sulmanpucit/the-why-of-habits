@@ -17,19 +17,24 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
-      contents: read
+      contents: write
       actions: read
+      issues: write
     outputs:
       action: ${{ steps.pre.outputs.action }}
       date: ${{ steps.pre.outputs.date }}
     steps:
+      - name: Mask healthcheck URL
+        env:
+          HC_PING_URL: ${{ secrets.HC_PING_URL }}
+        run: |
+          if [ -n "$HC_PING_URL" ]; then echo "::add-mask::$HC_PING_URL"; fi
       - uses: actions/checkout@v7
       - uses: actions/checkout@v7
         with:
           ref: state
           path: state
-          fetch-depth: 1
-          persist-credentials: false
+          fetch-depth: 0
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
         with:
@@ -54,7 +59,13 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           GH_TOKEN: ${{ github.token }}
           DATE: ${{ steps.date.outputs.date }}
-        run: pnpm run pipeline ops-preflight --state-dir state --date "$DATE" --result out/ops/preflight.json
+        run: pnpm run pipeline ops-preflight --state-dir state --state-push --date "$DATE" --result out/ops/preflight.json
+      - name: Alert on failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HC_PING_URL: ${{ secrets.HC_PING_URL }}
+        run: pnpm run pipeline ops-alert failure --job preflight --result out/ops/preflight.json
   render:
     needs: preflight
     if: needs.preflight.outputs.action == 'full'
@@ -65,7 +76,13 @@ jobs:
       cancel-in-progress: false
     permissions:
       contents: write
+      issues: write
     steps:
+      - name: Mask healthcheck URL
+        env:
+          HC_PING_URL: ${{ secrets.HC_PING_URL }}
+        run: |
+          if [ -n "$HC_PING_URL" ]; then echo "::add-mask::$HC_PING_URL"; fi
       - uses: actions/checkout@v7
       - uses: actions/checkout@v7
         with:
@@ -101,6 +118,22 @@ jobs:
       - name: Scan state tree for secrets and media
         if: always()
         run: bash scripts/secret-scan.sh --tree state
+      - name: Ping healthchecks (dead-man's switch)
+        if: success()
+        env:
+          HC_PING_URL: ${{ secrets.HC_PING_URL }}
+        run: pnpm run pipeline ops-alert ping-success
+      - name: Backlog warning
+        if: always() && steps.daily.outputs.usable_topics != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COUNT: ${{ steps.daily.outputs.usable_topics }}
+        run: pnpm run pipeline ops-alert low-backlog --count "$COUNT"
+      - name: Resolve open failure issues
+        if: success() && vars.PUBLISH_MODE != 'live'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: pnpm run pipeline ops-alert resolve
       - uses: actions/upload-artifact@v7
         if: steps.daily.outputs.cleared == 'true'
         with:
@@ -112,3 +145,9 @@ jobs:
             ${{ steps.daily.outputs.cleared_dir }}/success-record.json
           retention-days: 5
           if-no-files-found: error
+      - name: Alert on failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HC_PING_URL: ${{ secrets.HC_PING_URL }}
+        run: pnpm run pipeline ops-alert failure --job render --result out/ops/render.json
