@@ -4,15 +4,19 @@ import path from "node:path";
 import { promisify } from "node:util";
 import { OpsResultSchema } from "@pe/core";
 import { createOAuth2, createYouTubeClient } from "@pe/publishers";
-import { readManifest } from "@pe/state";
+import { readManifest, readOpsState, writeOpsState } from "@pe/state";
 import { parseArgs } from "../args";
+import { redactSecrets } from "../dryrun/stages/audio";
 import { EXIT_CODES } from "../dryrun/types";
 import { appendSummary, setOutput } from "../ops/ghOutput";
 import { decideAction } from "../ops/decide";
+import { LABELS, buildIssueBody, defaultGh, openOnce, runUrlFromEnv } from "../ops/issues";
+import { makePersist } from "../ops/persist";
+import type { Persist } from "../ops/persist";
 
 const execFileP = promisify(execFile);
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
-const USAGE = "Usage: pipeline ops-preflight --state-dir <dir> --date YYYY-MM-DD [--result <file>]";
+const USAGE = "Usage: pipeline ops-preflight --state-dir <dir> --date YYYY-MM-DD [--result <file>] [--state-push]";
 
 export type TokenClass = "invalid_grant" | "invalid_client" | "unauthorized_client" | "error";
 
@@ -28,9 +32,13 @@ export type TokenCheck = { ok: true; channelTitle: string | null } | { ok: false
 export interface PreflightDeps {
   checkToken: () => Promise<TokenCheck>;
   runStatus: (runId: string) => Promise<string | null>;
+  now?: () => Date;
+  openReminder?: (mintedAt: string, days: number) => Promise<void>;
+  persist?: Persist;
 }
 
 export interface PreflightOpts {
+  statePush?: boolean;
   stateDir: string;
   date: string;
   resultPath: string;
@@ -48,6 +56,38 @@ async function writeResult(opts: PreflightOpts, exitCode: number, exitName: stri
   await writeFile(opts.resultPath, JSON.stringify(r, null, 2) + "\n");
 }
 
+const REMINDER_DAYS = 150;
+
+/** D-15/OPS-05: open the token-age reminder once. Never changes the preflight exit code. */
+async function maybeRemind(opts: PreflightOpts, deps: PreflightDeps): Promise<void> {
+  try {
+    const s = await readOpsState(opts.stateDir);
+    if (!s || s.reminderOpenedAt) return;
+    const now = (deps.now ?? (() => new Date()))();
+    const days = Math.floor((now.getTime() - Date.parse(s.tokenMintedAt)) / 86_400_000);
+    if (!(days >= REMINDER_DAYS)) return;
+    await (deps.openReminder ?? defaultOpenReminder)(s.tokenMintedAt, days);
+    const persist = deps.persist ?? makePersist(opts.stateDir, opts.statePush === true);
+    await persist("state: token reminder opened", (dir) => writeOpsState(dir, { ...s, reminderOpenedAt: now.toISOString() }));
+    console.log(`preflight: token reminder opened (${days} days old)`);
+  } catch (e) {
+    console.error(`preflight: token reminder failed: ${redactSecrets(errText(e))}`);
+  }
+}
+
+async function defaultOpenReminder(mintedAt: string, days: number): Promise<void> {
+  const body = buildIssueBody({
+    kind: "token-reminder",
+    job: "preflight",
+    date: new Date().toISOString().slice(0, 10),
+    exitCode: 0,
+    exitName: "ok",
+    reason: `token minted ${mintedAt}, ${days} days old`,
+    runUrl: runUrlFromEnv(),
+  });
+  await openOnce(defaultGh, { label: "token-reminder", title: LABELS["token-reminder"].title, body });
+}
+
 export async function preflight(opts: PreflightOpts, deps: PreflightDeps): Promise<PreflightResult> {
   if (!DATE_RE.test(opts.date) || Number.isNaN(Date.parse(opts.date))) throw new Error(`invalid date: ${opts.date}`);
   // D-15: token health first, before any spend. The raw error text is never persisted or printed.
@@ -62,6 +102,7 @@ export async function preflight(opts: PreflightOpts, deps: PreflightDeps): Promi
     console.error(`preflight: YouTube token check failed (${cls})`);
     return { exitCode: EXIT_CODES.tokenDead, reason: cls };
   }
+  await maybeRemind(opts, deps);
   const manifest = await readManifest(opts.stateDir, opts.date);
   let renderRunStatus: string | null = null;
   if (manifest?.status === "rendering" && manifest.renderRunId) {
@@ -104,7 +145,7 @@ async function ghRunStatus(runId: string): Promise<string | null> {
 export async function run(args: string[]): Promise<void> {
   let a: Record<string, string>;
   try {
-    a = parseArgs(args);
+    a = parseArgs(args, { booleans: ["state-push"] });
   } catch (e) {
     console.error(`ops-preflight: ${errText(e)}\n${USAGE}`);
     process.exitCode = 2;
@@ -134,7 +175,7 @@ export async function run(args: string[]): Promise<void> {
     }
   };
   const res = await preflight(
-    { stateDir: a["state-dir"], date, resultPath: a.result ?? path.join("out", "ops", "preflight.json") },
+    { stateDir: a["state-dir"], statePush: a["state-push"] === "true", date, resultPath: a.result ?? path.join("out", "ops", "preflight.json") },
     { checkToken, runStatus: ghRunStatus },
   );
   process.exitCode = res.exitCode;
