@@ -173,10 +173,10 @@
       "visualIdea": "A clay chat thread: bubbles fade to transparent one by one; across the screen the other clay figure slowly turns translucent like a ghost.",
       "notes": "Young research area, mostly surveys and interviews. LeFebvre: avoiding confrontation and convenience are common reasons. Freedman: people who see relationships as 'meant to be or not' rate ghosting as more acceptable. Don't moralise; don't advise.",
       "status": "queued",
-      "failedAttempts": 1,
+      "failedAttempts": 2,
       "lastFailure": {
-        "date": "2026-12-14",
-        "reason": "checker: checker: source_mismatch at beat 3: Say 'One paper with two studies found people with stronger destiny beliefs felt more positively about ghosting.' Keep the wording associational."
+        "date": "2026-12-11",
+        "reason": "checker: checker: claim 3 unsupported: Neither record says ghosting feels like an easy way out, so the attribution to psychologists has no backing in the provided sources."
       }
     },
     {
