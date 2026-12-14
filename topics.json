@@ -363,7 +363,12 @@
       "evidence": "robust",
       "visualIdea": "Clay circle of figures gently shrinks with each birthday candle, while the remaining links get thicker and brighter.",
       "notes": "Well-supported theory. Reframes a sad-sounding pattern as a choice. No ageing-health claims.",
-      "status": "queued"
+      "status": "queued",
+      "failedAttempts": 1,
+      "lastFailure": {
+        "date": "2026-12-12",
+        "reason": "checker: checker: source_mismatch at beat 2: Reword to match the source type, e.g. 'Socioemotional selectivity theory proposes that when time feels open-ended, people chase new knowledge and new contacts. When time feels limited, emotional goals come first.' Keep the claim hedged as theory."
+      }
     },
     {
       "slug": "liking-gap",
