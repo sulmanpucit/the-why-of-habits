@@ -31,7 +31,7 @@ export interface DryRunContext {
   script?: Script;
   gateLog: GateLogEntry[];
   attempts: number;
-  gateData: { verifiedSources?: unknown; checker?: unknown; similarity?: unknown; variation?: unknown };
+  gateData: { verifiedSources?: unknown; checker?: unknown; similarity?: unknown; variation?: unknown; lint?: unknown };
   audio?: AudioStageResult;
   props?: VideoProps;
   videoPath?: string;

@@ -54,6 +54,13 @@ function fakeClient(answer: unknown) {
   };
 }
 
+describe("CHECKER_SYSTEM suggested wording length", () => {
+  it("limits suggested wording to short sentences", () => {
+    expect(CHECKER_SYSTEM).toContain("4-12 words");
+    expect(CHECKER_SYSTEM).toContain("at most 10 words");
+  });
+});
+
 describe("buildCheckerPrompt", () => {
   const hits: DenylistHit[] = [{ entryId: "opposites-attract", beatIndex: 0, action: "allow" }];
   const p = buildCheckerPrompt(script, chair, verified, hits);

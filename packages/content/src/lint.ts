@@ -22,25 +22,54 @@ export const ON_SCREEN_EVIDENCE = /\b(prove[sn]?|proof|evidence|science says)\b/
 
 const isSentinel = (t: string) => t.trim() === "" || t.trim() === "none";
 
+export const SENTENCE_LENGTH_PREFIX = "sentence-length:";
+
+/** True for the consolidated sentence-length issue (also with a leading "[lint] " feedback tag). */
+export function isSentenceLengthIssue(issue: string): boolean {
+  return issue.replace(/^\[lint\]\s*/, "").startsWith(SENTENCE_LENGTH_PREFIX);
+}
+
+export interface SentenceOffender {
+  beat: number;
+  sentence: string;
+  words: number;
+  max: number;
+  last: boolean;
+}
+
+/**
+ * Every sentence over its word limit, in beat then sentence order, counted with the same
+ * splitter and countWords that lint enforces. A beat's last sentence is held to 10 words, every
+ * other sentence to 12.
+ */
+export function sentenceLengthOffenders(llm: ScriptLlm): SentenceOffender[] {
+  const out: SentenceOffender[] = [];
+  llm.beats.forEach((b, i) => {
+    const units = splitBeats(b.narration);
+    units.forEach((u, k) => {
+      const last = k === units.length - 1;
+      const max = last ? LINT_LIMITS.maxLastUnitWords : BEAT_LIMITS.maxUnitWords;
+      const words = countWords(u);
+      if (words > max) out.push({ beat: i, sentence: u, words, max, last });
+    });
+  });
+  return out;
+}
+
 /** Visual-unit and on-screen label rules (D-02, D-12, D-16, SCRIPT-04). Issues start with "beats:". */
 export function lintBeats(llm: ScriptLlm): string[] {
   const issues: string[] = [];
   let prev: { type: string; where: string } | undefined;
+  const offenders = sentenceLengthOffenders(llm);
+  if (offenders.length) {
+    const list = offenders
+      .map((o) => `beat ${o.beat} "${o.sentence}" has ${o.words} words (max ${o.max}${o.last ? ", last sentence of the beat" : ""})`)
+      .join("; ");
+    issues.push(
+      `${SENTENCE_LENGTH_PREFIX} ${offenders.length} sentence(s) are over the word limit (words counted by code). Split or cut every one of them: ${list}. Use sentences of 4-12 words, and end every beat on a sentence of at most ${LINT_LIMITS.maxLastUnitWords} words.`,
+    );
+  }
   llm.beats.forEach((b, i) => {
-    const units = splitBeats(b.narration);
-    for (const u of units) {
-      const n = countWords(u);
-      if (n > BEAT_LIMITS.maxUnitWords) {
-        issues.push(`beats: beat ${i} unit "${u}" has ${n} words (max ${BEAT_LIMITS.maxUnitWords}); split it into shorter sentences`);
-      }
-    }
-    const lastUnit = units[units.length - 1];
-    const lastN = lastUnit ? countWords(lastUnit) : 0;
-    if (lastUnit && lastN > LINT_LIMITS.maxLastUnitWords && lastN <= BEAT_LIMITS.maxUnitWords) {
-      issues.push(
-        `beats: the last sentence of beat ${i} "${lastUnit}" has ${lastN} words (max ${LINT_LIMITS.maxLastUnitWords}, the pause before the next beat counts toward its time); split it into two sentences so the last one has at most ${LINT_LIMITS.maxLastUnitWords} words, or cut words from it`,
-      );
-    }
     b.visuals.forEach((v, k) => {
       const where = `beat ${i} visual ${k}`;
       if (prev && prev.type === v.type) {
