@@ -323,7 +323,12 @@
       "evidence": "robust",
       "visualIdea": "Clay figure kneels by a puppy; a pitch line above the mouth jumps high and wavy. Label pill: 'higher pitch'. An older clay dog nearby looks unimpressed.",
       "notes": "Twist from Burnham 2002: pet talk copies baby talk's high pitch but not its stretched vowels (pets aren't learning language). Ben-Aderet 2017: puppies react more to it than adult dogs do. Both are lab studies; the phenomenon itself is very consistent.",
-      "status": "queued"
+      "status": "queued",
+      "failedAttempts": 1,
+      "lastFailure": {
+        "date": "2026-12-12",
+        "reason": "lint: beats: beat 4 unit \"Older dogs did not react any differently to it than to normal speech.\" has 13 words (max 12); split it into shorter sentences"
+      }
     },
     {
       "slug": "circles-shrink-with-age",
