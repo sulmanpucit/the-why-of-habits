@@ -283,7 +283,12 @@
       "evidence": "robust",
       "visualIdea": "Clay network of beads on strings: one bead with many links glows; each small bead is linked to it, so 'my friend' is usually the busy bead.",
       "notes": "Mathematical result, holds in almost any network. Reassuring payoff: it's not about you. Spelling: 'Maths' (British) vs 'Math' is an owner choice.",
-      "status": "queued"
+      "status": "queued",
+      "failedAttempts": 1,
+      "lastFailure": {
+        "date": "2026-12-12",
+        "reason": "lint: beats: beat 3 unit \"One study found college students tend to feel the average class is bigger than it is.\" has 16 words (max 12); split it into shorter sentences"
+      }
     },
     {
       "slug": "baby-voice-for-dogs",
