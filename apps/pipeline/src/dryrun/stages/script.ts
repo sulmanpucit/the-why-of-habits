@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { ScriptLlmSchema } from "@pe/core";
 import type { ScriptLlm } from "@pe/core";
+import { resolveTopicSources } from "@pe/content/factcheck/citations";
 import { scriptLlmToScript } from "@pe/content/mapScript";
 import { SCRIPT_EFFORT, SCRIPT_MAX_TOKENS, SCRIPT_MODEL } from "@pe/content/models";
 import { SCRIPT_SYSTEM, buildScriptPrompt } from "@pe/content/prompts";
@@ -9,6 +10,7 @@ import { runScriptLoop } from "@pe/content/scriptLoop";
 import { writeArtifact } from "../artifacts";
 import type { DryRunContext } from "../context";
 import { log } from "../context";
+import { citationCacheFor } from "../gates/citations";
 import { buildGates } from "../gates/index";
 
 const RUN_ID_RE = /^[a-z0-9-]+$/;
@@ -23,6 +25,11 @@ async function loadReused(ctx: DryRunContext, reuse: string): Promise<ScriptLlm>
 /** Script generation + gate loop. Gates run before any TTS or render spend (T-02-06-5). */
 export async function scriptStage(ctx: DryRunContext): Promise<void> {
   const { topic, plan, opts, deps } = ctx;
+  // The writer sees the same verified records (with abstracts) the checker judges against. Resolved
+  // once through the gate's cache so the citations gate makes no duplicate fetches.
+  const resolved = await resolveTopicSources(topic, { fetch: deps.fetch, cache: citationCacheFor(ctx), date: opts.date });
+  for (const w of resolved.warnings) log(ctx, `citations (writer): ${w}`);
+  const writerSources = resolved.verifiedSources;
   const generate = async (feedback: string[], attempt: number, previous?: ScriptLlm): Promise<ScriptLlm> => {
     if (attempt === 1 && opts.reuse) {
       log(ctx, `reusing script.llm.json from ${opts.reuse}`);
@@ -32,7 +39,7 @@ export async function scriptStage(ctx: DryRunContext): Promise<void> {
       purpose: "script",
       model: SCRIPT_MODEL,
       system: SCRIPT_SYSTEM,
-      user: buildScriptPrompt(topic, plan, feedback, previous),
+      user: buildScriptPrompt(topic, plan, feedback, previous, writerSources),
       schema: ScriptLlmSchema as never,
       effort: SCRIPT_EFFORT,
       maxTokens: SCRIPT_MAX_TOKENS,

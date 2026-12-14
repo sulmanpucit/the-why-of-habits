@@ -103,6 +103,24 @@ describe("fact gates in the dry run (FACT-02, FACT-03, FACT-04, SCRIPT-04)", () 
     );
   });
 
+  it("(a2) the writer prompt carries the verified abstracts and no DOI is fetched twice", async () => {
+    const t = setup();
+    const res = await runDryRun(t.options, t.deps);
+    expect(res.exitCode).toBe(0);
+    expect(t.prompts[0]).toContain("Abstract:");
+    expect(t.prompts[0]).toContain("Evidence rule:");
+    const cache = readJson(path.join(ROOT, "data/citation-cache.json")).entries as Record<string, { abstract: string | null }>;
+    const dois = new Set<string>(topicIn(t.stateDir).sources.map((s: any) => String(s.doi).toLowerCase()));
+    const stored = Object.entries(cache).find(([k, e]) => dois.has(k.toLowerCase()) && e.abstract)?.[1].abstract;
+    if (stored) expect(t.prompts.join("\n")).toContain(stored.replace(/<[^>]*>/g, "[removed tag]"));
+    const counts = new Map<string, number>();
+    for (const u of t.fetchCalls.filter((x) => x.includes("api.crossref.org/works/"))) {
+      const doi = decodeURIComponent(u.split("api.crossref.org/works/")[1]!.split("?")[0]!);
+      counts.set(doi, (counts.get(doi) ?? 0) + 1);
+    }
+    for (const n of counts.values()) expect(n).toBe(1);
+  });
+
   it("(b) a myth-asserting script is rejected once, before any voice or render", async () => {
     const t = setup("llm-script-myth.json");
     const res = await runDryRun(t.options, t.deps);
