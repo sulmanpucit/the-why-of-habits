@@ -6,7 +6,7 @@ import { ScriptLlmSchema, TopicsFileSchema, type ScriptLlm, type Topic } from "@
 import { CitationServiceError, normalizeTitle, titleRatio, verifyDoi } from "../src/factcheck/crossref";
 import { fetchAbstract } from "../src/factcheck/openalex";
 import { CitationCache, type CacheEntry } from "../src/factcheck/cache";
-import { verifyCitedSources } from "../src/factcheck/citations";
+import { resolveTopicSources, verifyCitedSources } from "../src/factcheck/citations";
 
 const root = path.resolve(__dirname, "../../..");
 const FX = path.join(root, "fixtures/dry-run");
@@ -235,5 +235,47 @@ describe("verifyCitedSources", () => {
     const r = await verifyCitedSources(llm, chair, { fetch: f.fn, cache: new CitationCache(), date: DATE, retry: fast });
     expect(r.status).toBe("reject");
     expect(r.issues).toEqual(["citation verification unavailable"]);
+  });
+});
+
+describe("resolveTopicSources", () => {
+  const entry = (s: Topic["sources"][number], abstract: string | null): CacheEntry => ({
+    doi: s.doi,
+    ok: true,
+    title: s.title,
+    year: s.year,
+    retracted: false,
+    corrections: 0,
+    abstract,
+    via: "crossref",
+    checkedAt: DATE,
+  });
+
+  it("makes no fetch with a fresh cache and returns cached abstracts sorted by index", async () => {
+    const cache = new CitationCache();
+    chair.sources.forEach((s, i) => cache.set(s.doi, entry(s, `Abstract number ${i}`)));
+    const f = fakeFetch();
+    const r = await resolveTopicSources(chair, { fetch: f.fn, cache, date: DATE, retry: fast });
+    expect(f.calls).toEqual([]);
+    expect(r.verifiedSources.map((s) => s.index)).toEqual(chair.sources.map((_, i) => i));
+    expect(r.verifiedSources[1]!.abstract).toBe("Abstract number 1");
+  });
+
+  it("fills the cache so a following verifyCitedSources makes no second fetch", async () => {
+    const cache = new CitationCache();
+    const f = fakeFetch();
+    const r = await resolveTopicSources(chair, { fetch: f.fn, cache, date: DATE, retry: fast });
+    expect(r.verifiedSources.length).toBe(chair.sources.length);
+    const before = f.calls.length;
+    expect(before).toBeGreaterThan(0);
+    await verifyCitedSources(llm, chair, { fetch: f.fn, cache, date: DATE, retry: fast });
+    expect(f.calls.length).toBe(before);
+  });
+
+  it("does not throw when the service is down; returns a warning", async () => {
+    const f = fakeFetch((url) => (isCrossref(url) ? new Response("", { status: 429 }) : undefined));
+    const r = await resolveTopicSources(chair, { fetch: f.fn, cache: new CitationCache(), date: DATE, retry: fast });
+    expect(r.verifiedSources).toEqual([]);
+    expect(r.warnings.some((w) => w.startsWith("writer sources incomplete:"))).toBe(true);
   });
 });

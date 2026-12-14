@@ -98,6 +98,7 @@ describe("lintScriptBase", () => {
     const long = "After hundreds and hundreds of repeats, standing up can start the routine.";
     const issues = lintBeats(withNarration(1, `First, it's a habit. ${long}`));
     expect(issues.some((i) => i.startsWith("beats:") && i.includes("last sentence of beat 1") && i.includes("12 words"))).toBe(true);
+    expect(issues.some((i) => i.includes("last sentence of beat 1") && i.includes("split it into two sentences") && i.includes("max 10"))).toBe(true);
     // The same sentence mid-beat is fine.
     expect(lintBeats(withNarration(1, `${long} First, it's a habit.`)).some((i) => i.includes("last sentence"))).toBe(false);
   });

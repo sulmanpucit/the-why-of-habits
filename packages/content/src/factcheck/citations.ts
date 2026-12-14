@@ -41,6 +41,86 @@ function fromCache(source: Topic["sources"][number], e: CacheEntry): VerifyResul
   return e.via === "s2" && !r.ok ? { ...r, reason: "not_found" } : r;
 }
 
+async function lookupSource(
+  topic: Topic,
+  i: number,
+  opts: VerifyCitedOptions,
+  abstracts: Map<string, string | null>,
+  warnings: string[],
+): Promise<VerifyResult> {
+  const source = topic.sources[i]!;
+  const cached = opts.cache?.get(source.doi);
+  if (cached && isFresh(cached, opts.date)) {
+    abstracts.set(source.doi, cached.abstract);
+    return fromCache(source, cached);
+  }
+  try {
+    const r = await verifyDoi(source.doi, source, opts.fetch, opts.retry);
+    let abstract: string | null = null;
+    if (r.ok) abstract = await fetchAbstract(source.doi, opts.fetch, opts.retry).catch(() => null);
+    abstracts.set(source.doi, abstract);
+    opts.cache?.set(source.doi, {
+      doi: source.doi,
+      ok: r.ok,
+      ...(r.reason ? { reason: r.reason } : {}),
+      title: r.title,
+      year: r.year,
+      retracted: r.retracted,
+      corrections: r.corrections,
+      abstract,
+      via: r.via,
+      checkedAt: opts.date.slice(0, 10),
+    });
+    return r;
+  } catch (err) {
+    if (!(err instanceof CitationServiceError)) throw err;
+    if (!cached) throw err;
+    warnings.push(`source ${i}: citation service unavailable, using cached result from ${cached.checkedAt}`);
+    abstracts.set(source.doi, cached.abstract);
+    return fromCache(source, cached);
+  }
+}
+
+function toVerifiedSource(topic: Topic, abstracts: Map<string, string | null>, i: number, r: VerifyResult): VerifiedSource {
+  const s = topic.sources[i]!;
+  return {
+    index: i,
+    doi: s.doi,
+    title: r.title || s.title,
+    year: r.year,
+    authors: s.authors,
+    venue: s.venue,
+    abstract: abstracts.get(s.doi) ?? null,
+    corrections: r.corrections,
+  };
+}
+
+/**
+ * Best-effort resolution of every topic source's verified record (with abstract) for the script
+ * writer, through the same cache verifyCitedSources uses so the later gate makes no duplicate fetches.
+ * Never throws on a citation-service outage; it returns what it has plus a warning.
+ */
+export async function resolveTopicSources(
+  topic: Topic,
+  opts: VerifyCitedOptions,
+): Promise<{ verifiedSources: VerifiedSource[]; warnings: string[] }> {
+  const warnings: string[] = [];
+  const abstracts = new Map<string, string | null>();
+  const verified: VerifiedSource[] = [];
+  for (let i = 0; i < topic.sources.length; i++) {
+    try {
+      const r = await lookupSource(topic, i, opts, abstracts, warnings);
+      if (r.ok) verified.push(toVerifiedSource(topic, abstracts, i, r));
+    } catch (err) {
+      if (!(err instanceof CitationServiceError)) throw err;
+      warnings.push(`writer sources incomplete: ${err.message}`);
+      break;
+    }
+  }
+  verified.sort((x, y) => x.index - y.index);
+  return { verifiedSources: verified, warnings };
+}
+
 /**
  * Verifies every source the script's claims cite (FACT-03), plus the topic's other sources as
  * background reading for the checker and description (FACT-06).
@@ -51,54 +131,8 @@ function fromCache(source: Topic["sources"][number], e: CacheEntry): VerifyResul
 export async function verifyCitedSources(llm: ScriptLlm, topic: Topic, opts: VerifyCitedOptions): Promise<CitationCheckResult> {
   const warnings: string[] = [];
   const abstracts = new Map<string, string | null>();
-
-  const lookup = async (i: number): Promise<VerifyResult> => {
-    const source = topic.sources[i]!;
-    const cached = opts.cache?.get(source.doi);
-    if (cached && isFresh(cached, opts.date)) {
-      abstracts.set(source.doi, cached.abstract);
-      return fromCache(source, cached);
-    }
-    try {
-      const r = await verifyDoi(source.doi, source, opts.fetch, opts.retry);
-      let abstract: string | null = null;
-      if (r.ok) abstract = await fetchAbstract(source.doi, opts.fetch, opts.retry).catch(() => null);
-      abstracts.set(source.doi, abstract);
-      opts.cache?.set(source.doi, {
-        doi: source.doi,
-        ok: r.ok,
-        ...(r.reason ? { reason: r.reason } : {}),
-        title: r.title,
-        year: r.year,
-        retracted: r.retracted,
-        corrections: r.corrections,
-        abstract,
-        via: r.via,
-        checkedAt: opts.date.slice(0, 10),
-      });
-      return r;
-    } catch (err) {
-      if (!(err instanceof CitationServiceError)) throw err;
-      if (!cached) throw err;
-      warnings.push(`source ${i}: citation service unavailable, using cached result from ${cached.checkedAt}`);
-      abstracts.set(source.doi, cached.abstract);
-      return fromCache(source, cached);
-    }
-  };
-
-  const toVerified = (i: number, r: VerifyResult): VerifiedSource => {
-    const s = topic.sources[i]!;
-    return {
-      index: i,
-      doi: s.doi,
-      title: r.title || s.title,
-      year: r.year,
-      authors: s.authors,
-      venue: s.venue,
-      abstract: abstracts.get(s.doi) ?? null,
-      corrections: r.corrections,
-    };
-  };
+  const lookup = (i: number) => lookupSource(topic, i, opts, abstracts, warnings);
+  const toVerified = (i: number, r: VerifyResult) => toVerifiedSource(topic, abstracts, i, r);
 
   const cited = [...new Set(llm.claims.map((c) => c.source_index))]
     .filter((i) => i >= 0 && i < topic.sources.length)
