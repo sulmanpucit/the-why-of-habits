@@ -140,8 +140,8 @@ Plans:
 
 **Wave 5** *(blocked on Wave 4 completion)*
 
-- [ ] 03-07-PLAN.md — Gated publish job (REVIEW_GATE -> youtube-review / youtube-auto), backup publish-only from artifact, 3-day approval sweeper
-- [ ] 03-08-PLAN.md — 23:31 UTC verify workflow: API privacyStatus + oEmbed, ledger verified-public, verify-failed alert
+- [x] 03-07-PLAN.md — Gated publish job (REVIEW_GATE -> youtube-review / youtube-auto), backup publish-only from artifact, 3-day approval sweeper
+- [x] 03-08-PLAN.md — 23:31 UTC verify workflow: API privacyStatus + oEmbed, ledger verified-public, verify-failed alert
 
 **Wave 6** *(blocked on Wave 5 completion)*
 
@@ -170,5 +170,5 @@ Plans:
 |-------|----------------|--------|-----------|
 | 1. Foundation, Render Feasibility & Platform Unblocking | 7/7 | Complete   | 2026-12-02 |
 | 2. Content Engine & Audio (Local Dry Run) | 16/16 | Complete    | 2026-12-08 |
-| 3. Orchestration & YouTube Publishing | 6/10 | In Progress|  |
+| 3. Orchestration & YouTube Publishing | 8/10 | In Progress|  |
 | 4. Hardening & Growth | 0/TBD | Not started | - |
