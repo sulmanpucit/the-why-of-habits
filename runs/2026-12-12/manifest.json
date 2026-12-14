@@ -2,9 +2,29 @@
   "version": 1,
   "date": "2026-12-12",
   "mode": "dry",
-  "status": "rendering",
+  "status": "exhausted",
   "renderRunId": "49297168392",
-  "topicAttempts": [],
+  "topicAttempts": [
+    {
+      "slug": "friends-have-more-friends",
+      "runId": "2026-12-12-friends-have-more-friends",
+      "exitCode": 10,
+      "exitName": "factcheck"
+    },
+    {
+      "slug": "baby-voice-for-dogs",
+      "runId": "2026-12-12-baby-voice-for-dogs",
+      "exitCode": 10,
+      "exitName": "factcheck"
+    },
+    {
+      "slug": "circles-shrink-with-age",
+      "runId": "2026-12-12-circles-shrink-with-age",
+      "exitCode": 10,
+      "exitName": "factcheck"
+    }
+  ],
   "cleared": false,
-  "updatedAt": "2026-12-14T13:29:23.057Z"
+  "usableTopics": 72,
+  "updatedAt": "2026-12-14T13:35:03.334Z"
 }
