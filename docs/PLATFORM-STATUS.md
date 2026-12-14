@@ -16,3 +16,4 @@ No secrets in this file (D-08). Scope: YouTube Shorts only (D-16).
 | edge-tts from runner | PASS 9/9 attempts over 3 runs; D-07 NOT TRIGGERED | 2026-12-02 | docs/BENCHMARK.md | Re-check in daily runs |
 | 75s render benchmark | PASS: 79-137 s render, ~3.5 GB peak (23%) on 4 vCPU runner | 2026-12-02 | docs/BENCHMARK.md, run 46797009274 | |
 | Day-8 token check | PENDING: run `gh workflow run yt-token-check.yml` on or after 2026-12-10. Day-0 baseline PASS (ok=true, channel "The Why Of Habits") | 2026-12-02 (baseline) | https://github.com/sulmanpucit/the-why-of-habits/actions/runs/46890685978 | 2026-12-10 |
+| healthchecks.io dead-man's switch | DONE: check 'the-why-of-habits daily', period 1 day, grace 2 h, email on; ping URL stored as secret HC_PING_URL (D-13) | 2026-12-14 | `gh secret list` | first successful daily ping (plan 03-08) |
