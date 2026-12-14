@@ -136,7 +136,7 @@ Plans:
 
 **Wave 4** *(blocked on Wave 3 completion)*
 
-- [ ] 03-06-PLAN.md — Alerts: single labelled issue + HC /fail, HC success ping, token-dead / 150-day reminder / low-backlog issues, silent healthy runs
+- [x] 03-06-PLAN.md — Alerts: single labelled issue + HC /fail, HC success ping, token-dead / 150-day reminder / low-backlog issues, silent healthy runs
 
 **Wave 5** *(blocked on Wave 4 completion)*
 
@@ -170,5 +170,5 @@ Plans:
 |-------|----------------|--------|-----------|
 | 1. Foundation, Render Feasibility & Platform Unblocking | 7/7 | Complete   | 2026-12-02 |
 | 2. Content Engine & Audio (Local Dry Run) | 16/16 | Complete    | 2026-12-08 |
-| 3. Orchestration & YouTube Publishing | 5/10 | In Progress|  |
+| 3. Orchestration & YouTube Publishing | 6/10 | In Progress|  |
 | 4. Hardening & Growth | 0/TBD | Not started | - |
