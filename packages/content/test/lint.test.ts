@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { ScriptLlmSchema, type ScriptLlm } from "@pe/core";
-import { CARE_PATTERN, lintBeats, lintFormat, lintScriptBase, middleBeats } from "../src/lint";
+import { CARE_PATTERN, isSentenceLengthIssue, lintBeats, lintFormat, lintScriptBase, middleBeats } from "../src/lint";
 import { REHOOK_PHRASES } from "../src/guides";
 import { topic as helperTopic } from "./helpers";
 
@@ -84,7 +84,47 @@ describe("lintScriptBase", () => {
   it("flags a visual unit over 14 words and asks to split it", () => {
     const long = "Standing up from a big wooden table can trigger a tiny routine that runs on autopilot.";
     const issues = lintScriptBase(withNarration(1, `${long} Your hands often move before you decide anything.`));
-    expect(issues.some((i) => i.startsWith("beats:") && i.includes("16 words") && i.includes("split"))).toBe(true);
+    expect(issues.some((i) => i.startsWith("sentence-length:") && i.includes("16 words") && i.includes("max 12") && i.toLowerCase().includes("split"))).toBe(true);
+  });
+
+  it("reports every over-limit sentence in ONE consolidated issue with code counts", () => {
+    const l16 = "Standing up from a big wooden table can trigger a tiny routine that runs on autopilot.";
+    const l13 = "After hundreds and hundreds of repeats standing up can start the routine today.";
+    const beats = fixture.beats.map((b) => ({ ...b }));
+    beats[1] = { ...beats[1], narration: `${l16} First, it's a habit.` };
+    beats[2] = { ...beats[2], narration: `${l13} First, it's a habit.` };
+    const issues = lintBeats({ ...fixture, beats });
+    const len = issues.filter((i) => i.startsWith("sentence-length:"));
+    expect(len).toHaveLength(1);
+    expect(len[0]).toContain("16 words");
+    expect(len[0]).toContain("13 words");
+    expect(len[0]).toContain("max 12");
+    expect(len[0].toLowerCase()).toContain("split");
+    expect(len[0].toLowerCase()).toContain("cut");
+    expect(len[0].indexOf("beat 1")).toBeLessThan(len[0].indexOf("beat 2"));
+    expect(issues.some((i) => i.startsWith("beats:") && /\d+ words/.test(i))).toBe(false);
+  });
+
+  it("lists a last sentence over 12 words once, with limit 10", () => {
+    const l13 = "After hundreds and hundreds of repeats standing up can start the routine today.";
+    const issues = lintBeats(withNarration(1, `First, it's a habit. ${l13}`));
+    const len = issues.filter((i) => i.startsWith("sentence-length:"));
+    expect(len).toHaveLength(1);
+    expect(len[0].split(l13).length - 1).toBe(1);
+    expect(len[0]).toContain("max 10");
+    expect(len[0]).not.toContain("max 12)");
+  });
+
+  it("classifies only sentence-length issues", () => {
+    expect(isSentenceLengthIssue("sentence-length: 1 sentence(s) ...")).toBe(true);
+    expect(isSentenceLengthIssue("[lint] sentence-length: x")).toBe(true);
+    expect(isSentenceLengthIssue("length: 900 chars, target 600-760")).toBe(false);
+    expect(isSentenceLengthIssue("reject-length: 900 chars exceeds hard limit 880; cut")).toBe(false);
+    expect(isSentenceLengthIssue("beats: beat 0 visual 2 and beat 1 visual 0 are both grid-fill")).toBe(false);
+  });
+
+  it("fixture has no sentence-length offenders", () => {
+    expect(lintBeats(fixture)).toEqual([]);
   });
 
   it("flags the same beat type twice in a row, across beat boundaries too", () => {
@@ -97,10 +137,9 @@ describe("lintScriptBase", () => {
   it("caps the last sentence of each beat at 10 words (the scene-boundary pause counts toward 5.5 s)", () => {
     const long = "After hundreds and hundreds of repeats, standing up can start the routine.";
     const issues = lintBeats(withNarration(1, `First, it's a habit. ${long}`));
-    expect(issues.some((i) => i.startsWith("beats:") && i.includes("last sentence of beat 1") && i.includes("12 words"))).toBe(true);
-    expect(issues.some((i) => i.includes("last sentence of beat 1") && i.includes("split it into two sentences") && i.includes("max 10"))).toBe(true);
+    expect(issues.some((i) => i.startsWith("sentence-length:") && i.includes("beat 1") && i.includes("12 words") && i.includes("max 10"))).toBe(true);
     // The same sentence mid-beat is fine.
-    expect(lintBeats(withNarration(1, `${long} First, it's a habit.`)).some((i) => i.includes("last sentence"))).toBe(false);
+    expect(lintBeats(withNarration(1, `${long} First, it's a habit.`)).some((i) => i.startsWith("sentence-length:"))).toBe(false);
   });
 
   it.each(["Proof", "evidence", "Science says", "It proves"])("flags an on-screen evidence claim: %s", (label) => {
