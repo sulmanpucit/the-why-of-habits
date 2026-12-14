@@ -5,6 +5,8 @@ import { OpsResultSchema, RunManifestSchema } from "@pe/core";
 import type { LlmClient, RecordIntent, RunManifest, VariationPlan } from "@pe/core";
 import { FileStateStore, applyIntent, countUsableTopics, pendingSlugs, writeManifest } from "@pe/state";
 import { parseArgs } from "../args";
+import { appendSummary, setOutput } from "../ops/ghOutput";
+import { makePersist } from "../ops/persist";
 import { REPO_ROOT } from "../dryrun/context";
 import { OFFLINE_PLAN_PATH, OfflineLlm, offlineFetch } from "../dryrun/offline";
 import { runDryRun } from "../dryrun/run";
@@ -20,7 +22,7 @@ const HARD_CAP = 3;
 
 const USAGE =
   "Usage: daily [--date YYYY-MM-DD] [--state-dir data] [--out-root out/daily] [--mode dry|live] " +
-  "[--render-run-id N] [--max-topics 1..3] [--result path] [--offline] [--concurrency N]";
+  "[--render-run-id N] [--max-topics 1..3] [--result path] [--offline] [--concurrency N] [--state-push]";
 
 export interface DailyOptions {
   date: string;
@@ -156,7 +158,7 @@ export async function runDaily(opts: DailyOptions, deps: DailyDeps): Promise<Dai
     status,
     topicAttempts: attempts,
     cleared: last.cleared,
-    ...(last.cleared ? { clearedRunId: last.runId } : {}),
+    ...(last.cleared ? { clearedRunId: last.runId, artifactName: `daily-${opts.date}` } : {}),
     ...(slug ? { slug } : {}),
     ...(succeeded && str(finalRun.voice) ? { voice: str(finalRun.voice) } : {}),
     ...(succeeded && str(finalRun.provider) ? { provider: str(finalRun.provider) } : {}),
@@ -193,7 +195,7 @@ export async function runDaily(opts: DailyOptions, deps: DailyDeps): Promise<Dai
 export async function run(args: string[]): Promise<void> {
   let a: Record<string, string>;
   try {
-    a = parseArgs(args, { booleans: ["offline"] });
+    a = parseArgs(args, { booleans: ["offline", "state-push"] });
   } catch (err) {
     console.error(`daily: ${err instanceof Error ? err.message : String(err)}\n${USAGE}`);
     process.exitCode = 2;
@@ -235,7 +237,8 @@ export async function run(args: string[]): Promise<void> {
 
   let res: DailyResult;
   try {
-    res = await runDaily(opts, { llm, fetch: fetchFn });
+    const persist = makePersist(opts.stateDir, a["state-push"] === "true");
+    res = await runDaily(opts, { llm, fetch: fetchFn, persist });
   } catch (err) {
     console.error(`daily: ${redactSecrets(err instanceof Error ? err.message : String(err))}\n${USAGE}`);
     process.exitCode = 2;
@@ -247,5 +250,30 @@ export async function run(args: string[]): Promise<void> {
     `daily: ${opts.date} exit=${res.exitCode}(${res.exitName}) cleared=${res.cleared} ` +
       `attempts=${res.manifest.topicAttempts.length} usable=${res.usableTopics}`,
   );
+  setOutput("cleared", String(res.cleared));
+  setOutput("cleared_dir", res.clearedOutDir ?? "");
+  setOutput("usable_topics", String(res.usableTopics));
+  setOutput("exit_name", res.exitName);
+  setOutput("slug", res.slug ?? "");
+  appendSummary(summaryMarkdown(opts, res));
   process.exitCode = res.exitCode;
+}
+
+function summaryMarkdown(opts: DailyOptions, res: DailyResult): string {
+  const m = res.manifest;
+  const attempts = m.topicAttempts.map((t) => `${t.slug} (${t.exitName})`).join(", ") || "none";
+  const cell = (v: string | undefined): string => (v ? v.replace(/[|\r\n]/g, " ") : "-");
+  return [
+    "### Daily render",
+    "",
+    "| Field | Value |",
+    "| --- | --- |",
+    `| Date | ${opts.date} |`,
+    `| Mode | ${opts.mode} |`,
+    `| Attempts | ${cell(attempts)} |`,
+    `| Cleared run | ${cell(res.clearedRunId)} |`,
+    `| Voice / provider | ${cell(m.voice)} / ${cell(m.provider)} |`,
+    `| Usable topics | ${res.usableTopics} |`,
+    "",
+  ].join("\n");
 }

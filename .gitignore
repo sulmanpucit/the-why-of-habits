@@ -9,3 +9,6 @@ bench/
 client_secret*.json
 credentials*.json
 *.pem
+
+# live run state is checked out here by workflows (state branch); never commit to main
+/state/
