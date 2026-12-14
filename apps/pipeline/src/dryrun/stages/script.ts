@@ -68,6 +68,7 @@ export async function scriptStage(ctx: DryRunContext): Promise<void> {
     gd.checker ??= result.gateData.checker;
     gd.similarity ??= result.gateData.similarity;
     gd.variation ??= result.gateData.variation;
+    gd.lint ??= result.gateData.lint;
     await writeArtifact(ctx, "script.json", result.script);
   } else {
     const last = [...result.gateLog].reverse().find((g) => g.gate === result.gate);
@@ -78,6 +79,7 @@ export async function scriptStage(ctx: DryRunContext): Promise<void> {
   await writeArtifact(ctx, "factcheck.json", {
     attempts: ctx.attempts,
     gateLog: ctx.gateLog,
+    lint: ctx.gateData.lint ?? null,
     checker: ctx.gateData.checker ?? null,
     verifiedSources: ctx.gateData.verifiedSources ?? null,
   });
