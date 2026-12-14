@@ -131,8 +131,8 @@ Plans:
 
 **Wave 3** *(blocked on Wave 2 completion)*
 
-- [ ] 03-04-PLAN.md — daily.yml on schedule (06:17 + 10:43 backup) in dry mode: token preflight first (exit 16), backup-cron decision, render job + 5-day artifact
-- [ ] 03-05-PLAN.md — Idempotent `publish`: private + publishAt 23:00 UTC slot, synthetic-media disclosure, acceptance assert, ledger + attempting marker + reconcile
+- [x] 03-04-PLAN.md — daily.yml on schedule (06:17 + 10:43 backup) in dry mode: token preflight first (exit 16), backup-cron decision, render job + 5-day artifact
+- [x] 03-05-PLAN.md — Idempotent `publish`: private + publishAt 23:00 UTC slot, synthetic-media disclosure, acceptance assert, ledger + attempting marker + reconcile
 
 **Wave 4** *(blocked on Wave 3 completion)*
 
@@ -170,5 +170,5 @@ Plans:
 |-------|----------------|--------|-----------|
 | 1. Foundation, Render Feasibility & Platform Unblocking | 7/7 | Complete   | 2026-12-02 |
 | 2. Content Engine & Audio (Local Dry Run) | 16/16 | Complete    | 2026-12-08 |
-| 3. Orchestration & YouTube Publishing | 3/10 | In Progress|  |
+| 3. Orchestration & YouTube Publishing | 5/10 | In Progress|  |
 | 4. Hardening & Growth | 0/TBD | Not started | - |
