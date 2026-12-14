@@ -4,7 +4,7 @@ import path from "node:path";
 import { promisify } from "node:util";
 import { OpsResultSchema } from "@pe/core";
 import { createOAuth2, createYouTubeClient } from "@pe/publishers";
-import { readManifest, readOpsState, writeOpsState } from "@pe/state";
+import { readLedger, readManifest, readOpsState, writeManifest, writeOpsState } from "@pe/state";
 import { parseArgs } from "../args";
 import { redactSecrets } from "../dryrun/stages/audio";
 import { EXIT_CODES } from "../dryrun/types";
@@ -32,6 +32,7 @@ export type TokenCheck = { ok: true; channelTitle: string | null } | { ok: false
 export interface PreflightDeps {
   checkToken: () => Promise<TokenCheck>;
   runStatus: (runId: string) => Promise<string | null>;
+  runApproval?: (runId: string) => Promise<"approved" | "rejected" | null>;
   now?: () => Date;
   openReminder?: (mintedAt: string, days: number) => Promise<void>;
   persist?: Persist;
@@ -42,11 +43,15 @@ export interface PreflightOpts {
   stateDir: string;
   date: string;
   resultPath: string;
+  /** Overrides env PUBLISH_MODE (tests). */
+  mode?: string;
+  /** Overrides env GITHUB_RUN_ID (tests). */
+  runId?: string;
 }
 
 export interface PreflightResult {
   exitCode: number;
-  action?: "skip" | "full";
+  action?: "skip" | "full" | "publish-only";
   reason: string;
 }
 
@@ -104,14 +109,38 @@ export async function preflight(opts: PreflightOpts, deps: PreflightDeps): Promi
   }
   await maybeRemind(opts, deps);
   const manifest = await readManifest(opts.stateDir, opts.date);
+  const mode = (opts.mode ?? process.env.PUBLISH_MODE) === "live" ? "live" : "dry";
+  const ledger = await readLedger(opts.stateDir, opts.date).catch(() => null);
+  // The manifest's ACTIVE run: the publish-only run that is waiting, else the render run.
+  const activeRunId = manifest?.publishRunId ?? manifest?.renderRunId;
   let renderRunStatus: string | null = null;
-  if (manifest?.status === "rendering" && manifest.renderRunId) {
-    renderRunStatus = await deps.runStatus(manifest.renderRunId).catch(() => null);
+  let approval: "approved" | "rejected" | null = null;
+  if (manifest && activeRunId && (manifest.status === "rendering" || manifest.status === "rendered")) {
+    renderRunStatus = await deps.runStatus(activeRunId).catch(() => null);
+    if (manifest.status === "rendered" && renderRunStatus === "completed" && deps.runApproval) {
+      approval = await deps.runApproval(activeRunId).catch(() => null);
+    }
   }
-  const d = decideAction({ manifest, renderRunStatus });
+  const d = decideAction({ manifest, ledger, renderRunStatus, approval, mode });
+  const persist = deps.persist ?? makePersist(opts.stateDir, opts.statePush === true);
+  if (manifest && d.markStatus) {
+    // D-10: owner rejection is a decision, not a failure; topic returns to the queue, exit stays 0.
+    await persist(`state: approval rejected ${opts.date}`, (dir) =>
+      writeManifest(dir, { ...manifest, status: d.markStatus!, updatedAt: (deps.now ?? (() => new Date()))().toISOString() }),
+    );
+  }
+  if (manifest && d.action === "publish-only") {
+    const rid = opts.runId ?? process.env.GITHUB_RUN_ID ?? "";
+    if (/^\d+$/.test(rid)) {
+      await persist(`state: publish run ${opts.date}`, (dir) =>
+        writeManifest(dir, { ...manifest, publishRunId: rid, updatedAt: (deps.now ?? (() => new Date()))().toISOString() }),
+      );
+    }
+  }
   setOutput("action", d.action);
   setOutput("date", opts.date);
   setOutput("reason", d.reason);
+  setOutput("render_run_id", manifest?.renderRunId ?? "");
   appendSummary(`### Preflight\n\n${opts.date}: action=${d.action} (${d.reason})`);
   await writeResult(opts, 0, "ok", d.reason);
   console.log(`preflight: ${opts.date} action=${d.action} reason=${d.reason}`);
@@ -128,7 +157,7 @@ function need(name: string): string {
   return v;
 }
 
-async function ghRunStatus(runId: string): Promise<string | null> {
+export async function ghRunStatus(runId: string): Promise<string | null> {
   if (!/^\d+$/.test(runId)) return null;
   const repo = process.env.GITHUB_REPOSITORY;
   if (!repo) return null;
@@ -137,6 +166,27 @@ async function ghRunStatus(runId: string): Promise<string | null> {
       env: process.env,
     });
     return stdout.trim() || null;
+  } catch {
+    return null;
+  }
+}
+
+/** Review history of a workflow run: any "rejected" wins, else "approved", else null. Never throws. */
+export async function ghRunApproval(runId: string): Promise<"approved" | "rejected" | null> {
+  if (!/^\d+$/.test(runId)) return null;
+  const repo = process.env.GITHUB_REPOSITORY;
+  if (!repo || !/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repo)) return null;
+  try {
+    const { stdout } = await execFileP(
+      "gh",
+      ["api", `repos/${repo}/actions/runs/${runId}/approvals`, "--jq", "[.[].state]"],
+      { env: process.env },
+    );
+    const states = JSON.parse(stdout.trim() || "[]") as unknown;
+    if (!Array.isArray(states)) return null;
+    if (states.includes("rejected")) return "rejected";
+    if (states.includes("approved")) return "approved";
+    return null;
   } catch {
     return null;
   }
@@ -176,7 +226,7 @@ export async function run(args: string[]): Promise<void> {
   };
   const res = await preflight(
     { stateDir: a["state-dir"], statePush: a["state-push"] === "true", date, resultPath: a.result ?? path.join("out", "ops", "preflight.json") },
-    { checkToken, runStatus: ghRunStatus },
+    { checkToken, runStatus: ghRunStatus, runApproval: ghRunApproval },
   );
   process.exitCode = res.exitCode;
 }
