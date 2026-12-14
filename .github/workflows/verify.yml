@@ -1,0 +1,71 @@
+name: Verify public
+on:
+  schedule:
+    - cron: "31 23 * * *"
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Slot date to verify (YYYY-MM-DD, default today UTC)"
+        required: false
+        type: string
+permissions: {}
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    concurrency:
+      group: verify-public
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - name: Mask healthcheck URL
+        env:
+          HC_PING_URL: ${{ secrets.HC_PING_URL }}
+        run: |
+          if [ -n "$HC_PING_URL" ]; then echo "::add-mask::$HC_PING_URL"; fi
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          ref: state
+          path: state
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Resolve date
+        id: date
+        env:
+          IN_DATE: ${{ inputs.date }}
+        run: |
+          if [[ "$IN_DATE" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
+            echo "date=$IN_DATE" >> "$GITHUB_OUTPUT"
+          else
+            echo "date=$(date -u +%F)" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Verify the release is public
+        id: verify
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          DATE: ${{ steps.date.outputs.date }}
+        run: pnpm run pipeline verify-public --date "$DATE" --state-dir state --state-push --result out/ops/verify.json
+      - name: Scan state tree for secrets and media
+        if: always()
+        run: bash scripts/secret-scan.sh --tree state
+      - name: Close open verify issue
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: pnpm run pipeline ops-alert resolve --labels verify-failed
+      - name: Alert on failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HC_PING_URL: ${{ secrets.HC_PING_URL }}
+        run: pnpm run pipeline ops-alert failure --job verify --result out/ops/verify.json --label verify-failed
