@@ -23,6 +23,7 @@ jobs:
     outputs:
       action: ${{ steps.pre.outputs.action }}
       date: ${{ steps.pre.outputs.date }}
+      render_run_id: ${{ steps.pre.outputs.render_run_id }}
     steps:
       - name: Mask healthcheck URL
         env:
@@ -58,6 +59,7 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           GH_TOKEN: ${{ github.token }}
+          PUBLISH_MODE: ${{ vars.PUBLISH_MODE }}
           DATE: ${{ steps.date.outputs.date }}
         run: pnpm run pipeline ops-preflight --state-dir state --state-push --date "$DATE" --result out/ops/preflight.json
       - name: Alert on failure
@@ -71,6 +73,8 @@ jobs:
     if: needs.preflight.outputs.action == 'full'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
+    outputs:
+      cleared: ${{ steps.daily.outputs.cleared }}
     concurrency:
       group: pipeline-render
       cancel-in-progress: false
@@ -151,3 +155,103 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           HC_PING_URL: ${{ secrets.HC_PING_URL }}
         run: pnpm run pipeline ops-alert failure --job render --result out/ops/render.json
+  publish:
+    needs: [preflight, render]
+    if: >-
+      always() && vars.PUBLISH_MODE == 'live' && needs.preflight.result == 'success' &&
+      ((needs.preflight.outputs.action == 'full' && needs.render.result == 'success' && needs.render.outputs.cleared == 'true') ||
+      needs.preflight.outputs.action == 'publish-only')
+    # D-09/OPS-07: gate off by default; only the owner flips the REVIEW_GATE repo variable (D-12).
+    environment: ${{ vars.REVIEW_GATE == 'on' && 'youtube-review' || 'youtube-auto' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    concurrency:
+      group: yt-publish
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      actions: read
+      issues: write
+    steps:
+      - name: Mask healthcheck URL
+        env:
+          HC_PING_URL: ${{ secrets.HC_PING_URL }}
+        run: |
+          if [ -n "$HC_PING_URL" ]; then echo "::add-mask::$HC_PING_URL"; fi
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          ref: state
+          path: state
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v7
+        with:
+          name: daily-${{ needs.preflight.outputs.date }}
+          # A fresh render lives in this run; the backup cron's publish-only run reads the primary run's artifact.
+          run-id: ${{ needs.preflight.outputs.action == 'publish-only' && needs.preflight.outputs.render_run_id || github.run_id }}
+          github-token: ${{ github.token }}
+          path: in/
+      - name: Publish cleared short
+        id: publish
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          DATE: ${{ needs.preflight.outputs.date }}
+          PUBLISH_ENVIRONMENT: ${{ vars.REVIEW_GATE == 'on' && 'youtube-review' || 'youtube-auto' }}
+        run: pnpm run pipeline publish --in in --date "$DATE" --state-dir state --state-push --result out/ops/publish.json
+      - name: Scan state tree for secrets and media
+        if: always()
+        run: bash scripts/secret-scan.sh --tree state
+      - name: Resolve open failure issues
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: pnpm run pipeline ops-alert resolve
+      - name: Alert on failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HC_PING_URL: ${{ secrets.HC_PING_URL }}
+        run: pnpm run pipeline ops-alert failure --job publish --result out/ops/publish.json
+  sweep:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      actions: write
+      contents: write
+      issues: write
+    steps:
+      - name: Mask healthcheck URL
+        env:
+          HC_PING_URL: ${{ secrets.HC_PING_URL }}
+        run: |
+          if [ -n "$HC_PING_URL" ]; then echo "::add-mask::$HC_PING_URL"; fi
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          ref: state
+          path: state
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Expire stale approvals
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: pnpm run pipeline ops-sweep --state-dir state --state-push --result out/ops/sweep.json
+      - name: Alert on failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HC_PING_URL: ${{ secrets.HC_PING_URL }}
+        run: pnpm run pipeline ops-alert failure --job sweep --result out/ops/sweep.json
