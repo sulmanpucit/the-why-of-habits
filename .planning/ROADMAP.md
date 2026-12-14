@@ -145,7 +145,7 @@ Plans:
 
 **Wave 6** *(blocked on Wave 5 completion)*
 
-- [ ] 03-09-PLAN.md — Go-live wiring: push, environments + ramp variables via gh, owner runbook, first dispatched dry run on Actions
+- [x] 03-09-PLAN.md — Go-live wiring: push, environments + ramp variables via gh, owner runbook, first dispatched dry run on Actions
 
 **Wave 7** *(blocked on Wave 6 completion)*
 
@@ -170,5 +170,5 @@ Plans:
 |-------|----------------|--------|-----------|
 | 1. Foundation, Render Feasibility & Platform Unblocking | 7/7 | Complete   | 2026-12-02 |
 | 2. Content Engine & Audio (Local Dry Run) | 16/16 | Complete    | 2026-12-08 |
-| 3. Orchestration & YouTube Publishing | 8/10 | In Progress|  |
+| 3. Orchestration & YouTube Publishing | 9/10 | In Progress|  |
 | 4. Hardening & Growth | 0/TBD | Not started | - |
