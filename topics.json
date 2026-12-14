@@ -132,7 +132,12 @@
       "evidence": "robust",
       "visualIdea": "Clay figure stuck at a door with a heavy box; imagined 'No' bubbles hover. Reality: the first person asked says yes. Gold count-up: people guessed vs actual.",
       "notes": "Flynn & Lake: people overestimated how many strangers they'd need to ask, by about 50% (confirm exact figure in fact-check before showing a number). Replicated across Bohns' line of work (2016 review). Frame as an everyday miscalibration, never as a personal flaw.",
-      "status": "queued"
+      "status": "queued",
+      "failedAttempts": 1,
+      "lastFailure": {
+        "date": "2026-12-14",
+        "reason": "lint: beats: the last sentence of beat 3 \"One study found we focus on what our request costs them.\" has 11 words (max 10, the pause before the next beat counts toward its time); shorten it or move a shorter sentence last"
+      }
     },
     {
       "slug": "why-people-ghost",
