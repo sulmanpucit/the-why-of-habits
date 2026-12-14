@@ -127,7 +127,7 @@ Plans:
 
 **Wave 2** *(blocked on Wave 1 completion)*
 
-- [ ] 03-03-PLAN.md — `state` branch: CAS writer (no force-push, media/secret guard), seed with D-08 parking pushed to origin, daily --state-push
+- [x] 03-03-PLAN.md — `state` branch: CAS writer (no force-push, media/secret guard), seed with D-08 parking pushed to origin, daily --state-push
 
 **Wave 3** *(blocked on Wave 2 completion)*
 
@@ -170,5 +170,5 @@ Plans:
 |-------|----------------|--------|-----------|
 | 1. Foundation, Render Feasibility & Platform Unblocking | 7/7 | Complete   | 2026-12-02 |
 | 2. Content Engine & Audio (Local Dry Run) | 16/16 | Complete    | 2026-12-08 |
-| 3. Orchestration & YouTube Publishing | 2/10 | In Progress|  |
+| 3. Orchestration & YouTube Publishing | 3/10 | In Progress|  |
 | 4. Hardening & Growth | 0/TBD | Not started | - |
