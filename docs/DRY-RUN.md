@@ -185,3 +185,79 @@ These topics' sources do not study the habit itself, so they need re-sourcing:
 - Cheap-gate issues are reported together.
 - Sentence units are capped at 12 words (14 words ran 5.6 s).
 - Hashtags use whole words.
+
+## Daily operations (Phase 3)
+
+### Workflows and times
+
+| Workflow | Time (UTC) | Role |
+|---|---|---|
+| `daily.yml` | 06:17 primary | Preflight, render, publish, sweep |
+| `daily.yml` | 10:43 backup | Only acts if today has no completed manifest |
+| `verify.yml` | 23:31 | Checks the release is public (oEmbed + API `privacyStatus`) |
+
+Videos release at the 23:00 UTC slot via `publishAt` (D-01). Schedules can start late under load.
+
+Jobs in `daily.yml`: **preflight** (token check first, slot decision), **render** (up to 3-topic rollover), **publish** (live mode only, environment-gated), **sweep** (expires stale approvals, resets cancelled pendings).
+
+### Modes and the review gate
+
+Repo variables:
+
+- `PUBLISH_MODE` is `dry` or `live`. In `dry` the publish job is skipped and nothing is uploaded.
+- `REVIEW_GATE` is `on` or `off`. `off` is the post-ramp default and is switched only by the owner (D-12). With `on`, the publish job uses the `youtube-review` environment; with `off` it uses `youtube-auto`.
+
+```bash
+gh variable set PUBLISH_MODE --body live --repo sulmanpucit/the-why-of-habits
+gh variable set PUBLISH_MODE --body dry --repo sulmanpucit/the-why-of-habits
+gh variable set REVIEW_GATE --body on --repo sulmanpucit/the-why-of-habits
+gh variable set REVIEW_GATE --body off --repo sulmanpucit/the-why-of-habits
+```
+
+### Approving a video
+
+1. Email from GitHub: a deployment is waiting for review.
+2. Open the Actions run and download the `daily-<date>` artifact; watch `video.mp4`.
+3. Review deployments -> `youtube-review` -> Approve.
+
+A late approval goes to the next free 23:00 UTC slot. Approvals expire after 3 days and the topic returns to the queue (D-10).
+
+**Reject** in Review deployments is a silent owner decision, not a failure: no issue and no healthchecks `/fail`. The day's manifest becomes `approval-rejected`, the backup cron does not re-request approval that day, and the topic returns to the queue.
+
+If approvals sit for 2+ days, the `yt-publish` concurrency group (one pending publish at a time) can cancel the older pending publish when a newer one queues. The sweep job on the following day resets that day's `rendered` manifest to `expired` (same path as the 3-day expiry, topic back to queue), so nothing stays blocked. Approve or reject daily during the gated ramp to avoid this.
+
+Known caveat: while an approval is pending, the next day's variation gates cannot see that video.
+
+### State branch layout
+
+The `state` branch holds `topics.json`, `history.json`, `ops.json`, `runs/<date>/manifest.json` and `ledger/<date>.json`. No media. `data/` on main is only the test and local seed.
+
+### Exit codes (Phase 3 additions)
+
+| Code | Name | Meaning |
+|---|---|---|
+| 16 | tokenDead | YouTube refresh token rejected |
+| 17 | publishFailed | Upload or schedule failed |
+| 18 | verifyFailed | The release is not public as expected |
+| 19 | statePush | Pushing to the state branch failed |
+
+### Alerts
+
+Issue labels: `pipeline-failure`, `token-dead`, `token-reminder`, `low-backlog`, `verify-failed`. Healthy days are silent (D-16); healthchecks.io emails if no ping arrives within about 26 h.
+
+### Recovery
+
+- Schedule disabled: `gh workflow enable daily.yml`.
+- Token dead: `pnpm run pipeline yt-oauth-bootstrap`, then `gh secret set YT_REFRESH_TOKEN`, then update `tokenMintedAt` in `ops.json` on the state branch.
+- Unpark a topic: reset `failedAttempts` in `topics.json` on the state branch.
+- Cancel a pending publish: cancel the run in Actions; the topic stays queued.
+
+### Go-live ramp (D-11)
+
+1. Stage 1: `PUBLISH_MODE=dry`, 3 consecutive scheduled days green.
+2. Stage 2: `gh variable set PUBLISH_MODE --body live` with `REVIEW_GATE=on` for about 7 videos.
+3. Stage 3: after about 7 good videos, `gh variable set REVIEW_GATE --body off`.
+
+### Legacy workflows
+
+`yt-token-check.yml` is superseded by the preflight job (manual use only). `yt-test-upload.yml` is a test tool that deletes its own upload and must never be wired into the live path.

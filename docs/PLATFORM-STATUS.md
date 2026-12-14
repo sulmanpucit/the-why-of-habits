@@ -11,9 +11,20 @@ No secrets in this file (D-08). Scope: YouTube Shorts only (D-16).
 | Google OAuth consent | In production (External, unverified, 0/100 user cap); scopes youtube.upload + youtube; authorized domain sulmanpucit.github.io | 2026-12-01 | Google Auth Platform > Audience | Unverified-app screen expected at token mint (Plan 05) |
 | Desktop OAuth client | DONE: `pipeline-desktop`; secret rotated 2026-12-02 (exposed original disabled) | 2026-12-02 | Google Auth Platform > Clients | Delete the disabled original secret |
 | Refresh token issued | DONE: minted for "The Why Of Habits" (UC8ELUJFtbGggTuPdx0QBE-w); YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN set as repo secrets | 2026-12-02 (12:28 UTC) | `gh secret list` | Day-8 check on 2026-12-10 |
-| YouTube public test | FAIL (strict assert) / API PASS: video nnDl7_y9Fx4 uploaded via API from the render-bench artifact `short-mp4-short45-c2` (run 46797009274); API reported privacyStatus=public, uploadStatus=processed, no rejection or failure reason, so NOT private-locked (private-lock conflict resolved: unverified production project uploads public). Anonymous watch-URL probe from the runner was not 200 (anonymousHttp200=false, status not captured), so assertOk=false. Probe is unreliable: youtube.com/watch returns 200 even for deleted IDs; replace with oEmbed check in Phase 3. Quota errors: none | 2026-12-02 | https://github.com/sulmanpucit/the-why-of-habits/actions/runs/46890197335 (yt-test-result artifact) | Phase 3: swap anonymous probe to oEmbed |
+| YouTube public test | FAIL (strict assert) / API PASS: video nnDl7_y9Fx4 uploaded via API from the render-bench artifact `short-mp4-short45-c2` (run 46797009274); API reported privacyStatus=public, uploadStatus=processed, no rejection or failure reason, so NOT private-locked (private-lock conflict resolved: unverified production project uploads public). Anonymous watch-URL probe from the runner was not 200 (anonymousHttp200=false, status not captured), so assertOk=false. Probe is unreliable: youtube.com/watch returns 200 even for deleted IDs. Quota errors: none | 2026-12-02 | https://github.com/sulmanpucit/the-why-of-habits/actions/runs/46890197335 (yt-test-result artifact) | DONE: oEmbed + API privacyStatus check in verify.yml (03-08) |
 | Test video deleted | YES: nnDl7_y9Fx4 deleted via API (deleted=true, deleteError=null); independently confirmed: oEmbed 404, playabilityStatus ERROR | 2026-12-02 | https://github.com/sulmanpucit/the-why-of-habits/actions/runs/46890197335 | Owner: glance at Studio content list |
 | edge-tts from runner | PASS 9/9 attempts over 3 runs; D-07 NOT TRIGGERED | 2026-12-02 | docs/BENCHMARK.md | Re-check in daily runs |
 | 75s render benchmark | PASS: 79-137 s render, ~3.5 GB peak (23%) on 4 vCPU runner | 2026-12-02 | docs/BENCHMARK.md, run 46797009274 | |
 | Day-8 token check | PENDING: run `gh workflow run yt-token-check.yml` on or after 2026-12-10. Day-0 baseline PASS (ok=true, channel "The Why Of Habits") | 2026-12-02 (baseline) | https://github.com/sulmanpucit/the-why-of-habits/actions/runs/46890685978 | 2026-12-10 |
 | healthchecks.io dead-man's switch | DONE: check 'the-why-of-habits daily', period 1 day, grace 2 h, email on; ping URL stored as secret HC_PING_URL (D-13) | 2026-12-14 | `gh secret list` | first successful daily ping (plan 03-08) |
+| GitHub Environments | youtube-review (owner reviewer, self-review allowed, main only) and youtube-auto (no reviewers, main only) | 2026-12-14 | `gh api repos/sulmanpucit/the-why-of-habits/environments` | |
+| Repo variables | PUBLISH_MODE=dry, REVIEW_GATE=on | 2026-12-14 | `gh variable list` | Flip PUBLISH_MODE at ramp stage 2 |
+| State branch | Created; D-08 three topics parked | 2026-12-14 | branch `state` | |
+
+## Go-live ramp (D-11)
+
+| Stage | State | Start | Evidence |
+|-------|-------|-------|----------|
+| Stage 1: dry x3 scheduled days | IN PROGRESS | 2026-12-14 | |
+| Stage 2: gated live, ~7 videos | PENDING | | |
+| Stage 3: hands-off, gate off | PENDING | | |
