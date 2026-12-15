@@ -133,10 +133,10 @@
       "visualIdea": "Clay figure stuck at a door with a heavy box; imagined 'No' bubbles hover. Reality: the first person asked says yes. Gold count-up: people guessed vs actual.",
       "notes": "Flynn & Lake: people overestimated how many strangers they'd need to ask, by about 50% (confirm exact figure in fact-check before showing a number). Replicated across Bohns' line of work (2016 review). Frame as an everyday miscalibration, never as a personal flaw.",
       "status": "queued",
-      "failedAttempts": 2,
+      "failedAttempts": 3,
       "lastFailure": {
-        "date": "2026-12-11",
-        "reason": "checker: checker: source_mismatch at beat 3: Say \"Across thousands of requests, people underestimated by forty-eight percent on average.\" Keep the hedge matched to a robust claim."
+        "date": "2026-12-15",
+        "reason": "checker: checker: source_mismatch at beat 4: Say \"Psychologists think askers miss how awkward a no feels.\" That keeps the hedge and fits a review source."
       }
     },
     {
