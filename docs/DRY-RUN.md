@@ -220,6 +220,8 @@ gh variable set REVIEW_GATE --body off --repo sulmanpucit/the-why-of-habits
 2. Open the Actions run and download the `daily-<date>` artifact; watch `video.mp4`.
 3. Review deployments -> `youtube-review` -> Approve.
 
+**Via Telegram.** When a topic clears, the render job sends the video to your Telegram chat with a "Review & approve" button (live mode with `REVIEW_GATE=on`). Tap it to open the GitHub run page, then Review deployments -> `youtube-review` -> Approve. Videos over 50 MB, or a failed upload, arrive as a text message with the same button. Dry runs say "nothing will publish" and the button reads "View run". A failed or exhausted day sends a short alert with the job, reason and run link, and `verify.yml` sends the `youtube.com/shorts/<id>` link once the release is verified public. Notifications are a silent no-op if either secret is missing, and a Telegram failure never fails a job.
+
 A late approval goes to the next free 23:00 UTC slot. Approvals expire after 3 days and the topic returns to the queue (D-10).
 
 **Reject** in Review deployments is a silent owner decision, not a failure: no issue and no healthchecks `/fail`. The day's manifest becomes `approval-rejected`, the backup cron does not re-request approval that day, and the topic returns to the queue.
@@ -227,6 +229,18 @@ A late approval goes to the next free 23:00 UTC slot. Approvals expire after 3 d
 If approvals sit for 2+ days, the `yt-publish` concurrency group (one pending publish at a time) can cancel the older pending publish when a newer one queues. The sweep job on the following day resets that day's `rendered` manifest to `expired` (same path as the 3-day expiry, topic back to queue), so nothing stays blocked. Approve or reject daily during the gated ramp to avoid this.
 
 Known caveat: while an approval is pending, the next day's variation gates cannot see that video.
+
+### Telegram setup (owner)
+
+Notification channels: GitHub issues, healthchecks.io (`HC_PING_URL`) and Telegram (`TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`).
+
+1. In Telegram open @BotFather, send `/newbot`, pick a name and username, and copy the token.
+2. Run `gh secret set TELEGRAM_BOT_TOKEN --repo sulmanpucit/the-why-of-habits` and paste the token.
+3. Open the new bot in Telegram and send it any message.
+4. Locally run `curl -s "https://api.telegram.org/bot$TOKEN/getUpdates"` and read `result[0].message.chat.id` (do not paste the token anywhere else).
+5. Run `gh secret set TELEGRAM_CHAT_ID --repo sulmanpucit/the-why-of-habits` and paste the chat id.
+
+With either secret missing, notifications are a silent no-op.
 
 ### State branch layout
 

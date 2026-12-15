@@ -4,7 +4,7 @@
 # and also fail if any media file is present.
 set -uo pipefail
 cd "$(dirname "$0")/.."
-PATTERN='1//0[A-Za-z0-9_-]{20,}|GOCSPX-[A-Za-z0-9_-]{10,}|ya29\.[A-Za-z0-9_-]{10,}|EAA[A-Za-z0-9]{30,}|-----BEGIN (RSA |EC )?PRIVATE KEY|aws_secret|hc-ping\.com/[0-9a-f-]{20,}'
+PATTERN='1//0[A-Za-z0-9_-]{20,}|GOCSPX-[A-Za-z0-9_-]{10,}|ya29\.[A-Za-z0-9_-]{10,}|EAA[A-Za-z0-9]{30,}|-----BEGIN (RSA |EC )?PRIVATE KEY|aws_secret|hc-ping\.com/[0-9a-f-]{20,}|[0-9]{8,10}:[A-Za-z0-9_-]{35}'
 FAIL=0
 
 if [ "${1:-}" = "--tree" ]; then
