@@ -5,6 +5,7 @@ import { parseArgs } from "../args";
 import { redactSecrets } from "../dryrun/stages/audio";
 import { EXIT_CODES } from "../dryrun/types";
 import { pingHc } from "../ops/healthchecks";
+import { sendTelegramMessage } from "../ops/telegram";
 import { LABELS, buildIssueBody, closeIssues, defaultGh, openOnce, runUrlFromEnv, upsertIssue } from "../ops/issues";
 import type { GhRunner } from "../ops/issues";
 
@@ -60,6 +61,12 @@ export async function failure(a: Record<string, string>, deps: AlertDeps): Promi
     sleepMs: deps.sleepMs,
     body: `${job} ${result.exitName} ${result.date}`,
   });
+  const reason = result.reason ? `: ${redactSecrets(result.reason)}` : "";
+  await sendTelegramMessage(
+    `Daily pipeline: ${job} failed for ${result.date}\n${result.exitName}${reason}\n${title}`,
+    { text: "View run", url: runUrlFromEnv(env) },
+    { env, fetchFn: deps.fetchFn, sleepMs: deps.sleepMs },
+  );
 }
 
 export async function resolve(a: Record<string, string>, deps: AlertDeps): Promise<void> {
