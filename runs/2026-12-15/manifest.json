@@ -2,9 +2,34 @@
   "version": 1,
   "date": "2026-12-15",
   "mode": "live",
-  "status": "rendering",
+  "status": "rendered",
   "renderRunId": "49441453330",
-  "topicAttempts": [],
-  "cleared": false,
-  "updatedAt": "2026-12-15T01:50:24.973Z"
+  "artifactName": "daily-2026-12-15",
+  "topicAttempts": [
+    {
+      "slug": "hate-asking-for-help",
+      "runId": "2026-12-15-hate-asking-for-help",
+      "exitCode": 12,
+      "exitName": "qa"
+    },
+    {
+      "slug": "hate-asking-for-help",
+      "runId": "2026-12-15-hate-asking-for-help-2",
+      "exitCode": 10,
+      "exitName": "factcheck"
+    },
+    {
+      "slug": "why-people-ghost",
+      "runId": "2026-12-15-why-people-ghost",
+      "exitCode": 0,
+      "exitName": "ok"
+    }
+  ],
+  "cleared": true,
+  "clearedRunId": "2026-12-15-why-people-ghost",
+  "slug": "why-people-ghost",
+  "voice": "Brian",
+  "provider": "elevenlabs-fal",
+  "usableTopics": 76,
+  "updatedAt": "2026-12-15T02:00:36.995Z"
 }
