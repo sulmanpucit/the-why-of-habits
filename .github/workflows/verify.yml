@@ -20,11 +20,15 @@ jobs:
       contents: write
       issues: write
     steps:
-      - name: Mask healthcheck URL
+      - name: Mask secrets
         env:
           HC_PING_URL: ${{ secrets.HC_PING_URL }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           if [ -n "$HC_PING_URL" ]; then echo "::add-mask::$HC_PING_URL"; fi
+          if [ -n "$TELEGRAM_BOT_TOKEN" ]; then echo "::add-mask::$TELEGRAM_BOT_TOKEN"; fi
+          if [ -n "$TELEGRAM_CHAT_ID" ]; then echo "::add-mask::$TELEGRAM_CHAT_ID"; fi
       - uses: actions/checkout@v7
       - uses: actions/checkout@v7
         with:
@@ -55,6 +59,14 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           DATE: ${{ steps.date.outputs.date }}
         run: pnpm run pipeline verify-public --date "$DATE" --state-dir state --state-push --result out/ops/verify.json
+      - name: Notify Telegram (public)
+        if: success() && steps.verify.outputs.outcome == 'verified'
+        continue-on-error: true
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          DATE: ${{ steps.date.outputs.date }}
+        run: pnpm run pipeline ops-notify published --date "$DATE" --state-dir state
       - name: Scan state tree for secrets and media
         if: always()
         run: bash scripts/secret-scan.sh --tree state
@@ -68,4 +80,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           HC_PING_URL: ${{ secrets.HC_PING_URL }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: pnpm run pipeline ops-alert failure --job verify --result out/ops/verify.json --label verify-failed

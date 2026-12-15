@@ -18,13 +18,16 @@ No secrets in this file (D-08). Scope: YouTube Shorts only (D-16).
 | Day-8 token check | PENDING: run `gh workflow run yt-token-check.yml` on or after 2026-12-10. Day-0 baseline PASS (ok=true, channel "The Why Of Habits") | 2026-12-02 (baseline) | https://github.com/sulmanpucit/the-why-of-habits/actions/runs/46890685978 | 2026-12-10 |
 | healthchecks.io dead-man's switch | DONE: check 'the-why-of-habits daily', period 1 day, grace 2 h, email on; ping URL stored as secret HC_PING_URL (D-13) | 2026-12-14 | `gh secret list` | first successful daily ping (plan 03-08) |
 | GitHub Environments | youtube-review (owner reviewer, self-review allowed, main only) and youtube-auto (no reviewers, main only) | 2026-12-14 | `gh api repos/sulmanpucit/the-why-of-habits/environments` | |
-| Repo variables | PUBLISH_MODE=dry, REVIEW_GATE=on | 2026-12-14 | `gh variable list` | Flip PUBLISH_MODE at ramp stage 2 |
+| Repo variables | PUBLISH_MODE=live, REVIEW_GATE=on | 2026-12-15 | `gh variable list` | Flip REVIEW_GATE off at ramp stage 3 |
+| Telegram review bot | PENDING owner setup (BotFather bot, TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID secrets) | 2026-12-15 | docs/DRY-RUN.md "Telegram setup" | first review message on a cleared render |
 | State branch | Created; D-08 three topics parked | 2026-12-14 | branch `state` | |
 
 ## Go-live ramp (D-11)
 
 | Stage | State | Start | Evidence |
 |-------|-------|-------|----------|
-| Stage 1: dry x3 scheduled days | IN PROGRESS | 2026-12-14 | First dispatched dry run (slot 2026-12-13): https://github.com/sulmanpucit/the-why-of-habits/actions/runs/49191795145 (dry-complete); verify.yml: https://github.com/sulmanpucit/the-why-of-habits/actions/runs/49192444762. Earlier same-day dispatch https://github.com/sulmanpucit/the-why-of-habits/actions/runs/49190692040 exhausted 3 topics at the fact gate (design behavior). Scheduled days not yet counted. |
-| Stage 2: gated live, ~7 videos | PENDING | | |
+| Stage 1: dry x3 scheduled days | SKIPPED (owner decision 2026-12-15) | 2026-12-14 | Owner chose on 2026-12-15 to skip the 3-day dry ramp. First dispatched dry run (slot 2026-12-13): https://github.com/sulmanpucit/the-why-of-habits/actions/runs/49191795145 (dry-complete); verify.yml: https://github.com/sulmanpucit/the-why-of-habits/actions/runs/49192444762. Earlier same-day dispatch https://github.com/sulmanpucit/the-why-of-habits/actions/runs/49190692040 exhausted 3 topics at the fact gate (design behavior). Scheduled days not yet counted. |
+| Stage 2: gated live, ~7 videos | IN PROGRESS | 2026-12-15 | PUBLISH_MODE=live set 2026-12-15 with REVIEW_GATE=on; first live run dispatched manually: https://github.com/sulmanpucit/the-why-of-habits/actions/runs/49441453330 |
 | Stage 3: hands-off, gate off | PENDING | | |
+
+Schedule triggers: on 2026-12-14 scheduled triggers never fired (0 schedule events for daily.yml and verify.yml). Both workflows were disabled and re-enabled on 2026-12-15 to re-register the crons. PENDING confirmation by the first schedule event.
