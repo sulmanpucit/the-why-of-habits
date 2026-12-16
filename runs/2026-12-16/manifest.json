@@ -2,9 +2,22 @@
   "version": 1,
   "date": "2026-12-16",
   "mode": "live",
-  "status": "rendering",
+  "status": "rendered",
   "renderRunId": "49701676661",
-  "topicAttempts": [],
-  "cleared": false,
-  "updatedAt": "2026-12-16T02:28:46.646Z"
+  "artifactName": "daily-2026-12-16",
+  "topicAttempts": [
+    {
+      "slug": "friends-have-more-friends",
+      "runId": "2026-12-16-friends-have-more-friends",
+      "exitCode": 0,
+      "exitName": "ok"
+    }
+  ],
+  "cleared": true,
+  "clearedRunId": "2026-12-16-friends-have-more-friends",
+  "slug": "friends-have-more-friends",
+  "voice": "Brian",
+  "provider": "elevenlabs-fal",
+  "usableTopics": 75,
+  "updatedAt": "2026-12-16T02:32:50.767Z"
 }
