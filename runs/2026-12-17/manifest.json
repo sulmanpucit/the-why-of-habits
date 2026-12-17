@@ -2,9 +2,29 @@
   "version": 1,
   "date": "2026-12-17",
   "mode": "live",
-  "status": "rendering",
+  "status": "exhausted",
   "renderRunId": "50063113313",
-  "topicAttempts": [],
+  "topicAttempts": [
+    {
+      "slug": "love-doing-things-alone",
+      "runId": "2026-12-17-love-doing-things-alone",
+      "exitCode": 10,
+      "exitName": "factcheck"
+    },
+    {
+      "slug": "baby-voice-for-dogs",
+      "runId": "2026-12-17-baby-voice-for-dogs",
+      "exitCode": 10,
+      "exitName": "factcheck"
+    },
+    {
+      "slug": "circles-shrink-with-age",
+      "runId": "2026-12-17-circles-shrink-with-age",
+      "exitCode": 10,
+      "exitName": "factcheck"
+    }
+  ],
   "cleared": false,
-  "updatedAt": "2026-12-17T13:25:37.059Z"
+  "usableTopics": 72,
+  "updatedAt": "2026-12-17T13:32:48.774Z"
 }
