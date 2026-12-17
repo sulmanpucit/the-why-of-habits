@@ -253,10 +253,10 @@
       "visualIdea": "Clay figure on a bench under a tree; buzzing red scribbles over its head slowly settle into calm blue lines.",
       "notes": "Nguyen et al.: time alone reduced high-arousal feelings (both good and bad) and felt better when chosen. Frame chosen solitude as normal and healthy-sounding without health claims.",
       "status": "queued",
-      "failedAttempts": 1,
+      "failedAttempts": 2,
       "lastFailure": {
-        "date": "2026-12-14",
-        "reason": "checker: checker: claim 3 unsupported: The record reports relaxation and reduced stress under chosen solitude, not that it 'felt better'. It also never states a comparison with unchosen time alone, so the sentence restates claim 2 with a looser, unsourced meaning."
+        "date": "2026-12-17",
+        "reason": "checker: checker: claim 1 unsupported: The abstract says high-arousal positive affect did not drop when people chose their thoughts (Study 3), but it never names excitement, so that specific label goes beyond the record."
       }
     },
     {
