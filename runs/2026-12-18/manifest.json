@@ -2,9 +2,22 @@
   "version": 1,
   "date": "2026-12-18",
   "mode": "live",
-  "status": "rendering",
+  "status": "rendered",
   "renderRunId": "50300047399",
-  "topicAttempts": [],
-  "cleared": false,
-  "updatedAt": "2026-12-18T12:59:20.446Z"
+  "artifactName": "daily-2026-12-18",
+  "topicAttempts": [
+    {
+      "slug": "why-people-ghost",
+      "runId": "2026-12-18-why-people-ghost",
+      "exitCode": 0,
+      "exitName": "ok"
+    }
+  ],
+  "cleared": true,
+  "clearedRunId": "2026-12-18-why-people-ghost",
+  "slug": "why-people-ghost",
+  "voice": "Brian",
+  "provider": "elevenlabs-fal",
+  "usableTopics": 73,
+  "updatedAt": "2026-12-18T13:03:03.122Z"
 }
