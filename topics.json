@@ -434,7 +434,12 @@
       "evidence": "mixed",
       "visualIdea": "Clay sofa: dog and owner lock eyes; a soft gold thread draws between them and pulses gently.",
       "notes": "Hedge hard: 'one study found'. Kekecs et al. 2016 reanalysed the data and could not support the dog-vs-wolf uniqueness claim; no direct replication found. Do NOT call oxytocin 'the love hormone' or claim a proven feedback loop.",
-      "status": "queued"
+      "status": "queued",
+      "failedAttempts": 1,
+      "lastFailure": {
+        "date": "2026-12-19",
+        "reason": "checker: checker: source_mismatch at beat 0: Keep the opening words. Use: It's not just manners. A shared look may matter."
+      }
     },
     {
       "slug": "guilty-dog-look",
