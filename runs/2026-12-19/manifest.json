@@ -2,9 +2,29 @@
   "version": 1,
   "date": "2026-12-19",
   "mode": "live",
-  "status": "rendering",
+  "status": "exhausted",
   "renderRunId": "50487320629",
-  "topicAttempts": [],
+  "topicAttempts": [
+    {
+      "slug": "friends-have-more-friends",
+      "runId": "2026-12-19-friends-have-more-friends",
+      "exitCode": 10,
+      "exitName": "factcheck"
+    },
+    {
+      "slug": "liking-gap",
+      "runId": "2026-12-19-liking-gap",
+      "exitCode": 10,
+      "exitName": "factcheck"
+    },
+    {
+      "slug": "dogs-gaze-bond",
+      "runId": "2026-12-19-dogs-gaze-bond",
+      "exitCode": 10,
+      "exitName": "factcheck"
+    }
+  ],
   "cleared": false,
-  "updatedAt": "2026-12-19T12:29:16.065Z"
+  "usableTopics": 70,
+  "updatedAt": "2026-12-19T12:35:48.801Z"
 }
