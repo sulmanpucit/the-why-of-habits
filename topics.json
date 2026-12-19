@@ -394,7 +394,12 @@
       "evidence": "robust",
       "visualIdea": "Two clay figures walk away from a bench; one's thought cloud is grey, the other's is sunny with little hearts.",
       "notes": "Reused from the old draft, retitled. Multiple studies with later replications. 'Undersociality' family with avoiding-deep-talk and strangers-on-the-train, so space apart.",
-      "status": "queued"
+      "status": "queued",
+      "failedAttempts": 1,
+      "lastFailure": {
+        "date": "2026-12-19",
+        "reason": "lint: hedging: beat 0 states a single claim (claim 0) without a hedge; add one such as \"one study found\", \"psychologists think\" or \"can\""
+      }
     },
     {
       "slug": "dogs-gaze-bond",
