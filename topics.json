@@ -254,10 +254,10 @@
       "visualIdea": "Clay figure on a bench under a tree; buzzing red scribbles over its head slowly settle into calm blue lines.",
       "notes": "Nguyen et al.: time alone reduced high-arousal feelings (both good and bad) and felt better when chosen. Frame chosen solitude as normal and healthy-sounding without health claims.",
       "status": "queued",
-      "failedAttempts": 2,
+      "failedAttempts": 3,
       "lastFailure": {
-        "date": "2026-12-17",
-        "reason": "checker: checker: claim 1 unsupported: The abstract says high-arousal positive affect did not drop when people chose their thoughts (Study 3), but it never names excitement, so that specific label goes beyond the record."
+        "date": "2026-12-20",
+        "reason": "checker: checker: overclaim at beat 2: Quiet may give the mind a softer pace. Keep it right after the 'psychologists think' sentence."
       }
     },
     {
