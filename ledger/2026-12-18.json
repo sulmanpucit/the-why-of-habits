@@ -4,12 +4,24 @@
   "slug": "why-people-ghost",
   "tag": "pe-2026-12-18",
   "slot": "2026-12-20T23:00:00.000Z",
-  "state": "attempting",
+  "state": "scheduled",
   "attempts": [
     {
       "at": "2026-12-20T00:34:18.488Z",
       "attemptNo": 1,
       "outcome": "started"
+    },
+    {
+      "at": "2026-12-20T00:34:21.607Z",
+      "attemptNo": 1,
+      "outcome": "uploaded"
     }
-  ]
+  ],
+  "videoId": "nhh-WOFENro",
+  "publishAt": "2026-12-20T23:00:00.000Z",
+  "assert": {
+    "ok": true,
+    "reasons": []
+  },
+  "privacyStatus": "private"
 }

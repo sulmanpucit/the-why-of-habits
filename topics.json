@@ -172,7 +172,8 @@
       "evidence": "mixed",
       "visualIdea": "A clay chat thread: bubbles fade to transparent one by one; across the screen the other clay figure slowly turns translucent like a ghost.",
       "notes": "Young research area, mostly surveys and interviews. LeFebvre: avoiding confrontation and convenience are common reasons. Freedman: people who see relationships as 'meant to be or not' rate ghosting as more acceptable. Don't moralise; don't advise.",
-      "status": "queued",
+      "status": "used",
+      "usedAt": "2026-12-18",
       "failedAttempts": 2,
       "lastFailure": {
         "date": "2026-12-11",

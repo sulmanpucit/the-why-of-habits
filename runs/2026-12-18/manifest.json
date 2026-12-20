@@ -2,7 +2,7 @@
   "version": 1,
   "date": "2026-12-18",
   "mode": "live",
-  "status": "rendered",
+  "status": "scheduled",
   "renderRunId": "50300047399",
   "artifactName": "daily-2026-12-18",
   "topicAttempts": [
@@ -19,5 +19,5 @@
   "voice": "Brian",
   "provider": "elevenlabs-fal",
   "usableTopics": 73,
-  "updatedAt": "2026-12-18T13:03:03.122Z"
+  "updatedAt": "2026-12-20T00:34:52.240Z"
 }

@@ -1,4 +1,42 @@
 {
   "version": 1,
-  "records": []
+  "records": [
+    {
+      "runId": "2026-12-18-why-people-ghost",
+      "date": "2026-12-18",
+      "slug": "why-people-ghost",
+      "conceptKey": "ghosting-as-avoidant-relationship-dissolution",
+      "concept": "Ghosting as avoidant relationship dissolution",
+      "series": "Friends, Texts & Ghosts",
+      "family": null,
+      "mode": "published",
+      "cleared": true,
+      "archetype": "experiment-story",
+      "hookPattern": "scenario",
+      "layout": "high-angle",
+      "beatTypes": [
+        "object-action",
+        "crossed-out",
+        "kinetic-word",
+        "grid-fill",
+        "toggle-switch",
+        "transform",
+        "eye",
+        "kinetic-word",
+        "toggle-switch",
+        "progress-bar",
+        "crossed-out",
+        "closing-ring",
+        "eye",
+        "object-action"
+      ],
+      "accent": "#FF4FD8",
+      "pacingBeats": 6,
+      "loop": true,
+      "musicTrack": "holizna-walking-away",
+      "voice": "Brian",
+      "provider": "elevenlabs-fal",
+      "scriptText": "Why do people ghost instead of saying goodbye? You are halfway out the door when your thumb freezes. Ghosting means ending things by cutting off all contact. One study asked ninety-nine young adults about it. Most had been on both sides. Psychologists think a quiet exit can feel easier than talking. But here's the strange part about who does it. Some people held strong destiny beliefs about relationships. One study found they felt more positive toward ghosting. One study found growth beliefs showed the opposite. Ghosting seemed less acceptable to them. Psychologists think beliefs about love shape how people leave. Quiet exits can feel simpler to some. Maybe that is why we keep asking"
+    }
+  ]
 }
