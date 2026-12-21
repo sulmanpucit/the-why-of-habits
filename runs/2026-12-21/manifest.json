@@ -2,9 +2,22 @@
   "version": 1,
   "date": "2026-12-21",
   "mode": "live",
-  "status": "rendering",
+  "status": "rendered",
   "renderRunId": "50837064439",
-  "topicAttempts": [],
-  "cleared": false,
-  "updatedAt": "2026-12-21T15:44:36.941Z"
+  "artifactName": "daily-2026-12-21",
+  "topicAttempts": [
+    {
+      "slug": "guilty-dog-look",
+      "runId": "2026-12-21-guilty-dog-look",
+      "exitCode": 0,
+      "exitName": "ok"
+    }
+  ],
+  "cleared": true,
+  "clearedRunId": "2026-12-21-guilty-dog-look",
+  "slug": "guilty-dog-look",
+  "voice": "Brian",
+  "provider": "elevenlabs-fal",
+  "usableTopics": 70,
+  "updatedAt": "2026-12-21T15:47:46.244Z"
 }
