@@ -34,8 +34,13 @@ interface Line {
 /** CONVO_TTS=fal voices both speakers with ElevenLabs v3 (cozy prototype, quick 261222-vc1). */
 const USE_FAL = process.env.CONVO_TTS === "fal";
 const VOICES: Record<Speaker, string> = USE_FAL
-  ? { mia: process.env.ASKER_VOICE ?? "Matilda", leo: process.env.EXPLAINER_VOICE ?? "George" }
+  ? { mia: process.env.ASKER_VOICE || "Matilda", leo: process.env.EXPLAINER_VOICE || "George" }
   : { mia: "en-US-AvaNeural", leo: "en-GB-RyanNeural" };
+/** Per-speaker tempo (pitch kept, ffmpeg atempo): <1 slows the voice down. */
+const TEMPO: Record<Speaker, number> = {
+  mia: Number(process.env.ASKER_TEMPO || 1),
+  leo: Number(process.env.EXPLAINER_TEMPO || 1),
+};
 const GAP_MS = 250;
 const LEAD_MS = 40;
 const TAIL_MS = 110;
@@ -138,12 +143,14 @@ async function main() {
       await runBinary("ffmpeg", [
         "-hide_banner", "-nostats", "-y", "-i", r.audioPath,
         "-af", `atrim=start=${(from / 1000).toFixed(3)}:end=${(to / 1000).toFixed(3)},asetpts=PTS-STARTPTS,` +
+          `${TEMPO[line.speaker] !== 1 ? `atempo=${TEMPO[line.speaker]},` : ""}` +
           `afade=t=in:d=0.015,areverse,afade=t=in:d=0.03,areverse`,
         "-ar", "48000", "-ac", "2", "-c:a", "pcm_s16le", wav,
       ]);
       const durMs = await probeDurationMs(wav);
       clips.push({ wav, durMs });
-      const shift = cursor - from;
+      const tempo = TEMPO[line.speaker];
+      const at = (ms: number) => cursor + (ms - from) / tempo;
       lines.push({
         speaker: line.speaker,
         text: line.text,
@@ -152,8 +159,8 @@ async function main() {
         endMs: Math.round(cursor + durMs),
         words: r.words.map((w) => ({
           text: w.text,
-          startMs: Math.round(w.startMs + shift),
-          endMs: Math.round(Math.min(w.endMs, to) + shift),
+          startMs: Math.round(at(w.startMs)),
+          endMs: Math.round(at(Math.min(w.endMs, to))),
         })),
       });
       cursor += durMs + GAP_MS;

@@ -7,6 +7,18 @@ on:
       stage:
         description: "Manifest stage to generate (e.g. chars, voices, scenes, audio)"
         required: true
+      asker_voice:
+        description: "audio stage: ElevenLabs voice for the asker (Nora)"
+        required: false
+      asker_tempo:
+        description: "audio stage: tempo for the asker (e.g. 0.88)"
+        required: false
+      explainer_voice:
+        description: "audio stage: ElevenLabs voice for the explainer (Pip)"
+        required: false
+      explainer_tempo:
+        description: "audio stage: tempo for the explainer"
+        required: false
 permissions:
   contents: read
 concurrency:
@@ -35,6 +47,10 @@ jobs:
         env:
           FAL_KEY: ${{ secrets.FAL_KEY }}
           STAGE: ${{ inputs.stage }}
+          ASKER_VOICE: ${{ inputs.asker_voice }}
+          ASKER_TEMPO: ${{ inputs.asker_tempo }}
+          EXPLAINER_VOICE: ${{ inputs.explainer_voice }}
+          EXPLAINER_TEMPO: ${{ inputs.explainer_tempo }}
         run: |
           if [ "$STAGE" = "audio" ]; then
             CONVO_TTS=fal CONVO_OUT=proto-out pnpm tsx prototypes/conversation/make-audio.ts

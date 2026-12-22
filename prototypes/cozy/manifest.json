@@ -486,6 +486,230 @@
       "voice": "Aria",
       "text": "Wait... why do people ghost, instead of just saying goodbye?",
       "stability": 0.5
+    },
+    {
+      "id": "campfire-nora",
+      "stage": "closeups",
+      "kind": "edit",
+      "refs": [
+        "refs/nora.jpg",
+        "refs/campfire-wide.jpg"
+      ],
+      "prompt": "New camera angle: a TIGHT medium close-up portrait of Nora (the young woman in the FIRST reference image: short wavy auburn bob, freckles, gold hoop earrings, sage-green cable-knit sweater), filmed with an 85mm lens from about one metre away. The character's head and shoulders fill most of the frame width; the face is large, centred horizontally, at about 45% of the frame height. The setting is the place shown in the SECOND reference image, but now only visible as a soft, blurred background behind the character (shallow depth of field, bokeh). The character looks slightly to the right, as if listening and talking to Pip just off-screen; calm, friendly expression; mouth closed; eyes open. Do NOT show the full scene, do NOT show the other character, do NOT copy the wide composition. Vertical 9:16."
+    },
+    {
+      "id": "campfire-nora-open",
+      "stage": "closeups",
+      "kind": "edit",
+      "refs": [
+        "@campfire-nora"
+      ],
+      "prompt": "Edit this image: the character's mouth is now open mid-word, as if speaking softly (a natural, small open mouth). Keep the exact same camera, framing, pose, lighting, colours and background; change nothing else."
+    },
+    {
+      "id": "campfire-nora-blink",
+      "stage": "closeups",
+      "kind": "edit",
+      "refs": [
+        "@campfire-nora"
+      ],
+      "prompt": "Edit this image: the character's eyes are gently closed, mid-blink, mouth closed. Keep the exact same camera, framing, pose, lighting, colours and background; change nothing else."
+    },
+    {
+      "id": "campfire-pip",
+      "stage": "closeups",
+      "kind": "edit",
+      "refs": [
+        "refs/pip.jpg",
+        "refs/campfire-wide.jpg"
+      ],
+      "prompt": "New camera angle: a TIGHT medium close-up portrait of Pip (the small periwinkle owlet puffball creature in the FIRST reference image: big round amber eyes, tiny tufted ears), filmed with an 85mm lens from about one metre away. The character's head and shoulders fill most of the frame width; the face is large, centred horizontally, at about 45% of the frame height. The setting is the place shown in the SECOND reference image, but now only visible as a soft, blurred background behind the character (shallow depth of field, bokeh). The character looks slightly to the left, as if listening and talking to Nora just off-screen; calm, friendly expression; mouth closed; eyes open. Do NOT show the full scene, do NOT show the other character, do NOT copy the wide composition. Vertical 9:16."
+    },
+    {
+      "id": "campfire-pip-open",
+      "stage": "closeups",
+      "kind": "edit",
+      "refs": [
+        "@campfire-pip"
+      ],
+      "prompt": "Edit this image: the character's mouth is now open mid-word, as if speaking softly (a natural, small open mouth). Keep the exact same camera, framing, pose, lighting, colours and background; change nothing else."
+    },
+    {
+      "id": "campfire-pip-blink",
+      "stage": "closeups",
+      "kind": "edit",
+      "refs": [
+        "@campfire-pip"
+      ],
+      "prompt": "Edit this image: the character's eyes are gently closed, mid-blink, mouth closed. Keep the exact same camera, framing, pose, lighting, colours and background; change nothing else."
+    },
+    {
+      "id": "cafe-nora",
+      "stage": "closeups",
+      "kind": "edit",
+      "refs": [
+        "refs/nora.jpg",
+        "refs/cafe-wide.jpg"
+      ],
+      "prompt": "New camera angle: a TIGHT medium close-up portrait of Nora (the young woman in the FIRST reference image: short wavy auburn bob, freckles, gold hoop earrings, sage-green cable-knit sweater), filmed with an 85mm lens from about one metre away. The character's head and shoulders fill most of the frame width; the face is large, centred horizontally, at about 45% of the frame height. The setting is the place shown in the SECOND reference image, but now only visible as a soft, blurred background behind the character (shallow depth of field, bokeh). The character looks slightly to the right, as if listening and talking to Pip just off-screen; calm, friendly expression; mouth closed; eyes open. Do NOT show the full scene, do NOT show the other character, do NOT copy the wide composition. Vertical 9:16."
+    },
+    {
+      "id": "cafe-nora-open",
+      "stage": "closeups",
+      "kind": "edit",
+      "refs": [
+        "@cafe-nora"
+      ],
+      "prompt": "Edit this image: the character's mouth is now open mid-word, as if speaking softly (a natural, small open mouth). Keep the exact same camera, framing, pose, lighting, colours and background; change nothing else."
+    },
+    {
+      "id": "cafe-nora-blink",
+      "stage": "closeups",
+      "kind": "edit",
+      "refs": [
+        "@cafe-nora"
+      ],
+      "prompt": "Edit this image: the character's eyes are gently closed, mid-blink, mouth closed. Keep the exact same camera, framing, pose, lighting, colours and background; change nothing else."
+    },
+    {
+      "id": "cafe-pip",
+      "stage": "closeups",
+      "kind": "edit",
+      "refs": [
+        "refs/pip.jpg",
+        "refs/cafe-wide.jpg"
+      ],
+      "prompt": "New camera angle: a TIGHT medium close-up portrait of Pip (the small periwinkle owlet puffball creature in the FIRST reference image: big round amber eyes, tiny tufted ears), filmed with an 85mm lens from about one metre away. The character's head and shoulders fill most of the frame width; the face is large, centred horizontally, at about 45% of the frame height. The setting is the place shown in the SECOND reference image, but now only visible as a soft, blurred background behind the character (shallow depth of field, bokeh). The character looks slightly to the left, as if listening and talking to Nora just off-screen; calm, friendly expression; mouth closed; eyes open. Do NOT show the full scene, do NOT show the other character, do NOT copy the wide composition. Vertical 9:16."
+    },
+    {
+      "id": "cafe-pip-open",
+      "stage": "closeups",
+      "kind": "edit",
+      "refs": [
+        "@cafe-pip"
+      ],
+      "prompt": "Edit this image: the character's mouth is now open mid-word, as if speaking softly (a natural, small open mouth). Keep the exact same camera, framing, pose, lighting, colours and background; change nothing else."
+    },
+    {
+      "id": "cafe-pip-blink",
+      "stage": "closeups",
+      "kind": "edit",
+      "refs": [
+        "@cafe-pip"
+      ],
+      "prompt": "Edit this image: the character's eyes are gently closed, mid-blink, mouth closed. Keep the exact same camera, framing, pose, lighting, colours and background; change nothing else."
+    },
+    {
+      "id": "desk-nora",
+      "stage": "closeups",
+      "kind": "edit",
+      "refs": [
+        "refs/nora.jpg",
+        "refs/desk-wide.jpg"
+      ],
+      "prompt": "New camera angle: a TIGHT medium close-up portrait of Nora (the young woman in the FIRST reference image: short wavy auburn bob, freckles, gold hoop earrings, sage-green cable-knit sweater), filmed with an 85mm lens from about one metre away. The character's head and shoulders fill most of the frame width; the face is large, centred horizontally, at about 45% of the frame height. The setting is the place shown in the SECOND reference image, but now only visible as a soft, blurred background behind the character (shallow depth of field, bokeh). The character looks slightly to the right, as if listening and talking to Pip just off-screen; calm, friendly expression; mouth closed; eyes open. Do NOT show the full scene, do NOT show the other character, do NOT copy the wide composition. Vertical 9:16."
+    },
+    {
+      "id": "desk-nora-open",
+      "stage": "closeups",
+      "kind": "edit",
+      "refs": [
+        "@desk-nora"
+      ],
+      "prompt": "Edit this image: the character's mouth is now open mid-word, as if speaking softly (a natural, small open mouth). Keep the exact same camera, framing, pose, lighting, colours and background; change nothing else."
+    },
+    {
+      "id": "desk-nora-blink",
+      "stage": "closeups",
+      "kind": "edit",
+      "refs": [
+        "@desk-nora"
+      ],
+      "prompt": "Edit this image: the character's eyes are gently closed, mid-blink, mouth closed. Keep the exact same camera, framing, pose, lighting, colours and background; change nothing else."
+    },
+    {
+      "id": "desk-pip",
+      "stage": "closeups",
+      "kind": "edit",
+      "refs": [
+        "refs/pip.jpg",
+        "refs/desk-wide.jpg"
+      ],
+      "prompt": "New camera angle: a TIGHT medium close-up portrait of Pip (the small periwinkle owlet puffball creature in the FIRST reference image: big round amber eyes, tiny tufted ears), filmed with an 85mm lens from about one metre away. The character's head and shoulders fill most of the frame width; the face is large, centred horizontally, at about 45% of the frame height. The setting is the place shown in the SECOND reference image, but now only visible as a soft, blurred background behind the character (shallow depth of field, bokeh). The character looks slightly to the left, as if listening and talking to Nora just off-screen; calm, friendly expression; mouth closed; eyes open. Do NOT show the full scene, do NOT show the other character, do NOT copy the wide composition. Vertical 9:16."
+    },
+    {
+      "id": "desk-pip-open",
+      "stage": "closeups",
+      "kind": "edit",
+      "refs": [
+        "@desk-pip"
+      ],
+      "prompt": "Edit this image: the character's mouth is now open mid-word, as if speaking softly (a natural, small open mouth). Keep the exact same camera, framing, pose, lighting, colours and background; change nothing else."
+    },
+    {
+      "id": "desk-pip-blink",
+      "stage": "closeups",
+      "kind": "edit",
+      "refs": [
+        "@desk-pip"
+      ],
+      "prompt": "Edit this image: the character's eyes are gently closed, mid-blink, mouth closed. Keep the exact same camera, framing, pose, lighting, colours and background; change nothing else."
+    },
+    {
+      "id": "rooftop-nora",
+      "stage": "closeups",
+      "kind": "edit",
+      "refs": [
+        "refs/nora.jpg",
+        "refs/rooftop-wide.jpg"
+      ],
+      "prompt": "New camera angle: a TIGHT medium close-up portrait of Nora (the young woman in the FIRST reference image: short wavy auburn bob, freckles, gold hoop earrings, sage-green cable-knit sweater), filmed with an 85mm lens from about one metre away. The character's head and shoulders fill most of the frame width; the face is large, centred horizontally, at about 45% of the frame height. The setting is the place shown in the SECOND reference image, but now only visible as a soft, blurred background behind the character (shallow depth of field, bokeh). The character looks slightly to the right, as if listening and talking to Pip just off-screen; calm, friendly expression; mouth closed; eyes open. Do NOT show the full scene, do NOT show the other character, do NOT copy the wide composition. Vertical 9:16."
+    },
+    {
+      "id": "rooftop-nora-open",
+      "stage": "closeups",
+      "kind": "edit",
+      "refs": [
+        "@rooftop-nora"
+      ],
+      "prompt": "Edit this image: the character's mouth is now open mid-word, as if speaking softly (a natural, small open mouth). Keep the exact same camera, framing, pose, lighting, colours and background; change nothing else."
+    },
+    {
+      "id": "rooftop-nora-blink",
+      "stage": "closeups",
+      "kind": "edit",
+      "refs": [
+        "@rooftop-nora"
+      ],
+      "prompt": "Edit this image: the character's eyes are gently closed, mid-blink, mouth closed. Keep the exact same camera, framing, pose, lighting, colours and background; change nothing else."
+    },
+    {
+      "id": "rooftop-pip",
+      "stage": "closeups",
+      "kind": "edit",
+      "refs": [
+        "refs/pip.jpg",
+        "refs/rooftop-wide.jpg"
+      ],
+      "prompt": "New camera angle: a TIGHT medium close-up portrait of Pip (the small periwinkle owlet puffball creature in the FIRST reference image: big round amber eyes, tiny tufted ears), filmed with an 85mm lens from about one metre away. The character's head and shoulders fill most of the frame width; the face is large, centred horizontally, at about 45% of the frame height. The setting is the place shown in the SECOND reference image, but now only visible as a soft, blurred background behind the character (shallow depth of field, bokeh). The character looks slightly to the left, as if listening and talking to Nora just off-screen; calm, friendly expression; mouth closed; eyes open. Do NOT show the full scene, do NOT show the other character, do NOT copy the wide composition. Vertical 9:16."
+    },
+    {
+      "id": "rooftop-pip-open",
+      "stage": "closeups",
+      "kind": "edit",
+      "refs": [
+        "@rooftop-pip"
+      ],
+      "prompt": "Edit this image: the character's mouth is now open mid-word, as if speaking softly (a natural, small open mouth). Keep the exact same camera, framing, pose, lighting, colours and background; change nothing else."
+    },
+    {
+      "id": "rooftop-pip-blink",
+      "stage": "closeups",
+      "kind": "edit",
+      "refs": [
+        "@rooftop-pip"
+      ],
+      "prompt": "Edit this image: the character's eyes are gently closed, mid-blink, mouth closed. Keep the exact same camera, framing, pose, lighting, colours and background; change nothing else."
     }
   ]
 }
