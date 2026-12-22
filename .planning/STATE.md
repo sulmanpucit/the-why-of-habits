@@ -28,7 +28,7 @@ See: .planning/PROJECT.md (updated 2026-11-30)
 Phase: 03 (orchestration-youtube-publishing) — EXECUTING
 Plan: 1 of 10
 Status: Executing Phase 03
-Last activity: 2026-12-22 - Completed quick task 261222-ugl: conversation-format sample reels
+Last activity: 2026-12-22 - Completed quick task 261222-vc1: cozy 3D-toy conversation sample reel
 
 Progress: [██████████] 100% (Phase 1)
 
@@ -80,6 +80,7 @@ Decisions are logged in PROJECT.md Key Decisions table.
 | 261214-k0h | Lint/checker length fix: code-counted sentence feedback, short checker suggestions, length-only notes pass on final attempt | 2026-12-14 | 08337d8 |
 | 261215-2j4 | Telegram review notifications (video + review button, failure + published alerts; no-op until secrets set) | 2026-12-15 | 71430d3 |
 | 261222-ugl | Conversation-format sample reels (duo, chat, podcast) in Sticker Pop look | 2026-12-22 | 76b713e |
+| 261222-vc1 | Cozy 3D-toy conversation sample reel (Nora + Pip, 5 scenes, fal.ai assets) | 2026-12-22 | 6ff8fdb |
 
 ## Deferred Items
 
