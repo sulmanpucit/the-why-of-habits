@@ -64,9 +64,9 @@ export const FALLBACK: Dialogue = {
 };
 
 /** Loads dialogue.json and attaches the written (punctuated) form of every spoken word. */
-export async function loadDialogue(): Promise<Dialogue> {
+export async function loadDialogue(src: string = DATA_SRC): Promise<Dialogue> {
   try {
-    const res = await fetch(staticFile(DATA_SRC));
+    const res = await fetch(staticFile(src));
     if (!res.ok) return FALLBACK;
     const d = (await res.json()) as Dialogue;
     for (const line of d.lines) {

@@ -7,6 +7,7 @@ import { Composition, Folder } from "remotion";
 import { calcChat, chatDefaults, ChatReel } from "./ChatReel";
 import { calcDuo, duoDefaults, DuoReel } from "./DuoReel";
 import { calcPodcast, podcastDefaults, PodcastReel } from "./PodcastReel";
+import { calcCozy, cozyDefaults, CozyReel } from "./cozy/CozyReel";
 
 export const PrototypeCompositions: React.FC = () => (
   <Folder name="Prototypes">
@@ -39,6 +40,16 @@ export const PrototypeCompositions: React.FC = () => (
       durationInFrames={90}
       defaultProps={podcastDefaults}
       calculateMetadata={calcPodcast}
+    />
+    <Composition
+      id="ProtoCozy"
+      component={CozyReel}
+      width={1080}
+      height={1920}
+      fps={30}
+      durationInFrames={90}
+      defaultProps={cozyDefaults}
+      calculateMetadata={calcCozy}
     />
   </Folder>
 );

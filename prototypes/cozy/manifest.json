@@ -108,6 +108,336 @@
       "voice": "Will",
       "text": "Psychologists think a quiet exit can feel easier than talking. Let me explain.",
       "stability": 0.5
+    },
+    {
+      "id": "campfire-wide",
+      "stage": "scenes",
+      "kind": "edit",
+      "refs": [
+        "refs/nora.jpg",
+        "refs/pip.jpg"
+      ],
+      "prompt": "Wide establishing shot, vertical 9:16 frame. Setting: a calm night clearing in a low-poly pine forest, a small crackling campfire on stones, a mossy log seat, a crescent moon and stars in a deep blue sky, warm orange firelight on the characters. Nora (the young woman in reference image 'nora': short wavy auburn bob, freckles, gold hoop earrings, sage-green cable-knit sweater) sits on the left, relaxed, looking toward Pip (the small periwinkle owlet puffball creature in reference image 'pip': big round amber eyes, tiny tufted ears, orange feet), who sits on the right at a lower height facing her. Both characters must look exactly like the reference images. The characters occupy the lower 60% of the frame; the top quarter is calm sky or background with no detail. Cinematic, cosy, quiet conversation."
+    },
+    {
+      "id": "campfire-nora",
+      "stage": "scenes",
+      "kind": "edit",
+      "refs": [
+        "@campfire-wide",
+        "refs/nora.jpg"
+      ],
+      "prompt": "Medium close-up of Nora (the young woman in reference image 'nora': short wavy auburn bob, freckles, gold hoop earrings, sage-green cable-knit sweater) in the same setting as the first reference image (a calm night clearing in a low-poly pine forest, a small crackling campfire on stones, a mossy log seat, a crescent moon and stars in a deep blue sky, warm orange firelight on the characters). Vertical 9:16 frame. The character faces slightly to the right, as if talking to Pip just off-screen, calm friendly expression, mouth closed, eyes open. Head and shoulders fill the middle of the frame, face centred around 45% of the frame height; the top 20% of the frame is soft out-of-focus background. Shallow depth of field, same lighting as the wide shot. The character must look exactly like the reference."
+    },
+    {
+      "id": "campfire-nora-open",
+      "stage": "scenes",
+      "kind": "edit",
+      "refs": [
+        "@campfire-nora"
+      ],
+      "prompt": "Edit this image: the character's mouth is now open mid-word, as if speaking softly (a natural, small open mouth). Keep the exact same camera, framing, pose, lighting, colours and background; change nothing else."
+    },
+    {
+      "id": "campfire-nora-blink",
+      "stage": "scenes",
+      "kind": "edit",
+      "refs": [
+        "@campfire-nora"
+      ],
+      "prompt": "Edit this image: the character's eyes are gently closed, mid-blink, mouth closed. Keep the exact same camera, framing, pose, lighting, colours and background; change nothing else."
+    },
+    {
+      "id": "campfire-pip",
+      "stage": "scenes",
+      "kind": "edit",
+      "refs": [
+        "@campfire-wide",
+        "refs/pip.jpg"
+      ],
+      "prompt": "Medium close-up of Pip (the small periwinkle owlet puffball creature in reference image 'pip': big round amber eyes, tiny tufted ears, orange feet) in the same setting as the first reference image (a calm night clearing in a low-poly pine forest, a small crackling campfire on stones, a mossy log seat, a crescent moon and stars in a deep blue sky, warm orange firelight on the characters). Vertical 9:16 frame. The character faces slightly to the left, as if talking to Nora just off-screen, calm friendly expression, mouth closed, eyes open. Head and shoulders fill the middle of the frame, face centred around 45% of the frame height; the top 20% of the frame is soft out-of-focus background. Shallow depth of field, same lighting as the wide shot. The character must look exactly like the reference."
+    },
+    {
+      "id": "campfire-pip-open",
+      "stage": "scenes",
+      "kind": "edit",
+      "refs": [
+        "@campfire-pip"
+      ],
+      "prompt": "Edit this image: the character's mouth is now open mid-word, as if speaking softly (a natural, small open mouth). Keep the exact same camera, framing, pose, lighting, colours and background; change nothing else."
+    },
+    {
+      "id": "campfire-pip-blink",
+      "stage": "scenes",
+      "kind": "edit",
+      "refs": [
+        "@campfire-pip"
+      ],
+      "prompt": "Edit this image: the character's eyes are gently closed, mid-blink, mouth closed. Keep the exact same camera, framing, pose, lighting, colours and background; change nothing else."
+    },
+    {
+      "id": "cafe-wide",
+      "stage": "scenes",
+      "kind": "edit",
+      "refs": [
+        "refs/nora.jpg",
+        "refs/pip.jpg"
+      ],
+      "prompt": "Wide establishing shot, vertical 9:16 frame. Setting: a cosy caf\u00e9 corner at night beside a tall window streaked with rain, blurred warm city lights outside, a small round wooden table with two steaming mugs of tea, a warm pendant lamp. Nora (the young woman in reference image 'nora': short wavy auburn bob, freckles, gold hoop earrings, sage-green cable-knit sweater) sits on the left, relaxed, looking toward Pip (the small periwinkle owlet puffball creature in reference image 'pip': big round amber eyes, tiny tufted ears, orange feet), who sits on the right at a lower height facing her. Both characters must look exactly like the reference images. The characters occupy the lower 60% of the frame; the top quarter is calm sky or background with no detail. Cinematic, cosy, quiet conversation."
+    },
+    {
+      "id": "cafe-nora",
+      "stage": "scenes",
+      "kind": "edit",
+      "refs": [
+        "@cafe-wide",
+        "refs/nora.jpg"
+      ],
+      "prompt": "Medium close-up of Nora (the young woman in reference image 'nora': short wavy auburn bob, freckles, gold hoop earrings, sage-green cable-knit sweater) in the same setting as the first reference image (a cosy caf\u00e9 corner at night beside a tall window streaked with rain, blurred warm city lights outside, a small round wooden table with two steaming mugs of tea, a warm pendant lamp). Vertical 9:16 frame. The character faces slightly to the right, as if talking to Pip just off-screen, calm friendly expression, mouth closed, eyes open. Head and shoulders fill the middle of the frame, face centred around 45% of the frame height; the top 20% of the frame is soft out-of-focus background. Shallow depth of field, same lighting as the wide shot. The character must look exactly like the reference."
+    },
+    {
+      "id": "cafe-nora-open",
+      "stage": "scenes",
+      "kind": "edit",
+      "refs": [
+        "@cafe-nora"
+      ],
+      "prompt": "Edit this image: the character's mouth is now open mid-word, as if speaking softly (a natural, small open mouth). Keep the exact same camera, framing, pose, lighting, colours and background; change nothing else."
+    },
+    {
+      "id": "cafe-nora-blink",
+      "stage": "scenes",
+      "kind": "edit",
+      "refs": [
+        "@cafe-nora"
+      ],
+      "prompt": "Edit this image: the character's eyes are gently closed, mid-blink, mouth closed. Keep the exact same camera, framing, pose, lighting, colours and background; change nothing else."
+    },
+    {
+      "id": "cafe-pip",
+      "stage": "scenes",
+      "kind": "edit",
+      "refs": [
+        "@cafe-wide",
+        "refs/pip.jpg"
+      ],
+      "prompt": "Medium close-up of Pip (the small periwinkle owlet puffball creature in reference image 'pip': big round amber eyes, tiny tufted ears, orange feet) in the same setting as the first reference image (a cosy caf\u00e9 corner at night beside a tall window streaked with rain, blurred warm city lights outside, a small round wooden table with two steaming mugs of tea, a warm pendant lamp). Vertical 9:16 frame. The character faces slightly to the left, as if talking to Nora just off-screen, calm friendly expression, mouth closed, eyes open. Head and shoulders fill the middle of the frame, face centred around 45% of the frame height; the top 20% of the frame is soft out-of-focus background. Shallow depth of field, same lighting as the wide shot. The character must look exactly like the reference."
+    },
+    {
+      "id": "cafe-pip-open",
+      "stage": "scenes",
+      "kind": "edit",
+      "refs": [
+        "@cafe-pip"
+      ],
+      "prompt": "Edit this image: the character's mouth is now open mid-word, as if speaking softly (a natural, small open mouth). Keep the exact same camera, framing, pose, lighting, colours and background; change nothing else."
+    },
+    {
+      "id": "cafe-pip-blink",
+      "stage": "scenes",
+      "kind": "edit",
+      "refs": [
+        "@cafe-pip"
+      ],
+      "prompt": "Edit this image: the character's eyes are gently closed, mid-blink, mouth closed. Keep the exact same camera, framing, pose, lighting, colours and background; change nothing else."
+    },
+    {
+      "id": "desk-wide",
+      "stage": "scenes",
+      "kind": "edit",
+      "refs": [
+        "refs/nora.jpg",
+        "refs/pip.jpg"
+      ],
+      "prompt": "Wide establishing shot, vertical 9:16 frame. Setting: a cosy bedroom desk at night, a laptop glowing softly, a warm desk lamp, small potted plants, string fairy lights, a window showing a dark blue night with a few lit windows. Nora (the young woman in reference image 'nora': short wavy auburn bob, freckles, gold hoop earrings, sage-green cable-knit sweater) sits on the left, relaxed, looking toward Pip (the small periwinkle owlet puffball creature in reference image 'pip': big round amber eyes, tiny tufted ears, orange feet), who sits on the right at a lower height facing her. Both characters must look exactly like the reference images. The characters occupy the lower 60% of the frame; the top quarter is calm sky or background with no detail. Cinematic, cosy, quiet conversation."
+    },
+    {
+      "id": "desk-nora",
+      "stage": "scenes",
+      "kind": "edit",
+      "refs": [
+        "@desk-wide",
+        "refs/nora.jpg"
+      ],
+      "prompt": "Medium close-up of Nora (the young woman in reference image 'nora': short wavy auburn bob, freckles, gold hoop earrings, sage-green cable-knit sweater) in the same setting as the first reference image (a cosy bedroom desk at night, a laptop glowing softly, a warm desk lamp, small potted plants, string fairy lights, a window showing a dark blue night with a few lit windows). Vertical 9:16 frame. The character faces slightly to the right, as if talking to Pip just off-screen, calm friendly expression, mouth closed, eyes open. Head and shoulders fill the middle of the frame, face centred around 45% of the frame height; the top 20% of the frame is soft out-of-focus background. Shallow depth of field, same lighting as the wide shot. The character must look exactly like the reference."
+    },
+    {
+      "id": "desk-nora-open",
+      "stage": "scenes",
+      "kind": "edit",
+      "refs": [
+        "@desk-nora"
+      ],
+      "prompt": "Edit this image: the character's mouth is now open mid-word, as if speaking softly (a natural, small open mouth). Keep the exact same camera, framing, pose, lighting, colours and background; change nothing else."
+    },
+    {
+      "id": "desk-nora-blink",
+      "stage": "scenes",
+      "kind": "edit",
+      "refs": [
+        "@desk-nora"
+      ],
+      "prompt": "Edit this image: the character's eyes are gently closed, mid-blink, mouth closed. Keep the exact same camera, framing, pose, lighting, colours and background; change nothing else."
+    },
+    {
+      "id": "desk-pip",
+      "stage": "scenes",
+      "kind": "edit",
+      "refs": [
+        "@desk-wide",
+        "refs/pip.jpg"
+      ],
+      "prompt": "Medium close-up of Pip (the small periwinkle owlet puffball creature in reference image 'pip': big round amber eyes, tiny tufted ears, orange feet) in the same setting as the first reference image (a cosy bedroom desk at night, a laptop glowing softly, a warm desk lamp, small potted plants, string fairy lights, a window showing a dark blue night with a few lit windows). Vertical 9:16 frame. The character faces slightly to the left, as if talking to Nora just off-screen, calm friendly expression, mouth closed, eyes open. Head and shoulders fill the middle of the frame, face centred around 45% of the frame height; the top 20% of the frame is soft out-of-focus background. Shallow depth of field, same lighting as the wide shot. The character must look exactly like the reference."
+    },
+    {
+      "id": "desk-pip-open",
+      "stage": "scenes",
+      "kind": "edit",
+      "refs": [
+        "@desk-pip"
+      ],
+      "prompt": "Edit this image: the character's mouth is now open mid-word, as if speaking softly (a natural, small open mouth). Keep the exact same camera, framing, pose, lighting, colours and background; change nothing else."
+    },
+    {
+      "id": "desk-pip-blink",
+      "stage": "scenes",
+      "kind": "edit",
+      "refs": [
+        "@desk-pip"
+      ],
+      "prompt": "Edit this image: the character's eyes are gently closed, mid-blink, mouth closed. Keep the exact same camera, framing, pose, lighting, colours and background; change nothing else."
+    },
+    {
+      "id": "rooftop-wide",
+      "stage": "scenes",
+      "kind": "edit",
+      "refs": [
+        "refs/nora.jpg",
+        "refs/pip.jpg"
+      ],
+      "prompt": "Wide establishing shot, vertical 9:16 frame. Setting: a city rooftop terrace at sunset, warm pink and orange sky, string lights overhead, potted plants, a low skyline in soft haze, a small bench. Nora (the young woman in reference image 'nora': short wavy auburn bob, freckles, gold hoop earrings, sage-green cable-knit sweater) sits on the left, relaxed, looking toward Pip (the small periwinkle owlet puffball creature in reference image 'pip': big round amber eyes, tiny tufted ears, orange feet), who sits on the right at a lower height facing her. Both characters must look exactly like the reference images. The characters occupy the lower 60% of the frame; the top quarter is calm sky or background with no detail. Cinematic, cosy, quiet conversation."
+    },
+    {
+      "id": "rooftop-nora",
+      "stage": "scenes",
+      "kind": "edit",
+      "refs": [
+        "@rooftop-wide",
+        "refs/nora.jpg"
+      ],
+      "prompt": "Medium close-up of Nora (the young woman in reference image 'nora': short wavy auburn bob, freckles, gold hoop earrings, sage-green cable-knit sweater) in the same setting as the first reference image (a city rooftop terrace at sunset, warm pink and orange sky, string lights overhead, potted plants, a low skyline in soft haze, a small bench). Vertical 9:16 frame. The character faces slightly to the right, as if talking to Pip just off-screen, calm friendly expression, mouth closed, eyes open. Head and shoulders fill the middle of the frame, face centred around 45% of the frame height; the top 20% of the frame is soft out-of-focus background. Shallow depth of field, same lighting as the wide shot. The character must look exactly like the reference."
+    },
+    {
+      "id": "rooftop-nora-open",
+      "stage": "scenes",
+      "kind": "edit",
+      "refs": [
+        "@rooftop-nora"
+      ],
+      "prompt": "Edit this image: the character's mouth is now open mid-word, as if speaking softly (a natural, small open mouth). Keep the exact same camera, framing, pose, lighting, colours and background; change nothing else."
+    },
+    {
+      "id": "rooftop-nora-blink",
+      "stage": "scenes",
+      "kind": "edit",
+      "refs": [
+        "@rooftop-nora"
+      ],
+      "prompt": "Edit this image: the character's eyes are gently closed, mid-blink, mouth closed. Keep the exact same camera, framing, pose, lighting, colours and background; change nothing else."
+    },
+    {
+      "id": "rooftop-pip",
+      "stage": "scenes",
+      "kind": "edit",
+      "refs": [
+        "@rooftop-wide",
+        "refs/pip.jpg"
+      ],
+      "prompt": "Medium close-up of Pip (the small periwinkle owlet puffball creature in reference image 'pip': big round amber eyes, tiny tufted ears, orange feet) in the same setting as the first reference image (a city rooftop terrace at sunset, warm pink and orange sky, string lights overhead, potted plants, a low skyline in soft haze, a small bench). Vertical 9:16 frame. The character faces slightly to the left, as if talking to Nora just off-screen, calm friendly expression, mouth closed, eyes open. Head and shoulders fill the middle of the frame, face centred around 45% of the frame height; the top 20% of the frame is soft out-of-focus background. Shallow depth of field, same lighting as the wide shot. The character must look exactly like the reference."
+    },
+    {
+      "id": "rooftop-pip-open",
+      "stage": "scenes",
+      "kind": "edit",
+      "refs": [
+        "@rooftop-pip"
+      ],
+      "prompt": "Edit this image: the character's mouth is now open mid-word, as if speaking softly (a natural, small open mouth). Keep the exact same camera, framing, pose, lighting, colours and background; change nothing else."
+    },
+    {
+      "id": "rooftop-pip-blink",
+      "stage": "scenes",
+      "kind": "edit",
+      "refs": [
+        "@rooftop-pip"
+      ],
+      "prompt": "Edit this image: the character's eyes are gently closed, mid-blink, mouth closed. Keep the exact same camera, framing, pose, lighting, colours and background; change nothing else."
+    },
+    {
+      "id": "park-wide",
+      "stage": "scenes",
+      "kind": "edit",
+      "refs": [
+        "refs/nora.jpg",
+        "refs/pip.jpg"
+      ],
+      "prompt": "Wide establishing shot, vertical 9:16 frame. Setting: a quiet autumn park in soft late-afternoon light, a wooden park bench, orange and red leaves falling, an old lamppost, gentle mist between the trees. Nora (the young woman in reference image 'nora': short wavy auburn bob, freckles, gold hoop earrings, sage-green cable-knit sweater) sits on the left, relaxed, looking toward Pip (the small periwinkle owlet puffball creature in reference image 'pip': big round amber eyes, tiny tufted ears, orange feet), who sits on the right at a lower height facing her. Both characters must look exactly like the reference images. The characters occupy the lower 60% of the frame; the top quarter is calm sky or background with no detail. Cinematic, cosy, quiet conversation."
+    },
+    {
+      "id": "park-nora",
+      "stage": "scenes",
+      "kind": "edit",
+      "refs": [
+        "@park-wide",
+        "refs/nora.jpg"
+      ],
+      "prompt": "Medium close-up of Nora (the young woman in reference image 'nora': short wavy auburn bob, freckles, gold hoop earrings, sage-green cable-knit sweater) in the same setting as the first reference image (a quiet autumn park in soft late-afternoon light, a wooden park bench, orange and red leaves falling, an old lamppost, gentle mist between the trees). Vertical 9:16 frame. The character faces slightly to the right, as if talking to Pip just off-screen, calm friendly expression, mouth closed, eyes open. Head and shoulders fill the middle of the frame, face centred around 45% of the frame height; the top 20% of the frame is soft out-of-focus background. Shallow depth of field, same lighting as the wide shot. The character must look exactly like the reference."
+    },
+    {
+      "id": "park-nora-open",
+      "stage": "scenes",
+      "kind": "edit",
+      "refs": [
+        "@park-nora"
+      ],
+      "prompt": "Edit this image: the character's mouth is now open mid-word, as if speaking softly (a natural, small open mouth). Keep the exact same camera, framing, pose, lighting, colours and background; change nothing else."
+    },
+    {
+      "id": "park-nora-blink",
+      "stage": "scenes",
+      "kind": "edit",
+      "refs": [
+        "@park-nora"
+      ],
+      "prompt": "Edit this image: the character's eyes are gently closed, mid-blink, mouth closed. Keep the exact same camera, framing, pose, lighting, colours and background; change nothing else."
+    },
+    {
+      "id": "park-pip",
+      "stage": "scenes",
+      "kind": "edit",
+      "refs": [
+        "@park-wide",
+        "refs/pip.jpg"
+      ],
+      "prompt": "Medium close-up of Pip (the small periwinkle owlet puffball creature in reference image 'pip': big round amber eyes, tiny tufted ears, orange feet) in the same setting as the first reference image (a quiet autumn park in soft late-afternoon light, a wooden park bench, orange and red leaves falling, an old lamppost, gentle mist between the trees). Vertical 9:16 frame. The character faces slightly to the left, as if talking to Nora just off-screen, calm friendly expression, mouth closed, eyes open. Head and shoulders fill the middle of the frame, face centred around 45% of the frame height; the top 20% of the frame is soft out-of-focus background. Shallow depth of field, same lighting as the wide shot. The character must look exactly like the reference."
+    },
+    {
+      "id": "park-pip-open",
+      "stage": "scenes",
+      "kind": "edit",
+      "refs": [
+        "@park-pip"
+      ],
+      "prompt": "Edit this image: the character's mouth is now open mid-word, as if speaking softly (a natural, small open mouth). Keep the exact same camera, framing, pose, lighting, colours and background; change nothing else."
+    },
+    {
+      "id": "park-pip-blink",
+      "stage": "scenes",
+      "kind": "edit",
+      "refs": [
+        "@park-pip"
+      ],
+      "prompt": "Edit this image: the character's eyes are gently closed, mid-blink, mouth closed. Keep the exact same camera, framing, pose, lighting, colours and background; change nothing else."
     }
   ]
 }

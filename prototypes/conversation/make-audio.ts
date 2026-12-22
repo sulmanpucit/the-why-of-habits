@@ -17,6 +17,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { EdgeTtsProvider } from "../../packages/audio/src/edgeTts";
+import { FalElevenLabsProvider } from "../../packages/audio/src/falElevenLabs";
 import { generateBed } from "../../packages/audio/src/bed";
 import { mixNarrationWithMusic } from "../../packages/audio/src/mix";
 import { probeDurationMs } from "../../packages/audio/src/probe";
@@ -30,7 +31,11 @@ interface Line {
   card?: { kicker: string; label: string; color: "lime" | "pink" | "blue" | "orange" };
 }
 
-const VOICES: Record<Speaker, string> = { mia: "en-US-AvaNeural", leo: "en-GB-RyanNeural" };
+/** CONVO_TTS=fal voices both speakers with ElevenLabs v3 (cozy prototype, quick 261222-vc1). */
+const USE_FAL = process.env.CONVO_TTS === "fal";
+const VOICES: Record<Speaker, string> = USE_FAL
+  ? { mia: process.env.ASKER_VOICE ?? "Matilda", leo: process.env.EXPLAINER_VOICE ?? "George" }
+  : { mia: "en-US-AvaNeural", leo: "en-GB-RyanNeural" };
 const GAP_MS = 250;
 const LEAD_MS = 40;
 const TAIL_MS = 110;
@@ -78,7 +83,9 @@ export const DIALOGUE: Line[] = [
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(here, "..", "..");
-const outDir = path.join(repoRoot, "packages", "video", "public", "proto", "ghosting");
+const outDir = process.env.CONVO_OUT
+  ? path.resolve(process.env.CONVO_OUT)
+  : path.join(repoRoot, "packages", "video", "public", "proto", "ghosting");
 
 /** Mono f32 PCM at 48 kHz -> per-frame RMS (0..1, normalised to the loudest frame). */
 async function envelope(wav: string, frames: number): Promise<number[]> {
@@ -108,7 +115,7 @@ async function main() {
   }
   await mkdir(outDir, { recursive: true });
   const work = await mkdtemp(path.join(tmpdir(), "pe-convo-"));
-  const tts = new EdgeTtsProvider();
+  const tts = USE_FAL ? new FalElevenLabsProvider() : new EdgeTtsProvider();
   try {
     const clips: { wav: string; durMs: number }[] = [];
     const lines: {
@@ -122,7 +129,7 @@ async function main() {
     let cursor = 0;
     for (const [i, line] of DIALOGUE.entries()) {
       const dir = path.join(work, `l${i}`);
-      const r = await tts.synthesize({ text: line.text, voice: VOICES[line.speaker], rate: "+8%", outDir: dir });
+      const r = await tts.synthesize({ text: line.text, voice: VOICES[line.speaker], rate: "+8%", outDir: dir, stability: 0.5 });
       const first = r.words[0]!.startMs;
       const last = r.words[r.words.length - 1]!.endMs;
       const from = Math.max(0, first - LEAD_MS);
