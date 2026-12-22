@@ -710,6 +710,30 @@
         "@rooftop-pip"
       ],
       "prompt": "Edit this image: the character's eyes are gently closed, mid-blink, mouth closed. Keep the exact same camera, framing, pose, lighting, colours and background; change nothing else."
+    },
+    {
+      "id": "voice3-nora-gigi",
+      "stage": "voices3",
+      "kind": "tts",
+      "voice": "jBpfuIE2acCO8z3wKNLl",
+      "text": "Wait... why do people ghost, instead of just saying goodbye?",
+      "stability": 0.5
+    },
+    {
+      "id": "voice3-nora-mimi",
+      "stage": "voices3",
+      "kind": "tts",
+      "voice": "zrHiDhphv9ZnVXBqCLjz",
+      "text": "Wait... why do people ghost, instead of just saying goodbye?",
+      "stability": 0.5
+    },
+    {
+      "id": "voice3-nora-dorothy",
+      "stage": "voices3",
+      "kind": "tts",
+      "voice": "ThT5KcBeYPX3keUQqHPh",
+      "text": "Wait... why do people ghost, instead of just saying goodbye?",
+      "stability": 0.5
     }
   ]
 }
