@@ -5,6 +5,7 @@ import { BRAND, CAPTION_BOX, TYPE, VideoPropsSchema, type CaptionMeasure, type V
 import { DISPLAY_FONT, montserrat, NEON_FONT, neonFont } from "./fonts";
 import { Short } from "./Short";
 import { GALLERY_FRAMES, NeonGallery } from "./neon/Gallery";
+import { PrototypeCompositions } from "./proto/Prototypes";
 
 const defaultProps: VideoProps = {
   seed: "default",
@@ -34,6 +35,8 @@ export const Root: React.FC = () => (
       durationInFrames={GALLERY_FRAMES}
       defaultProps={{ seed: "gallery" }}
     />
+    {/* Conversation-format sample reels (quick 261222-ugl); owner review only, not rendered by the pipeline. */}
+    <PrototypeCompositions />
   </>
 );
 
