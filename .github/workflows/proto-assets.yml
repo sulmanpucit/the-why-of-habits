@@ -1,0 +1,50 @@
+name: Prototype assets (manual)
+# Prototype-only asset generation on fal.ai (quick 261222-vc1). Manual dispatch only.
+# Read-only checkout; never touches the state branch, never publishes.
+on:
+  workflow_dispatch:
+    inputs:
+      stage:
+        description: "Manifest stage to generate (e.g. chars, voices, scenes, audio)"
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: proto-assets
+  cancel-in-progress: false
+jobs:
+  generate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Install ffmpeg
+        if: inputs.stage == 'audio'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Mask secrets
+        env:
+          FAL_KEY: ${{ secrets.FAL_KEY }}
+        run: echo "::add-mask::$FAL_KEY"
+      - name: Generate
+        env:
+          FAL_KEY: ${{ secrets.FAL_KEY }}
+          STAGE: ${{ inputs.stage }}
+        run: |
+          if [ "$STAGE" = "audio" ]; then
+            CONVO_TTS=fal CONVO_OUT=proto-out pnpm tsx prototypes/conversation/make-audio.ts
+          else
+            pnpm tsx prototypes/cozy/gen-assets.ts "$STAGE" proto-out
+          fi
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: proto-${{ inputs.stage }}-${{ github.run_id }}
+          path: proto-out
+          if-no-files-found: warn
+          retention-days: 14

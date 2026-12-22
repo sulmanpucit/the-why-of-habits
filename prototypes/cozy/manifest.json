@@ -1,0 +1,113 @@
+{
+  "style": "Stylised 3D low-poly toy render: faceted polygon surfaces on soft rounded forms, matte clay-like materials, warm cinematic lighting, shallow depth of field with soft bokeh, cozy calm mood. Original characters. No text, no letters, no logos, no watermark, no UI.",
+  "nora": "Nora, a young woman in her twenties with a short wavy auburn bob, light freckles, big warm brown eyes, small gold hoop earrings, wearing a chunky sage-green knitted sweater and dark jeans",
+  "pip": "Pip, a small round puffball creature about the size of a cat, periwinkle-blue faceted feathers like a baby owlet, big round amber eyes, two tiny tufted ears, stubby little wings it uses like hands, short orange feet",
+  "jobs": [
+    {
+      "id": "nora-cand1",
+      "stage": "chars",
+      "kind": "t2i",
+      "aspect": "3:4",
+      "prompt": "Character design portrait of Nora, a young woman in her twenties with a short wavy auburn bob, light freckles, big warm brown eyes, small gold hoop earrings, wearing a chunky sage-green knitted sweater and dark jeans. Three-quarter view, waist up, gentle curious expression, mouth closed, plain soft warm-grey studio background."
+    },
+    {
+      "id": "pip-cand1",
+      "stage": "chars",
+      "kind": "t2i",
+      "aspect": "3:4",
+      "prompt": "Character design portrait of Pip, a small round puffball creature about the size of a cat, periwinkle-blue faceted feathers like a baby owlet, big round amber eyes, two tiny tufted ears, stubby little wings it uses like hands, short orange feet. Three-quarter view, full body, friendly calm expression, beak-less tiny mouth closed, plain soft warm-grey studio background."
+    },
+    {
+      "id": "nora-cand2",
+      "stage": "chars",
+      "kind": "t2i",
+      "aspect": "3:4",
+      "prompt": "Character design portrait of Nora, a young woman in her twenties with a short wavy auburn bob, light freckles, big warm brown eyes, small gold hoop earrings, wearing a chunky sage-green knitted sweater and dark jeans. Three-quarter view, waist up, gentle curious expression, mouth closed, plain soft warm-grey studio background."
+    },
+    {
+      "id": "pip-cand2",
+      "stage": "chars",
+      "kind": "t2i",
+      "aspect": "3:4",
+      "prompt": "Character design portrait of Pip, a small round puffball creature about the size of a cat, periwinkle-blue faceted feathers like a baby owlet, big round amber eyes, two tiny tufted ears, stubby little wings it uses like hands, short orange feet. Three-quarter view, full body, friendly calm expression, beak-less tiny mouth closed, plain soft warm-grey studio background."
+    },
+    {
+      "id": "nora-cand3",
+      "stage": "chars",
+      "kind": "t2i",
+      "aspect": "3:4",
+      "prompt": "Character design portrait of Nora, a young woman in her twenties with a short wavy auburn bob, light freckles, big warm brown eyes, small gold hoop earrings, wearing a chunky sage-green knitted sweater and dark jeans. Three-quarter view, waist up, gentle curious expression, mouth closed, plain soft warm-grey studio background."
+    },
+    {
+      "id": "pip-cand3",
+      "stage": "chars",
+      "kind": "t2i",
+      "aspect": "3:4",
+      "prompt": "Character design portrait of Pip, a small round puffball creature about the size of a cat, periwinkle-blue faceted feathers like a baby owlet, big round amber eyes, two tiny tufted ears, stubby little wings it uses like hands, short orange feet. Three-quarter view, full body, friendly calm expression, beak-less tiny mouth closed, plain soft warm-grey studio background."
+    },
+    {
+      "id": "voice-nora-matilda",
+      "stage": "voices",
+      "kind": "tts",
+      "voice": "Matilda",
+      "text": "Wait... why do people ghost, instead of just saying goodbye?",
+      "stability": 0.5
+    },
+    {
+      "id": "voice-nora-lily",
+      "stage": "voices",
+      "kind": "tts",
+      "voice": "Lily",
+      "text": "Wait... why do people ghost, instead of just saying goodbye?",
+      "stability": 0.5
+    },
+    {
+      "id": "voice-nora-alice",
+      "stage": "voices",
+      "kind": "tts",
+      "voice": "Alice",
+      "text": "Wait... why do people ghost, instead of just saying goodbye?",
+      "stability": 0.5
+    },
+    {
+      "id": "voice-nora-sarah",
+      "stage": "voices",
+      "kind": "tts",
+      "voice": "Sarah",
+      "text": "Wait... why do people ghost, instead of just saying goodbye?",
+      "stability": 0.5
+    },
+    {
+      "id": "voice-pip-george",
+      "stage": "voices",
+      "kind": "tts",
+      "voice": "George",
+      "text": "Psychologists think a quiet exit can feel easier than talking. Let me explain.",
+      "stability": 0.5
+    },
+    {
+      "id": "voice-pip-brian",
+      "stage": "voices",
+      "kind": "tts",
+      "voice": "Brian",
+      "text": "Psychologists think a quiet exit can feel easier than talking. Let me explain.",
+      "stability": 0.5
+    },
+    {
+      "id": "voice-pip-daniel",
+      "stage": "voices",
+      "kind": "tts",
+      "voice": "Daniel",
+      "text": "Psychologists think a quiet exit can feel easier than talking. Let me explain.",
+      "stability": 0.5
+    },
+    {
+      "id": "voice-pip-will",
+      "stage": "voices",
+      "kind": "tts",
+      "voice": "Will",
+      "text": "Psychologists think a quiet exit can feel easier than talking. Let me explain.",
+      "stability": 0.5
+    }
+  ]
+}
