@@ -438,6 +438,54 @@
         "@park-pip"
       ],
       "prompt": "Edit this image: the character's eyes are gently closed, mid-blink, mouth closed. Keep the exact same camera, framing, pose, lighting, colours and background; change nothing else."
+    },
+    {
+      "id": "voice2-nora-jessica",
+      "stage": "voices2",
+      "kind": "tts",
+      "voice": "Jessica",
+      "text": "Wait... why do people ghost, instead of just saying goodbye?",
+      "stability": 0.5
+    },
+    {
+      "id": "voice2-nora-laura",
+      "stage": "voices2",
+      "kind": "tts",
+      "voice": "Laura",
+      "text": "Wait... why do people ghost, instead of just saying goodbye?",
+      "stability": 0.5
+    },
+    {
+      "id": "voice2-nora-gigi",
+      "stage": "voices2",
+      "kind": "tts",
+      "voice": "Gigi",
+      "text": "Wait... why do people ghost, instead of just saying goodbye?",
+      "stability": 0.5
+    },
+    {
+      "id": "voice2-nora-mimi",
+      "stage": "voices2",
+      "kind": "tts",
+      "voice": "Mimi",
+      "text": "Wait... why do people ghost, instead of just saying goodbye?",
+      "stability": 0.5
+    },
+    {
+      "id": "voice2-nora-dorothy",
+      "stage": "voices2",
+      "kind": "tts",
+      "voice": "Dorothy",
+      "text": "Wait... why do people ghost, instead of just saying goodbye?",
+      "stability": 0.5
+    },
+    {
+      "id": "voice2-nora-aria",
+      "stage": "voices2",
+      "kind": "tts",
+      "voice": "Aria",
+      "text": "Wait... why do people ghost, instead of just saying goodbye?",
+      "stability": 0.5
     }
   ]
 }
