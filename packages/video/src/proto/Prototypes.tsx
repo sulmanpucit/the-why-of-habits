@@ -10,6 +10,7 @@ import { calcPodcast, podcastDefaults, PodcastReel } from "./PodcastReel";
 import { calcCozy, cozyDefaults, CozyReel } from "./cozy/CozyReel";
 import { SkitPreview } from "./skit/SkitScene";
 import { PuppetReel, calcPuppet, puppetDefaults } from "./puppet/PuppetReel";
+import { ToyStill } from "./toy/ToyStage";
 
 export const PrototypeCompositions: React.FC = () => (
   <Folder name="Prototypes">
@@ -72,5 +73,6 @@ export const PrototypeCompositions: React.FC = () => (
       defaultProps={puppetDefaults}
       calculateMetadata={calcPuppet}
     />
+    <Composition id="ProtoToyStill" component={ToyStill} width={1080} height={1920} fps={30} durationInFrames={1} defaultProps={{ shot: "wide" as const }} />
   </Folder>
 );
