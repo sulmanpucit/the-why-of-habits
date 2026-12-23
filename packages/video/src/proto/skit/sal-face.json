@@ -1,0 +1,171 @@
+{
+  "source": "owner avatar ~/Downloads/Image.png (1024x1024, front view, neutral soft smile)",
+  "mapping": {
+    "note": "svg = (photo - origin) * scale; head-centred frame used by the skit characters",
+    "origin": [
+      512,
+      480
+    ],
+    "scale": 0.6
+  },
+  "proportions": {
+    "faceWidthAtCheekbones_px": 320,
+    "hairlineToChin_px": 442,
+    "heightToWidth": 1.38,
+    "browLine": 0.31,
+    "eyeLine": 0.39,
+    "noseTip": 0.6,
+    "mouthLine": 0.755,
+    "note": "fractions measured down from the hairline; eyes sit high and close under heavy brows; long nose; mouth fairly low; narrow rounded chin"
+  },
+  "landmarks_svg": {
+    "hair": {
+      "top": -233,
+      "left": -120,
+      "right": 126,
+      "sideBottom": -24,
+      "hairlineCentre": -132,
+      "hairlineCorners": [
+        [
+          -86,
+          -106
+        ],
+        [
+          86,
+          -106
+        ]
+      ]
+    },
+    "face": {
+      "cheekbone": [
+        [
+          -96,
+          -18
+        ],
+        [
+          96,
+          -18
+        ]
+      ],
+      "jaw": [
+        [
+          -80,
+          72
+        ],
+        [
+          82,
+          72
+        ]
+      ],
+      "chinBottom": 133,
+      "chinHalfWidth": 36
+    },
+    "ears": {
+      "x": [
+        -121,
+        -94
+      ],
+      "y": [
+        -42,
+        42
+      ]
+    },
+    "brows": {
+      "left": {
+        "x": [
+          -77,
+          -13
+        ],
+        "y": [
+          -60,
+          -41
+        ]
+      },
+      "right": {
+        "x": [
+          17,
+          78
+        ],
+        "y": [
+          -57,
+          -38
+        ]
+      },
+      "thickness": 17
+    },
+    "eyes": {
+      "left": [
+        -46,
+        -29
+      ],
+      "right": [
+        46,
+        -28
+      ],
+      "halfWidth": 19,
+      "openHeight": 16
+    },
+    "nose": {
+      "bridgeTop": -24,
+      "tip": [
+        -1,
+        18
+      ],
+      "tipRadius": 22,
+      "alae": [
+        -30,
+        29
+      ],
+      "base": 32
+    },
+    "mouth": {
+      "y": 67,
+      "halfWidth": 40,
+      "upperLipTop": 59,
+      "lowerLipBottom": 79
+    },
+    "neck": {
+      "x": [
+        -62,
+        62
+      ],
+      "top": 100,
+      "collar": 168
+    },
+    "shoulders": {
+      "halfWidth": 278,
+      "y": 312
+    }
+  },
+  "palette": {
+    "skin": "#EDB596",
+    "skinLight": "#F9CDB0",
+    "skinShade": "#CA8B6F",
+    "skinDeep": "#A8694F",
+    "underEye": "#B57A60",
+    "hair": "#4A3427",
+    "hairDark": "#2C1D15",
+    "hairLight": "#7A5A46",
+    "brow": "#1A120D",
+    "iris": "#3A2418",
+    "irisLight": "#6E4630",
+    "stubble": "#5A3A2A",
+    "lipLine": "#4A1E1A",
+    "lowerLip": "#C9837F",
+    "upperLip": "#A9605A",
+    "tee": "#2FB2A6",
+    "teeShade": "#1F8E85",
+    "teeLight": "#53CFC2"
+  },
+  "traits": [
+    "hair: one soft rounded mass, wider than the face, swept up and back; fine wispy tips only at the outer edge (no big triangle spikes); smooth rounded-rectangle hairline; sides come down to the top of the ears",
+    "brows: very thick, near-black, almost flat bars with soft ends, outer tail dips slightly; sit low, close to the eyes",
+    "eyes: almond, narrow; large dark-brown iris fills most of the opening, upper lid covers its top; heavy dark upper lash line, visible lid crease, soft dark circles below",
+    "nose: long straight bridge with a highlight, big rounded bulb tip, wide nostril wings",
+    "mouth: closed, wide; thin upper lip read as a dark line, fuller rosy lower lip, faint smile at the corners",
+    "stubble: short even shadow on upper lip, chin and jaw; darker patch under the lower lip",
+    "face: long oval tapering to a narrow rounded chin; ears stick out a little, top at brow level, bottom at nose base",
+    "clothes: teal crew-neck tee, wide shoulders, darker teal collar band"
+  ],
+  "mouthDecision": "talking mouth stays a line most of the time (like the reference reel) and opens into a soft dark shape on louder syllables; lower lip keeps its rosy fill"
+}
