@@ -5,6 +5,7 @@
  *   t2i  -> fal-ai/nano-banana        (text to image)
  *   edit -> fal-ai/nano-banana/edit   (image + reference images -> image)
  *   tts  -> fal-ai/elevenlabs/tts/eleven-v3 (voice audition clips)
+ *   rmbg -> fal-ai/birefnet           (background removal, transparent PNG)
  *
  * Run:  FAL_KEY=... pnpm tsx prototypes/cozy/gen-assets.ts <stage> [outDir]
  * Refs: "refs/x.png" resolves to prototypes/cozy/refs/x.png; "@id" resolves to an output of an
@@ -19,13 +20,15 @@ import { fileURLToPath } from "node:url";
 interface Job {
   id: string;
   stage: string;
-  kind: "t2i" | "edit" | "tts";
+  kind: "t2i" | "edit" | "tts" | "rmbg";
   prompt?: string;
   refs?: string[];
   aspect?: string;
   voice?: string;
   text?: string;
   stability?: number;
+  /** overrides the manifest-wide style line */
+  style?: string;
 }
 interface Manifest {
   style: string;
@@ -37,6 +40,7 @@ const MODELS = {
   t2i: "fal-ai/nano-banana",
   edit: "fal-ai/nano-banana/edit",
   tts: "fal-ai/elevenlabs/tts/eleven-v3",
+  rmbg: "fal-ai/birefnet",
 } as const;
 
 async function fal(model: string, body: unknown): Promise<any> {
@@ -91,8 +95,13 @@ async function main() {
       if (job.kind === "tts") {
         const r = await fal(MODELS.tts, { text: job.text, voice: job.voice, stability: job.stability ?? 0.5 });
         await download(r.audio.url, file);
+      } else if (job.kind === "rmbg") {
+        const r = await fal(MODELS.rmbg, { image_url: await dataUri(resolveRef(job.refs![0]!, outDir)), output_format: "png" });
+        const url = r.image?.url ?? r.images?.[0]?.url;
+        if (!url) throw new Error("no image in response");
+        await download(url, file);
       } else {
-        const prompt = `${job.prompt}\n\nStyle: ${manifest.style}`;
+        const prompt = `${job.prompt}\n\nStyle: ${job.style ?? manifest.style}`;
         const body: Record<string, unknown> = {
           prompt,
           num_images: 1,

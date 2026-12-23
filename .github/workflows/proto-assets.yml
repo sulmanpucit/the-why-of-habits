@@ -43,6 +43,17 @@ jobs:
         env:
           FAL_KEY: ${{ secrets.FAL_KEY }}
         run: echo "::add-mask::$FAL_KEY"
+      - name: Decrypt private references
+        env:
+          PROTO_REF_KEY: ${{ secrets.PROTO_REF_KEY }}
+        run: |
+          for f in prototypes/cozy/refs/*.enc; do
+            [ -e "$f" ] || continue
+            [ -n "$PROTO_REF_KEY" ] || { echo "PROTO_REF_KEY not set, skipping $f"; continue; }
+            printf '%s' "$PROTO_REF_KEY" > "$RUNNER_TEMP/refkey"
+            openssl enc -d -aes-256-cbc -pbkdf2 -in "$f" -out "${f%.enc}" -pass file:"$RUNNER_TEMP/refkey"
+            rm -f "$RUNNER_TEMP/refkey"
+          done
       - name: Generate
         env:
           FAL_KEY: ${{ secrets.FAL_KEY }}

@@ -734,6 +734,40 @@
       "voice": "ThT5KcBeYPX3keUQqHPh",
       "text": "Wait... why do people ghost, instead of just saying goodbye?",
       "stability": 0.5
+    },
+    {
+      "id": "sal-base1",
+      "stage": "sal-base",
+      "kind": "edit",
+      "aspect": "3:4",
+      "refs": [
+        "refs/owner.jpg"
+      ],
+      "style": "Stylised 3D animated-film character render: soft rounded forms, smooth matte skin with subtle subsurface warmth, slightly simplified features, gentle soft key light from the front-left, soft shadows, calm friendly mood. No text, no letters, no logos, no watermark, no UI.",
+      "prompt": "Turn the man in this photo into a stylised 3D animated character while keeping his exact likeness: the same tall swept-up brown hair with short sides, the same very thick straight dark eyebrows sitting low over the eyes, the same narrow almond brown eyes, long nose with a rounded tip, light even stubble and short moustache, narrow rounded chin, slightly protruding ears, warm light-tan skin, teal crew-neck t-shirt. Strictly front view, perfectly symmetrical pose, facing the camera, head straight and level, looking straight at the viewer. Framing: head and upper body down to mid-chest, both shoulders fully visible, the head centred in the upper half of the image, generous empty space above the hair. Neutral relaxed friendly expression, lips closed in a soft relaxed line. Plain flat uniform light-grey background (#D8D8D8), no props, no shadows on the background."
+    },
+    {
+      "id": "sal-base2",
+      "stage": "sal-base",
+      "kind": "edit",
+      "aspect": "3:4",
+      "refs": [
+        "refs/owner.jpg"
+      ],
+      "style": "Stylised 3D animated-film character render: soft rounded forms, smooth matte skin with subtle subsurface warmth, slightly simplified features, gentle soft key light from the front-left, soft shadows, calm friendly mood. No text, no letters, no logos, no watermark, no UI.",
+      "prompt": "Turn the man in this photo into a stylised 3D animated character while keeping his exact likeness: the same tall swept-up brown hair with short sides, the same very thick straight dark eyebrows sitting low over the eyes, the same narrow almond brown eyes, long nose with a rounded tip, light even stubble and short moustache, narrow rounded chin, slightly protruding ears, warm light-tan skin, teal crew-neck t-shirt. Strictly front view, perfectly symmetrical pose, facing the camera, head straight and level, looking straight at the viewer. Framing: head and upper body down to mid-chest, both shoulders fully visible, the head centred in the upper half of the image, generous empty space above the hair. Neutral relaxed friendly expression, lips closed in a soft relaxed line. Plain flat uniform light-grey background (#D8D8D8), no props, no shadows on the background."
+    },
+    {
+      "id": "sal-base3",
+      "stage": "sal-base",
+      "kind": "edit",
+      "aspect": "3:4",
+      "refs": [
+        "refs/owner.jpg"
+      ],
+      "style": "Stylised 3D animated-film character render: soft rounded forms, smooth matte skin with subtle subsurface warmth, slightly simplified features, gentle soft key light from the front-left, soft shadows, calm friendly mood. No text, no letters, no logos, no watermark, no UI.",
+      "prompt": "Turn the man in this photo into a stylised 3D animated character while keeping his exact likeness: the same tall swept-up brown hair with short sides, the same very thick straight dark eyebrows sitting low over the eyes, the same narrow almond brown eyes, long nose with a rounded tip, light even stubble and short moustache, narrow rounded chin, slightly protruding ears, warm light-tan skin, teal crew-neck t-shirt. Strictly front view, perfectly symmetrical pose, facing the camera, head straight and level, looking straight at the viewer. Framing: head and upper body down to mid-chest, both shoulders fully visible, the head centred in the upper half of the image, generous empty space above the hair. Neutral relaxed friendly expression, lips closed in a soft relaxed line. Plain flat uniform light-grey background (#D8D8D8), no props, no shadows on the background."
     }
-  ]
+  ],
+  "salStyle": "Stylised 3D animated-film character render: soft rounded forms, smooth matte skin with subtle subsurface warmth, slightly simplified features, gentle soft key light from the front-left, soft shadows, calm friendly mood. No text, no letters, no logos, no watermark, no UI."
 }
