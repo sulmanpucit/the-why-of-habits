@@ -1902,11 +1902,20 @@
           "doi": "10.1007/s00779-011-0412-2",
           "url": "https://doi.org/10.1007/s00779-011-0412-2",
           "verified": true
+        },
+        {
+          "authors": "Dwyer, Ryan J.; Kushlev, Kostadin; Dunn, Elizabeth W.",
+          "year": 2018,
+          "title": "Smartphone use undermines enjoyment of face-to-face social interactions",
+          "venue": "Journal of Experimental Social Psychology",
+          "doi": "10.1016/j.jesp.2017.10.007",
+          "url": "https://doi.org/10.1016/j.jesp.2017.10.007",
+          "verified": true
         }
       ],
       "evidence": "robust",
       "visualIdea": "Clay hand on puppet strings reaches for a phone; the screen shows 'nothing new', it's put down and picked up again.",
-      "notes": "Never say 'addiction'.",
+      "notes": "Never say 'addiction'. Extra fact (owner 2026-12-23): people enjoyed a meal with friends less when phones were out (Dwyer 2018).",
       "status": "queued"
     },
     {
@@ -2447,6 +2456,223 @@
       "evidence": "mixed",
       "visualIdea": "A row of clay figures yawning in a domino wave; the last figure is 'you'.",
       "notes": "Myth-check archetype. Contagion is robust; the empathy link is not established. No 'psychopaths don't catch yawns' meme.",
+      "status": "queued"
+    },
+    {
+      "slug": "putting-things-off",
+      "order": 82,
+      "series": "Everyday Autopilot",
+      "title": "Why do we put things off?",
+      "hook": "I opened the task. Then I cleaned my whole desk.",
+      "concept": "Procrastination as short-term mood repair",
+      "conceptKey": "procrastination-mood-repair",
+      "family": null,
+      "mythCheck": false,
+      "sources": [
+        {
+          "authors": "Sirois, Fuschia; Pychyl, Timothy",
+          "year": 2013,
+          "title": "Procrastination and the Priority of Short-Term Mood Regulation: Consequences for Future Self",
+          "venue": "Social and Personality Psychology Compass",
+          "doi": "10.1111/spc3.12011",
+          "url": "https://doi.org/10.1111/spc3.12011",
+          "verified": true
+        },
+        {
+          "authors": "Steel, Piers",
+          "year": 2007,
+          "title": "The nature of procrastination: A meta-analytic and theoretical review of quintessential self-regulatory failure.",
+          "venue": "Psychological Bulletin",
+          "doi": "10.1037/0033-2909.133.1.65",
+          "url": "https://doi.org/10.1037/0033-2909.133.1.65",
+          "verified": true
+        }
+      ],
+      "evidence": "robust",
+      "visualIdea": "Salman cleans a whole desk while one file sits unopened.",
+      "notes": "BAD habit (owner label 2026-12-23): explain why we do it without shaming anyone; never suggest doing it, even as a joke. The owl may give one tiny free step away from it that passes the literal test. We delay to feel better right now and pay for it later (mood repair). Never call it laziness, and no diagnosis or ADHD angle. Owl step example: 'Just open the file.'",
+      "status": "queued"
+    },
+    {
+      "slug": "doom-scrolling-bad-news",
+      "order": 83,
+      "series": "Brain Glitches",
+      "title": "Why do we doom-scroll bad news?",
+      "hook": "I wanted one headline. I read forty.",
+      "concept": "Negativity bias in news consumption",
+      "conceptKey": "negativity-news-consumption",
+      "family": null,
+      "mythCheck": false,
+      "sources": [
+        {
+          "authors": "Robertson, Claire E.; Pröllochs, Nicolas; Schwarzenegger, Kaoru; Pärnamets, Philip; Van Bavel, Jay J.; Feuerriegel, Stefan",
+          "year": 2023,
+          "title": "Negativity drives online news consumption",
+          "venue": "Nature Human Behaviour",
+          "doi": "10.1038/s41562-023-01538-4",
+          "url": "https://doi.org/10.1038/s41562-023-01538-4",
+          "verified": true
+        }
+      ],
+      "evidence": "robust",
+      "visualIdea": "Phone glow, headline after headline.",
+      "notes": "BAD habit (owner label 2026-12-23): explain why we do it without shaming anyone; never suggest doing it, even as a joke. The owl may give one tiny free step away from it that passes the literal test. Negative words in headlines get more clicks. No sleep, anxiety or mental-health claims; no bedtime advice. Owl step example: 'Stop at the next bad headline.'",
+      "status": "queued"
+    },
+    {
+      "slug": "trying-to-multitask",
+      "order": 84,
+      "series": "Brain Glitches",
+      "title": "Why do we try to multitask?",
+      "hook": "I answered emails during a meeting. I remember neither.",
+      "concept": "Task-switching costs",
+      "conceptKey": "task-switching-costs",
+      "family": null,
+      "mythCheck": false,
+      "sources": [
+        {
+          "authors": "Rubinstein, Joshua S.; Meyer, David E.; Evans, Jeffrey E.",
+          "year": 2001,
+          "title": "Executive control of cognitive processes in task switching.",
+          "venue": "Journal of Experimental Psychology: Human Perception and Performance",
+          "doi": "10.1037/0096-1523.27.4.763",
+          "url": "https://doi.org/10.1037/0096-1523.27.4.763",
+          "verified": true
+        }
+      ],
+      "evidence": "robust",
+      "visualIdea": "Too many tabs.",
+      "notes": "BAD habit (owner label 2026-12-23): explain why we do it without shaming anyone; never suggest doing it, even as a joke. The owl may give one tiny free step away from it that passes the literal test. Every switch between tasks costs time, so doing two things at once is really switching fast. No specific percentage claims. Owl step example: 'One tab for ten minutes.'",
+      "status": "queued"
+    },
+    {
+      "slug": "saying-yes-to-too-much",
+      "order": 85,
+      "series": "Everyday Autopilot",
+      "title": "Why do we overcommit?",
+      "hook": "Next month looked empty. So I said yes to everything.",
+      "concept": "Future time slack (we expect more free time later)",
+      "conceptKey": "future-time-slack",
+      "family": null,
+      "mythCheck": false,
+      "sources": [
+        {
+          "authors": "Zauberman, Gal; Lynch, John G., Jr.",
+          "year": 2005,
+          "title": "Resource Slack and Propensity to Discount Delayed Investments of Time Versus Money.",
+          "venue": "Journal of Experimental Psychology: General",
+          "doi": "10.1037/0096-3445.134.1.23",
+          "url": "https://doi.org/10.1037/0096-3445.134.1.23",
+          "verified": true
+        }
+      ],
+      "evidence": "mixed",
+      "visualIdea": "An empty calendar page fills up.",
+      "notes": "BAD habit (owner label 2026-12-23): explain why we do it without shaming anyone; never suggest doing it, even as a joke. The owl may give one tiny free step away from it that passes the literal test. We expect to have more free time later than we have now, so future yeses feel cheap. Sibling of 74 (planning fallacy): space them apart. No money angle. Owl step example: 'Would you say yes for tomorrow?'",
+      "status": "queued"
+    },
+    {
+      "slug": "assuming-theyre-a-jerk",
+      "order": 86,
+      "series": "Me vs. Everyone",
+      "title": "Why assume they're a jerk?",
+      "hook": "Someone cut me off. I decided they were a terrible person.",
+      "concept": "Correspondence bias (fundamental attribution error)",
+      "conceptKey": "correspondence-bias",
+      "family": null,
+      "mythCheck": false,
+      "sources": [
+        {
+          "authors": "Gilbert, Daniel T.; Malone, Patrick S.",
+          "year": 1995,
+          "title": "The correspondence bias.",
+          "venue": "Psychological Bulletin",
+          "doi": "10.1037/0033-2909.117.1.21",
+          "url": "https://doi.org/10.1037/0033-2909.117.1.21",
+          "verified": true
+        }
+      ],
+      "evidence": "robust",
+      "visualIdea": "A rude moment, then the hidden reason.",
+      "notes": "BAD habit (owner label 2026-12-23): explain why we do it without shaming anyone; never suggest doing it, even as a joke. The owl may give one tiny free step away from it that passes the literal test. We blame someone's character and overlook their situation. Keep the example everyday (not road rage, no driving advice). Owl step example: 'Think of one other reason.'",
+      "status": "queued"
+    },
+    {
+      "slug": "rereading-instead-of-recall",
+      "order": 87,
+      "series": "Everyday Autopilot",
+      "title": "Why do we just reread notes?",
+      "hook": "I read my notes three times. I remembered nothing.",
+      "concept": "Testing effect (retrieval practice beats rereading)",
+      "conceptKey": "testing-effect",
+      "family": null,
+      "mythCheck": false,
+      "sources": [
+        {
+          "authors": "Roediger, Henry L.; Karpicke, Jeffrey D.",
+          "year": 2006,
+          "title": "Test-Enhanced Learning",
+          "venue": "Psychological Science",
+          "doi": "10.1111/j.1467-9280.2006.01693.x",
+          "url": "https://doi.org/10.1111/j.1467-9280.2006.01693.x",
+          "verified": true
+        }
+      ],
+      "evidence": "robust",
+      "visualIdea": "Highlighter everywhere.",
+      "notes": "BAD habit (owner label 2026-12-23): explain why we do it without shaming anyone; never suggest doing it, even as a joke. The owl may give one tiny free step away from it that passes the literal test. Testing yourself beats rereading for remembering later; rereading feels easier, so we pick it. Owl step example: 'Close the book. Say what you remember.'",
+      "status": "queued"
+    },
+    {
+      "slug": "humblebragging",
+      "order": 88,
+      "series": "Me vs. Everyone",
+      "title": "Why do we humblebrag?",
+      "hook": "I said I'm so tired from my award ceremony.",
+      "concept": "Humblebragging as ineffective self-presentation",
+      "conceptKey": "humblebragging",
+      "family": "self-presentation",
+      "mythCheck": false,
+      "sources": [
+        {
+          "authors": "Sezer, Ovul; Gino, Francesca; Norton, Michael I.",
+          "year": 2018,
+          "title": "Humblebragging: A distinct—and ineffective—self-presentation strategy.",
+          "venue": "Journal of Personality and Social Psychology",
+          "doi": "10.1037/pspi0000108",
+          "url": "https://doi.org/10.1037/pspi0000108",
+          "verified": true
+        }
+      ],
+      "evidence": "mixed",
+      "visualIdea": "A brag wrapped in a complaint.",
+      "notes": "BAD habit (owner label 2026-12-23): explain why we do it without shaming anyone; never suggest doing it, even as a joke. The owl may give one tiny free step away from it that passes the literal test. Humblebraggers are liked less than people who plainly brag or plainly complain. Never teach how to humblebrag better. Self-presentation family with 5. Owl step example: 'Good news? Just say it.'",
+      "status": "queued"
+    },
+    {
+      "slug": "illusion-of-explanatory-depth",
+      "order": 89,
+      "series": "Brain Glitches",
+      "title": "Why can't we explain zippers?",
+      "hook": "I know how a zipper works. I just can't explain it.",
+      "concept": "Illusion of explanatory depth",
+      "conceptKey": "illusion-of-explanatory-depth",
+      "family": null,
+      "mythCheck": false,
+      "sources": [
+        {
+          "authors": "Rozenblit, Leonid; Keil, Frank",
+          "year": 2002,
+          "title": "The misunderstood limits of folk science: an illusion of explanatory depth",
+          "venue": "Cognitive Science",
+          "doi": "10.1207/s15516709cog2605_1",
+          "url": "https://doi.org/10.1207/s15516709cog2605_1",
+          "verified": true
+        }
+      ],
+      "evidence": "mixed",
+      "visualIdea": "A zipper, up close.",
+      "notes": "BAD habit (owner label 2026-12-23): explain why we do it without shaming anyone; never suggest doing it, even as a joke. The owl may give one tiny free step away from it that passes the literal test. We think we understand everyday things far better than we do, until we try to explain them step by step. Owl step example: 'Try explaining it out loud.'",
       "status": "queued"
     }
   ]

@@ -28,7 +28,7 @@ beforeEach(() => {
 describe("FileStateStore", () => {
   it("round-trips topics", async () => {
     const t = await store.loadTopics();
-    expect(t).toHaveLength(81);
+    expect(t).toHaveLength(89);
     await store.saveTopics(t);
     expect(await store.loadTopics()).toEqual(t);
   });

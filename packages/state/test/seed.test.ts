@@ -15,11 +15,11 @@ const TOP10 = [
 const MYTH = ["crowds-and-helping", "opposites-attract-myth", "couples-look-alike", "dunbar-150-friends", "contagious-yawning"];
 
 describe("seeded backlog", () => {
-  it("has 81 topics with unique slugs, conceptKeys and orders 1..81", () => {
-    expect(topics).toHaveLength(81);
-    expect(new Set(topics.map((t) => t.slug)).size).toBe(81);
-    expect(new Set(topics.map((t) => t.conceptKey)).size).toBe(81);
-    expect(topics.map((t) => t.order).sort((a, b) => a - b)).toEqual(Array.from({ length: 81 }, (_, i) => i + 1));
+  it("has 89 topics (81 seeded + 8 owner-approved BAD habits) with unique slugs, conceptKeys and orders 1..89", () => {
+    expect(topics).toHaveLength(89);
+    expect(new Set(topics.map((t) => t.slug)).size).toBe(89);
+    expect(new Set(topics.map((t) => t.conceptKey)).size).toBe(89);
+    expect(topics.map((t) => t.order).sort((a, b) => a - b)).toEqual(Array.from({ length: 89 }, (_, i) => i + 1));
   });
   it("orders the top 10 launch slugs first", () => {
     const first = topics.filter((t) => t.order <= 10).sort((a, b) => a.order - b.order).map((t) => t.slug);
@@ -30,7 +30,7 @@ describe("seeded backlog", () => {
     for (const t of topics) c[t.series] = (c[t.series] ?? 0) + 1;
     expect(c).toEqual({
       "Pets & Us": 9, "Asking & Giving": 11, "Friends, Texts & Ghosts": 13, "Alone, Not Lonely": 8,
-      "Behind the Smile": 10, "Me vs. Everyone": 10, "Everyday Autopilot": 10, "Brain Glitches": 10,
+      "Behind the Smile": 10, "Me vs. Everyone": 12, "Everyday Autopilot": 13, "Brain Glitches": 13,
     });
   });
   it("has verified DOI sources", () => {
