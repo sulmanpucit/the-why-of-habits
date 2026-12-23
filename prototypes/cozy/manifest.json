@@ -767,6 +767,113 @@
       ],
       "style": "Stylised 3D animated-film character render: soft rounded forms, smooth matte skin with subtle subsurface warmth, slightly simplified features, gentle soft key light from the front-left, soft shadows, calm friendly mood. No text, no letters, no logos, no watermark, no UI.",
       "prompt": "Turn the man in this photo into a stylised 3D animated character while keeping his exact likeness: the same tall swept-up brown hair with short sides, the same very thick straight dark eyebrows sitting low over the eyes, the same narrow almond brown eyes, long nose with a rounded tip, light even stubble and short moustache, narrow rounded chin, slightly protruding ears, warm light-tan skin, teal crew-neck t-shirt. Strictly front view, perfectly symmetrical pose, facing the camera, head straight and level, looking straight at the viewer. Framing: head and upper body down to mid-chest, both shoulders fully visible, the head centred in the upper half of the image, generous empty space above the hair. Neutral relaxed friendly expression, lips closed in a soft relaxed line. Plain flat uniform light-grey background (#D8D8D8), no props, no shadows on the background."
+    },
+    {
+      "id": "sal-cut",
+      "stage": "sal-vars",
+      "kind": "rmbg",
+      "refs": [
+        "refs/sal-base.png"
+      ]
+    },
+    {
+      "id": "sal-eyes-closed",
+      "stage": "sal-vars",
+      "kind": "edit",
+      "aspect": "3:4",
+      "refs": [
+        "refs/sal-base.png"
+      ],
+      "style": "Stylised 3D animated-film character render: soft rounded forms, smooth matte skin with subtle subsurface warmth, slightly simplified features, gentle soft key light from the front-left, soft shadows, calm friendly mood. No text, no letters, no logos, no watermark, no UI.",
+      "prompt": "Edit this image. Keep everything else exactly identical: same framing and crop, same head size and position, same pose, same lighting, same plain grey background, same hair, skin, stubble and t-shirt, same art style. Change ONLY this: his eyes are gently closed as in a natural blink, eyelids relaxed, eyebrows unchanged, mouth unchanged."
+    },
+    {
+      "id": "sal-mouth-slight",
+      "stage": "sal-vars",
+      "kind": "edit",
+      "aspect": "3:4",
+      "refs": [
+        "refs/sal-base.png"
+      ],
+      "style": "Stylised 3D animated-film character render: soft rounded forms, smooth matte skin with subtle subsurface warmth, slightly simplified features, gentle soft key light from the front-left, soft shadows, calm friendly mood. No text, no letters, no logos, no watermark, no UI.",
+      "prompt": "Edit this image. Keep everything else exactly identical: same framing and crop, same head size and position, same pose, same lighting, same plain grey background, same hair, skin, stubble and t-shirt, same art style. Change ONLY this: his lips are slightly parted as if starting to speak, a thin dark gap between the lips, no teeth showing. Eyes unchanged."
+    },
+    {
+      "id": "sal-mouth-open",
+      "stage": "sal-vars",
+      "kind": "edit",
+      "aspect": "3:4",
+      "refs": [
+        "refs/sal-base.png"
+      ],
+      "style": "Stylised 3D animated-film character render: soft rounded forms, smooth matte skin with subtle subsurface warmth, slightly simplified features, gentle soft key light from the front-left, soft shadows, calm friendly mood. No text, no letters, no logos, no watermark, no UI.",
+      "prompt": "Edit this image. Keep everything else exactly identical: same framing and crop, same head size and position, same pose, same lighting, same plain grey background, same hair, skin, stubble and t-shirt, same art style. Change ONLY this: his mouth is open mid-word while talking, jaw lowered a little, upper teeth slightly visible. Eyes unchanged."
+    },
+    {
+      "id": "sal-mouth-wide",
+      "stage": "sal-vars",
+      "kind": "edit",
+      "aspect": "3:4",
+      "refs": [
+        "refs/sal-base.png"
+      ],
+      "style": "Stylised 3D animated-film character render: soft rounded forms, smooth matte skin with subtle subsurface warmth, slightly simplified features, gentle soft key light from the front-left, soft shadows, calm friendly mood. No text, no letters, no logos, no watermark, no UI.",
+      "prompt": "Edit this image. Keep everything else exactly identical: same framing and crop, same head size and position, same pose, same lighting, same plain grey background, same hair, skin, stubble and t-shirt, same art style. Change ONLY this: his mouth is open in an 'ee' talking shape, lips stretched sideways, upper and lower teeth visible. Eyes unchanged."
+    },
+    {
+      "id": "sal-mouth-oo",
+      "stage": "sal-vars",
+      "kind": "edit",
+      "aspect": "3:4",
+      "refs": [
+        "refs/sal-base.png"
+      ],
+      "style": "Stylised 3D animated-film character render: soft rounded forms, smooth matte skin with subtle subsurface warmth, slightly simplified features, gentle soft key light from the front-left, soft shadows, calm friendly mood. No text, no letters, no logos, no watermark, no UI.",
+      "prompt": "Edit this image. Keep everything else exactly identical: same framing and crop, same head size and position, same pose, same lighting, same plain grey background, same hair, skin, stubble and t-shirt, same art style. Change ONLY this: his lips are rounded and pushed slightly forward in an 'oo' shape, small round opening. Eyes unchanged."
+    },
+    {
+      "id": "sal-smile",
+      "stage": "sal-vars",
+      "kind": "edit",
+      "aspect": "3:4",
+      "refs": [
+        "refs/sal-base.png"
+      ],
+      "style": "Stylised 3D animated-film character render: soft rounded forms, smooth matte skin with subtle subsurface warmth, slightly simplified features, gentle soft key light from the front-left, soft shadows, calm friendly mood. No text, no letters, no logos, no watermark, no UI.",
+      "prompt": "Edit this image. Keep everything else exactly identical: same framing and crop, same head size and position, same pose, same lighting, same plain grey background, same hair, skin, stubble and t-shirt, same art style. Change ONLY this: a warm closed-mouth smile, corners of the mouth lifted, cheeks raised slightly. Eyes open."
+    },
+    {
+      "id": "sal-smile-open",
+      "stage": "sal-vars",
+      "kind": "edit",
+      "aspect": "3:4",
+      "refs": [
+        "refs/sal-base.png"
+      ],
+      "style": "Stylised 3D animated-film character render: soft rounded forms, smooth matte skin with subtle subsurface warmth, slightly simplified features, gentle soft key light from the front-left, soft shadows, calm friendly mood. No text, no letters, no logos, no watermark, no UI.",
+      "prompt": "Edit this image. Keep everything else exactly identical: same framing and crop, same head size and position, same pose, same lighting, same plain grey background, same hair, skin, stubble and t-shirt, same art style. Change ONLY this: a friendly open smile showing the upper teeth. Eyes open."
+    },
+    {
+      "id": "sal-brows-up",
+      "stage": "sal-vars",
+      "kind": "edit",
+      "aspect": "3:4",
+      "refs": [
+        "refs/sal-base.png"
+      ],
+      "style": "Stylised 3D animated-film character render: soft rounded forms, smooth matte skin with subtle subsurface warmth, slightly simplified features, gentle soft key light from the front-left, soft shadows, calm friendly mood. No text, no letters, no logos, no watermark, no UI.",
+      "prompt": "Edit this image. Keep everything else exactly identical: same framing and crop, same head size and position, same pose, same lighting, same plain grey background, same hair, skin, stubble and t-shirt, same art style. Change ONLY this: his eyebrows are raised in curious interest and his eyes are slightly wider. Mouth unchanged."
+    },
+    {
+      "id": "sal-look-left",
+      "stage": "sal-vars",
+      "kind": "edit",
+      "aspect": "3:4",
+      "refs": [
+        "refs/sal-base.png"
+      ],
+      "style": "Stylised 3D animated-film character render: soft rounded forms, smooth matte skin with subtle subsurface warmth, slightly simplified features, gentle soft key light from the front-left, soft shadows, calm friendly mood. No text, no letters, no logos, no watermark, no UI.",
+      "prompt": "Edit this image. Keep everything else exactly identical: same framing and crop, same head size and position, same pose, same lighting, same plain grey background, same hair, skin, stubble and t-shirt, same art style. Change ONLY this: his eyes glance towards the left edge of the image (only the irises move, head stays facing forward). Mouth unchanged."
     }
   ],
   "salStyle": "Stylised 3D animated-film character render: soft rounded forms, smooth matte skin with subtle subsurface warmth, slightly simplified features, gentle soft key light from the front-left, soft shadows, calm friendly mood. No text, no letters, no logos, no watermark, no UI."
